@@ -1,0 +1,43 @@
+from django.db import models
+from django.contrib.auth.models import User
+# Create your models here.
+
+
+class Category(models.Model):
+    name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+
+
+class Pizza(models.Model):
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='pizzas')
+    name = models.CharField(max_length=100)
+    description = models.TextField(blank=True)
+    price = models.DecimalField(max_digits=6, decimal_places=2)
+    image = models.ImageField(upload_to='pizzas/', blank=True, null=True)
+    available = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.name
+
+
+class Review(models.Model):
+    pizza = models.ForeignKey(Pizza, on_delete=models.CASCADE, related_name='reviews')
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    guest_name = models.CharField(max_length=100, blank=True)
+    rating = models.PositiveSmallIntegerField(default=5)
+    comment = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.rating} stars - {self.pizza.name}"
+
+    @property
+    def display_name(self):
+        if self.guest_name:
+            return self.guest_name
+        if self.user:
+            return self.user.username
+        return "Vizitator"
+

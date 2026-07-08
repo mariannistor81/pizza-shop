@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Meniu - Pizzashop{% endblock %}
+
+{% block content %}
+  <h1>Meniu</h1>
+
+  {% if pizzas %}
+    <ul>
+      {% for pizza in pizzas %}
+        <li>
+          <a href="{% url 'product:pizza_detail' pizza.pk %}">{{ pizza.name }}</a>
+          - {{ pizza.price }} lei
+          {% if pizza.category %}({{ pizza.category.name }}){% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Nicio pizza disponibila momentan.</p>
+  {% endif %}
+{% endblock %}

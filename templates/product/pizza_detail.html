@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{{ pizza.name }} - Pizzashop{% endblock %}
+
+{% block content %}
+  <p><a href="{% url 'product:pizza_list' %}">&larr; Inapoi la meniu</a></p>
+
+  <h1>{{ pizza.name }}</h1>
+  {% if pizza.category %}<p>Categorie: {{ pizza.category.name }}</p>{% endif %}
+  <p>Pret: {{ pizza.price }} lei</p>
+  <p>Disponibila: {% if pizza.available %}da{% else %}nu{% endif %}</p>
+  <p>{{ pizza.description }}</p>
+
+  {% if pizza.available %}
+    <form action="{% url 'cart:cart_add' pizza.pk %}" method="post">
+      {% csrf_token %}
+      <button type="submit">Adauga in cos</button>
+    </form>
+  {% endif %}
+
+  <h2>Recenzii ({{ pizza.reviews.count }})</h2>
+  {% for review in pizza.reviews.all %}
+    <div>
+      <strong>{{ review.display_name }}</strong>
+      - {{ review.rating }}/5
+      ({{ review.created_at|date:"d M Y" }})
+      {% if review.comment %}<p>{{ review.comment }}</p>{% endif %}
+    </div>
+    <hr>
+  {% empty %}
+    <p>Nicio recenzie inca.</p>
+  {% endfor %}
+
+  <h3>Lasa o recenzie</h3>
+  <form action="{% url 'product:add_review' pizza.pk %}" method="post">
+    {% csrf_token %}
+
+  <label for="username">Numele tau:</label><br>
+<input type="text" name="username" id="username"
+       value="{% if user.is_authenticated %}{{ user.username }}{% endif %}"
+       placeholder="ex: Ion Popescu" required>
+<br><br>  
+
+    <label for="rating">Nota:</label>
+    <select name="rating" id="rating">
+      <option value="5">5</option>
+      <option value="4">4</option>
+      <option value="3">3</option>
+      <option value="2">2</option>
+      <option value="1">1</option>
+    </select>
+    <br><br>
+
+    <label for="comment">Comentariu:</label><br>
+    <textarea name="comment" id="comment"></textarea>
+    <br><br>
+
+    <button type="submit">Trimite recenzia</button>
+  </form>
+{% endblock %}
