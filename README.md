@@ -53,7 +53,7 @@ apoi intră pe http://127.0.0.1:8000/admin/
 
 - Autentificare / cont de utilizator pentru clienți (comanda se poate plasa și fără cont — `user` e opțional pe `Order`)
 - Plăți online (câmpul `paid` există pe `Order`, dar nu e conectat la niciun procesator de plăți)
-
+- Stilizare/CSS — la cererea ta, template-urile sunt HTML simplu, fără design
 
 ## Fișiere de proiect
 

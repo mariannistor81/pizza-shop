@@ -12,6 +12,6 @@ class OrderItemInline(admin.TabularInline):
 class OrderAdmin(admin.ModelAdmin):
     list_display = ('id', 'full_name', 'phone', 'status', 'paid', 'created_at')
     list_filter = ('status', 'paid', 'created_at')
-    list_editable = ('status', 'paid')  
+    list_editable = ('status', 'paid')
     search_fields = ('full_name', 'phone', 'address')
     inlines = [OrderItemInline]

@@ -35,11 +35,11 @@
   <form action="{% url 'product:add_review' pizza.pk %}" method="post">
     {% csrf_token %}
 
-  <label for="username">Numele tau:</label><br>
-<input type="text" name="username" id="username"
-       value="{% if user.is_authenticated %}{{ user.username }}{% endif %}"
-       placeholder="ex: Ion Popescu" required>
-<br><br>  
+    <label for="username">Numele tau:</label><br>
+    <input type="text" name="username" id="username"
+           value="{% if user.is_authenticated %}{{ user.username }}{% endif %}"
+           placeholder="ex: Ion Popescu" required>
+    <br><br>
 
     <label for="rating">Nota:</label>
     <select name="rating" id="rating">

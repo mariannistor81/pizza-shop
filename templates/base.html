@@ -9,8 +9,10 @@
     <a href="{% url 'home' %}">Acasa</a> |
     <a href="{% url 'product:pizza_list' %}">Meniu</a> |
     <a href="{% url 'post_list' %}">Noutati</a> |
-    <a href="{% url 'cart:cart_detail' %}">🛒</a> |    
-    <a href="/admin/">⚙️</a> 
+
+    <a href="{% url 'cart:cart_detail' %}">🛒</a> |
+    <a href="/admin/">⚙️</a>
+  </nav>
   <hr>
 
   {% block content %}{% endblock %}

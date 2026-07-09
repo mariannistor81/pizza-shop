@@ -4,18 +4,17 @@ from product.models import Pizza
 
 
 class Order(models.Model):
+    class Status(models.TextChoices):
+        PREGATIRE = 'pregatire', 'In pregatire'
+        DRUM = 'drum', 'Pe drum'
+        LIVRATA = 'livrata', 'Livrata'
+
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='orders')
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=30)
     address = models.CharField(max_length=250)
     created_at = models.DateTimeField(auto_now_add=True)
     paid = models.BooleanField(default=False)
-
-    class Status(models.TextChoices):
-        PREGATIRE = 'pregatire', 'In pregatire'
-        DRUM = 'drum', 'Pe drum'
-        LIVRATA = 'livrata', 'Livrata'
-
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PREGATIRE)
 
     class Meta:

@@ -5,8 +5,8 @@ from django.utils.text import slugify
 class Post(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
-    image = models.ImageField(upload_to='posts/', blank=True, null=True)
     content = models.TextField()
+    image = models.ImageField(upload_to='posts/', blank=True, null=True)
     published = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
