@@ -14,7 +14,10 @@
     <a href="{% url 'home' %}" class="brand">Pizza<span>shop</span></a>
     <nav class="site-nav">
       <a href="{% url 'product:pizza_list' %}">Meniu</a>
-      <a href="{% url 'cart:cart_detail' %}">🛒</a>
+      <a href="{% url 'cart:cart_detail' %}" style="position:relative;">
+        🛒
+        {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+      </a>
       <a href="/admin/">⚙️</a>
     </nav>
   </header>
