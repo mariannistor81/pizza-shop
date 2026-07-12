@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - Pizzashop{% endblock %}
+
+{% block content %}
+  <p><a href="{% url 'post_list' %}">&larr; Inapoi la noutati</a></p>
+
+  <h1>{{ post.title }}</h1>
+  {% if post.image %}
+    <img src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width:100%; border-radius:6px; margin:0.6rem 0;">
+  {% endif %}
+  <p><em>{{ post.created_at|date:"d M Y H:i" }}</em></p>
+  <p>{{ post.content|linebreaks }}</p>
+{% endblock %}

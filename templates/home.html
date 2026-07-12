@@ -22,16 +22,7 @@
     </div>
   {% endif %}
 
-  {% if latest_post %}
-    <div style="border-left:3px solid #2e7d32; padding:0.2rem 1rem; margin-bottom:2rem;">
-      <div style="font-size:0.75rem; text-transform:uppercase; color:#2e7d32;">Noutate</div>
-      <h3 style="margin:0.2rem 0;"><a href="{% url 'post_detail' latest_post.slug %}" style="color:#111;">{{ latest_post.title }}</a></h3>
-      <p style="margin:0; color:#444;">{{ latest_post.content|truncatewords:20 }}</p>
-    </div>
-  {% endif %}
-
   <p>
-    <a href="{% url 'cart:cart_detail' %}" style="color:#2e7d32;">Cosul meu</a> ·
-    <a href="{% url 'post_list' %}" style="color:#2e7d32;">Toate noutatile</a>
+    <a href="{% url 'cart:cart_detail' %}" style="color:#2e7d32;">Cosul meu</a>
   </p>
 {% endblock %}

@@ -10,7 +10,7 @@ class Category(models.Model):
         return self.name
 
 
-class Pizza(models.Model):
+class Dish(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='pizzas')
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
@@ -23,7 +23,7 @@ class Pizza(models.Model):
 
 
 class Review(models.Model):
-    pizza = models.ForeignKey(Pizza, on_delete=models.CASCADE, related_name='reviews')
+    pizza = models.ForeignKey(Dish, on_delete=models.CASCADE, related_name='reviews')
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
     guest_name = models.CharField(max_length=100, blank=True)
     rating = models.PositiveSmallIntegerField(default=5)

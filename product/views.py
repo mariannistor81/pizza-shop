@@ -1,18 +1,18 @@
 
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Pizza, Review
+from .models import Dish, Review
 
 def pizza_list(request):
-    pizzas = Pizza.objects.filter(available=True)
+    pizzas = Dish.objects.filter(available=True)
     return render(request, 'product/pizza_list.html', {'pizzas': pizzas})
 
 def pizza_detail(request, pk):
-    pizza = get_object_or_404(Pizza, pk=pk)
+    pizza = get_object_or_404(Dish, pk=pk)
     return render(request, 'product/pizza_detail.html', {'pizza': pizza})
 
 
 def add_review(request, pk):
-    pizza = get_object_or_404(Pizza, pk=pk)
+    pizza = get_object_or_404(Dish, pk=pk)
     if request.method == 'POST':
         Review.objects.create(
             pizza=pizza,

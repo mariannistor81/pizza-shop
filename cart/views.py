@@ -2,7 +2,7 @@ from django.http import JsonResponse
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 
-from product.models import Pizza
+from product.models import Dish
 from .cart import Cart
 
 
@@ -18,7 +18,7 @@ def cart_detail(request):
 @require_POST
 def cart_add(request, pizza_id):
     cart = Cart(request)
-    pizza = get_object_or_404(Pizza, id=pizza_id, available=True)
+    pizza = get_object_or_404(Dish, id=pizza_id, available=True)
     quantity = int(request.POST.get('quantity', 1))
     cart.add(pizza=pizza, quantity=quantity)
     return redirect('cart:cart_detail')
@@ -27,7 +27,7 @@ def cart_add(request, pizza_id):
 @require_POST
 def cart_update(request, pizza_id):
     cart = Cart(request)
-    pizza = get_object_or_404(Pizza, id=pizza_id)
+    pizza = get_object_or_404(Dish, id=pizza_id)
     quantity = int(request.POST.get('quantity', 1))
     cart.add(pizza=pizza, quantity=quantity, update_quantity=True)
 
@@ -50,7 +50,7 @@ def cart_update(request, pizza_id):
 @require_POST
 def cart_remove(request, pizza_id):
     cart = Cart(request)
-    pizza = get_object_or_404(Pizza, id=pizza_id)
+    pizza = get_object_or_404(Dish, id=pizza_id)
     cart.remove(pizza)
 
     if _is_ajax(request):

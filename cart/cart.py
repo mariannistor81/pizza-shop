@@ -1,5 +1,5 @@
 from decimal import Decimal
-from product.models import Pizza
+from product.models import Dish
 
 CART_SESSION_ID = 'cart'
 
@@ -47,7 +47,7 @@ class Cart:
 
     def __iter__(self):
         pizza_ids = self.cart.keys()
-        pizzas = Pizza.objects.filter(id__in=pizza_ids)
+        pizzas = Dish.objects.filter(id__in=pizza_ids)
         pizzas_by_id = {str(p.id): p for p in pizzas}
 
         for pizza_id, item in self.cart.items():
