@@ -3,34 +3,47 @@
 {% block title %}Finalizare comanda - Pizzashop{% endblock %}
 
 {% block content %}
-  <h1>Finalizare comanda</h1>
+  <div class="eyebrow">Ultimul pas</div>
+  <h1>Finalizeaza comanda</h1>
 
-  <h2>Cosul tau</h2>
-  <ul>
-    {% for item in cart %}
-      <li>
-        {{ item.pizza.name }}
-        {% if item.toppings %}(+ {% for t in item.toppings %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}){% endif %}
-        x {{ item.quantity }} = {{ item.total_price }} lei
-      </li>
-    {% endfor %}
-  </ul>
-  <p><strong>Total: {{ cart.get_total_price }} lei</strong></p>
+  <div class="checkout-grid">
+    <div class="summary-box">
+      <h3>Cosul tau</h3>
+      <ul style="padding-left:1.1rem;">
+        {% for item in cart %}
+          <li>
+            {{ item.pizza.name }}
+            {% if item.toppings %}(+ {% for t in item.toppings %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}){% endif %}
+            &times; {{ item.quantity }} = {{ item.total_price }} lei
+          </li>
+        {% endfor %}
+      </ul>
+      <p style="margin-top:1rem;"><strong>Total: {{ cart.get_total_price }} lei</strong></p>
+    </div>
 
-  <h2>Date livrare</h2>
-  <form method="post">
-    {% csrf_token %}
-    <label for="full_name">Nume complet:</label><br>
-    <input type="text" name="full_name" id="full_name" required><br><br>
+    <div>
+      <h3>Date livrare</h3>
+      <form method="post">
+        {% csrf_token %}
+        <div class="field">
+          <label for="full_name">Nume complet</label>
+          <input type="text" name="full_name" id="full_name" required>
+        </div>
 
-    <label for="phone">Telefon:</label><br>
-    <input type="text" name="phone" id="phone" required><br><br>
+        <div class="field">
+          <label for="phone">Telefon</label>
+          <input type="text" name="phone" id="phone" required>
+        </div>
 
-    <label for="address">Adresa livrare:</label><br>
-    <textarea name="address" id="address" required></textarea><br><br>
+        <div class="field">
+          <label for="address">Adresa livrare</label>
+          <textarea name="address" id="address" required></textarea>
+        </div>
 
-    <button type="submit">Plaseaza comanda</button>
-  </form>
+        <button type="submit" class="btn btn-primary">Plaseaza comanda</button>
+      </form>
+    </div>
+  </div>
 
-  <p><a href="{% url 'cart:cart_detail' %}">Inapoi la cos</a></p>
+  <p style="margin-top:1.5rem;"><a href="{% url 'cart:cart_detail' %}" class="btn btn-outline">Inapoi la cos</a></p>
 {% endblock %}

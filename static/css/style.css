@@ -1,0 +1,579 @@
+/* ===========================================================
+   Pizzashop — sistem de design
+   Cărbune + măsline + paprika, tipografie Fraunces/Inter/Mono
+   =========================================================== */
+
+:root {
+  --char: #14110f;
+  --char-soft: #211c19;
+  --olive: #5b6d3f;
+  --olive-bright: #7c9a4a;
+  --paprika: #b5451b;
+  --paprika-dark: #8f350f;
+  --semolina: #e8efdc;
+  --paper: #fbfdf7;
+  --ash: #6b6259;
+  --line: #cddbc0;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "JetBrains Mono", "Courier New", monospace;
+
+  --radius: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--semolina);
+  color: var(--char);
+  font-family: var(--font-body);
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--char);
+  margin: 0 0 0.5rem;
+}
+
+.eyebrow {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--olive);
+}
+
+/* ---------- header ---------- */
+
+.site-header {
+  background: var(--char);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--olive-bright);
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--paper);
+  opacity: 0.85;
+  font-size: 1.05rem;
+}
+
+.site-nav a:hover {
+  opacity: 1;
+  color: var(--olive-bright);
+}
+
+.check-strip {
+  height: 8px;
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--olive) 0 10px,
+    #ffffff 10px 20px
+  );
+  background-size: 28px 28px;
+}
+
+.site-footer {
+  background: var(--char);
+  color: var(--ash);
+  text-align: center;
+  padding: 1.4rem;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 3rem;
+}
+
+/* ---------- layout wrapper ---------- */
+
+.page {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--olive-bright);
+  color: var(--char);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background: var(--olive);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--char);
+  color: var(--char);
+}
+
+.btn-danger {
+  background: transparent;
+  border: 1px solid var(--paprika);
+  color: var(--paprika-dark);
+}
+
+/* ---------- hero (home) ---------- */
+
+.hero {
+  background: var(--char);
+  color: var(--paper);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.hero h1 {
+  color: var(--paper);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 900;
+}
+
+.hero p {
+  color: #d8cdb8;
+  max-width: 34rem;
+  margin: 0 auto 1.4rem;
+}
+
+/* ---------- grid of dish cards ---------- */
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.3rem;
+}
+
+.dish-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--char);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.dish-card:hover {
+  box-shadow: 0 6px 16px rgba(20, 17, 15, 0.12);
+  transform: translateY(-2px);
+}
+
+.dish-photo {
+  aspect-ratio: 4 / 3;
+  background: var(--semolina);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ash);
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.dish-body {
+  padding: 1rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.dish-stars {
+  color: var(--paprika);
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+}
+
+.dish-stars.empty {
+  color: var(--ash);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: normal;
+}
+
+.dish-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.dish-category {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--olive);
+}
+
+.dish-price {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--paprika-dark);
+  font-size: 1.05rem;
+}
+
+.toppings-list {
+  font-size: 0.82rem;
+  color: var(--ash);
+}
+
+.toppings-list label {
+  display: block;
+  margin: 0.15rem 0;
+}
+
+.unavailable-tag {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--ash);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--ash);
+}
+
+/* ---------- pizza detail ---------- */
+
+.detail-back {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--ash);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 1.2rem;
+}
+
+.detail-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 640px) {
+  .detail-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-photo {
+  aspect-ratio: 4 / 3;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ash);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.detail-info .dish-price {
+  font-size: 1.6rem;
+  display: block;
+  margin: 0.6rem 0;
+}
+
+.availability {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 3px;
+  margin-bottom: 0.6rem;
+}
+
+.availability.yes {
+  background: rgba(91, 109, 63, 0.15);
+  color: var(--olive);
+}
+
+.availability.no {
+  background: rgba(181, 69, 27, 0.12);
+  color: var(--paprika-dark);
+}
+
+.order-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  margin-top: 1rem;
+}
+
+.qty-input {
+  width: 4em;
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--font-body);
+}
+
+/* ---------- reviews ---------- */
+
+.reviews {
+  border-top: 1px solid var(--line);
+  padding-top: 1.6rem;
+  margin-top: 2rem;
+}
+
+.review {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+}
+
+.review .meta {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--ash);
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.review .stars {
+  color: var(--paprika);
+  letter-spacing: 0.08em;
+}
+
+.review-form {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  margin-top: 1.2rem;
+}
+
+.field {
+  margin-bottom: 0.9rem;
+}
+
+.field label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ash);
+  margin-bottom: 0.3rem;
+}
+
+.field input[type="text"],
+.field select,
+.field textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--semolina);
+  color: var(--char);
+}
+
+.field textarea {
+  min-height: 4.5rem;
+  resize: vertical;
+}
+
+/* ---------- cart ---------- */
+
+.cart-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.cart-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+  width: 250px;
+}
+
+.cart-card .dish-photo {
+  height: 130px;
+  aspect-ratio: auto;
+  margin-bottom: 0.6rem;
+  border-radius: 4px;
+}
+
+.cart-total-bar {
+  margin-top: 1.6rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--char);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cart-total-bar .total-amount {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--paprika-dark);
+}
+
+/* ---------- checkout / order ---------- */
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 640px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summary-box {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+}
+
+.summary-box li {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- semnatura: tracker de livrare ---------- */
+
+.tracker {
+  display: flex;
+  align-items: center;
+  margin: 1.8rem 0 2.2rem;
+}
+
+.tracker-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+}
+
+.tracker-step .dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.5rem;
+  font-size: 1rem;
+}
+
+.tracker-step .label {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ash);
+}
+
+.tracker-step.active .dot {
+  background: var(--olive-bright);
+  border-color: var(--olive-bright);
+}
+
+.tracker-step.active .label {
+  color: var(--char);
+  font-weight: 700;
+}
+
+.tracker-step.done .dot {
+  background: var(--olive);
+  border-color: var(--olive);
+  color: var(--paper);
+}
+
+.tracker-line {
+  position: absolute;
+  top: 17px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--line);
+  z-index: -1;
+}
+
+.tracker-step.done .tracker-line,
+.tracker-step.active .tracker-line {
+  background: var(--olive);
+}
+
+.tracker-step:first-child .tracker-line {
+  display: none;
+}

@@ -3,26 +3,39 @@
 {% block title %}Pizzashop - Acasa{% endblock %}
 
 {% block content %}
-  <div style="background:#111; color:#fff; padding:2rem 1.5rem; border-radius:6px; text-align:center; margin-bottom:2rem;">
-    <h1 style="margin:0 0 0.5rem;">Pizzashop</h1>
-    <p style="margin:0 0 1rem; color:#ccc;">Pizza proaspata, comandata rapid, livrata la tine.</p>
-    <a href="{% url 'product:pizza_list' %}" style="background:#2e7d32; color:#fff; padding:0.5rem 1.1rem; border-radius:4px; text-decoration:none; font-weight:bold;">Vezi meniul</a>
+  <div class="hero">
+    <div class="eyebrow" style="color:#c9bfa6;">Copta in vatra pe lemne</div>
+    <h1>Pizza cum trebuie</h1>
+    <p>Aluat dospit, sos de rosii coapte, ingrediente proaspete. Alege-ti felia si personalizeaz-o cu toppinguri.</p>
+    <a href="{% url 'product:pizza_list' %}" class="btn btn-primary">Vezi meniul</a>
   </div>
 
   {% if featured_pizzas %}
-    <h2 style="color:#111; margin-bottom:0.6rem;">Recomandari</h2>
-    <div style="display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:2rem;">
+    <div style="text-align:center; margin-bottom:1.2rem;">
+      <div class="eyebrow">Alegerea zilei</div>
+      <h2 style="margin-bottom:0.3rem;">Recomandarile noastre</h2>
+      <p style="color:var(--ash); margin:0;">Cele mai indragite retete din meniu</p>
+    </div>
+    <div class="dish-grid" style="max-width:44rem; margin:0 auto 2rem; justify-content:center;">
       {% for pizza in featured_pizzas %}
-        <a href="{% url 'product:pizza_detail' pizza.pk %}" style="display:block; width:200px; padding:1rem; text-decoration:none; color:#111; border:1px solid #111; border-radius:4px;">
-          <strong>{{ pizza.name }}</strong>
-          {% if pizza.category %}<div style="font-size:0.8rem; color:#2e7d32;">{{ pizza.category.name }}</div>{% endif %}
-          <div style="margin-top:0.3rem; color:#2e7d32; font-weight:bold;">{{ pizza.price }} lei</div>
+        <a href="{% url 'product:pizza_detail' pizza.pk %}" class="dish-card">
+          {% if pizza.image %}
+            <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover;">
+          {% else %}
+            <div class="dish-photo">Fara poza</div>
+          {% endif %}
+          <div class="dish-body">
+            {% if pizza.average_stars_display %}
+              <div class="dish-stars">{{ pizza.average_stars_display }}</div>
+            {% endif %}
+            <div class="dish-name">{{ pizza.name }}</div>
+            {% if pizza.category %}<div class="dish-category">{{ pizza.category.name }}</div>{% endif %}
+            <div class="dish-price">{{ pizza.price }} lei</div>
+          </div>
         </a>
       {% endfor %}
     </div>
   {% endif %}
 
-  <p>
-    <a href="{% url 'cart:cart_detail' %}" style="color:#2e7d32;">Cosul meu</a>
-  </p>
+  <p style="text-align:center;"><a href="{% url 'cart:cart_detail' %}" class="btn btn-outline">Cosul meu</a></p>
 {% endblock %}

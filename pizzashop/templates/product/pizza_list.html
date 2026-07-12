@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Meniu - Pizzashop{% endblock %}
+
+{% block content %}
+  <h1>Meniu</h1>
+
+  {% if pizzas %}
+    <div style="display:flex; flex-wrap:wrap; gap:1rem;">
+      {% for pizza in pizzas %}
+        <div style="width:240px; border:1px solid #ccc; border-radius:6px; padding:1rem;">
+          <a href="{% url 'product:pizza_detail' pizza.pk %}" style="text-decoration:none; color:#111;">
+            {% if pizza.image %}
+              <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" style="width:100%; height:140px; object-fit:cover; border-radius:4px; margin-bottom:0.6rem;">
+            {% else %}
+              <div style="width:100%; height:140px; background:#eee; border-radius:4px; margin-bottom:0.6rem; display:flex; align-items:center; justify-content:center; color:#999; font-size:0.85rem;">Fara poza</div>
+            {% endif %}
+
+            {% if pizza.average_stars_display %}
+              <div style="color:#e8a33d; letter-spacing:0.08em; font-size:0.9rem; margin-bottom:0.3rem;">{{ pizza.average_stars_display }}</div>
+            {% else %}
+              <div style="color:#999; font-size:0.8rem; margin-bottom:0.3rem;">Fara recenzii</div>
+            {% endif %}
+
+            <strong style="font-size:1.1rem;">{{ pizza.name }}</strong>
+            {% if pizza.category %}<div style="font-size:0.8rem; color:#2e7d32;">{{ pizza.category.name }}</div>{% endif %}
+          </a>
+
+          <div style="margin:0.4rem 0; font-weight:bold;">{{ pizza.price }} lei</div>
+
+          {% if pizza.available %}
+            <form action="{% url 'cart:cart_add' pizza.pk %}" method="post">
+              {% csrf_token %}
+
+              {% if pizza.available_toppings.exists %}
+                <div style="font-size:0.85rem; margin-bottom:0.4rem;">
+                  {% for topping in pizza.available_toppings %}
+                    <label style="display:block;">
+                      <input type="checkbox" name="toppings" value="{{ topping.id }}">
+                      {{ topping.name }} (+{{ topping.price }} lei)
+                    </label>
+                  {% endfor %}
+                </div>
+              {% endif %}
+
+              <input type="number" name="quantity" value="1" min="1" style="width:3.5em;">
+              <button type="submit">Adauga in cos</button>
+            </form>
+          {% else %}
+            <p style="color:#999; font-size:0.85rem;">Indisponibila momentan</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Nicio pizza disponibila momentan.</p>
+  {% endif %}
+{% endblock %}

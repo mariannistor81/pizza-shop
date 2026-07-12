@@ -3,24 +3,49 @@
 {% block title %}Comanda #{{ order.id }} - Pizzashop{% endblock %}
 
 {% block content %}
-  <h1>Comanda #{{ order.id }} confirmata</h1>
-  <p>Multumim, {{ order.full_name }}!</p>
-  <p>Telefon: {{ order.phone }}</p>
-  <p>Adresa: {{ order.address }}</p>
-  <p>Plasata la: {{ order.created_at|date:"d M Y H:i" }}</p>
-  <p>Status: <strong>{{ order.get_status_display }}</strong></p>
+  <div class="eyebrow">Comanda #{{ order.id }}</div>
+  <h1>Multumim, {{ order.full_name }}!</h1>
+  <p style="color:var(--ash);">Plasata la {{ order.created_at|date:"d M Y H:i" }}</p>
 
-  <h2>Produse comandate</h2>
-  <ul>
-    {% for item in order.items.all %}
-      <li>
-        {{ item.pizza.name }}
-        {% if item.toppings.exists %}(+ {% for t in item.toppings.all %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}){% endif %}
-        x {{ item.quantity }} = {{ item.get_cost }} lei
-      </li>
-    {% endfor %}
-  </ul>
-  <p><strong>Total: {{ order.get_total_price }} lei</strong></p>
+  <div class="tracker">
+    <div class="tracker-step {% if order.status == 'pregatire' %}active{% else %}done{% endif %}">
+      <div class="tracker-line"></div>
+      <div class="dot">🔥</div>
+      <div class="label">In pregatire</div>
+    </div>
+    <div class="tracker-step {% if order.status == 'drum' %}active{% elif order.status == 'livrata' %}done{% endif %}">
+      <div class="tracker-line"></div>
+      <div class="dot">🛵</div>
+      <div class="label">Pe drum</div>
+    </div>
+    <div class="tracker-step {% if order.status == 'livrata' %}active{% endif %}">
+      <div class="tracker-line"></div>
+      <div class="dot">🏠</div>
+      <div class="label">Livrata</div>
+    </div>
+  </div>
 
-  <p><a href="{% url 'product:pizza_list' %}">Inapoi la meniu</a></p>
+  <div class="checkout-grid">
+    <div class="summary-box">
+      <h3>Produse comandate</h3>
+      <ul style="padding-left:1.1rem;">
+        {% for item in order.items.all %}
+          <li>
+            {{ item.pizza.name }}
+            {% if item.toppings.exists %}(+ {% for t in item.toppings.all %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}){% endif %}
+            &times; {{ item.quantity }} = {{ item.get_cost }} lei
+          </li>
+        {% endfor %}
+      </ul>
+      <p style="margin-top:1rem;"><strong>Total: {{ order.get_total_price }} lei</strong></p>
+    </div>
+
+    <div class="summary-box">
+      <h3>Livrare</h3>
+      <p style="margin:0.3rem 0;">{{ order.phone }}</p>
+      <p style="margin:0.3rem 0;">{{ order.address }}</p>
+    </div>
+  </div>
+
+  <p style="margin-top:1.5rem;"><a href="{% url 'product:pizza_list' %}" class="btn btn-primary">Inapoi la meniu</a></p>
 {% endblock %}

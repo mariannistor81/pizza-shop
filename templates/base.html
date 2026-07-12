@@ -1,19 +1,31 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ro">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Pizzashop{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-  <nav>
-    <a href="{% url 'home' %}">Acasa</a> |
-    <a href="{% url 'product:pizza_list' %}">Meniu</a> |
-    <a href="{% url 'cart:cart_detail' %}">🛒</a> |
-    <a href="/admin/">⚙️</a>
-  </nav>
-  <hr>
+  <header class="site-header">
+    <a href="{% url 'home' %}" class="brand">Pizza<span>shop</span></a>
+    <nav class="site-nav">
+      <a href="{% url 'product:pizza_list' %}">Meniu</a>
+      <a href="{% url 'cart:cart_detail' %}">🛒</a>
+      <a href="/admin/">⚙️</a>
+    </nav>
+  </header>
+  <div class="check-strip"></div>
 
-  {% block content %}{% endblock %}
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
 
+  <footer class="site-footer">
+    Pizzashop &middot; copt cu grija, servit cald
+  </footer>
 </body>
 </html>

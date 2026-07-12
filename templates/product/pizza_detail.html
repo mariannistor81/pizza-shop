@@ -3,77 +3,113 @@
 {% block title %}{{ pizza.name }} - Pizzashop{% endblock %}
 
 {% block content %}
-  <p><a href="{% url 'product:pizza_list' %}">&larr; Inapoi la meniu</a></p>
+  <a href="{% url 'product:pizza_list' %}" class="detail-back">&larr; Inapoi la meniu</a>
 
-  <h1>{{ pizza.name }}</h1>
-  {% if pizza.category %}<p>Categorie: {{ pizza.category.name }}</p>{% endif %}
-  <p>Pret: {{ pizza.price }} lei</p>
-  <p>Disponibila: {% if pizza.available %}da{% else %}nu{% endif %}</p>
-  <p>{{ pizza.description }}</p>
+  <div class="detail-hero">
+    {% if pizza.image %}
+      <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="detail-photo" style="object-fit:cover;">
+    {% else %}
+      <div class="detail-photo">Fara poza</div>
+    {% endif %}
 
-  {% if pizza.available_toppings.exists %}
-    <p>Toppinguri disponibile: {% for topping in pizza.available_toppings %}{{ topping.name }} (+{{ topping.price }} lei){% if not forloop.last %}, {% endif %}{% endfor %}</p>
-  {% endif %}
+    <div class="detail-info">
+      {% if pizza.category %}<div class="dish-category">{{ pizza.category.name }}</div>{% endif %}
+      <h1>{{ pizza.name }}</h1>
 
-  {% if pizza.available %}
-    <form action="{% url 'cart:cart_add' pizza.pk %}" method="post">
-      {% csrf_token %}
-
-      {% if pizza.available_toppings.exists %}
-        <p>Alege toppinguri:</p>
-        {% for topping in pizza.available_toppings %}
-          <label>
-            <input type="checkbox" name="toppings" value="{{ topping.id }}">
-            {{ topping.name }} (+{{ topping.price }} lei)
-          </label><br>
-        {% endfor %}
-        <br>
+      {% if pizza.available %}
+        <span class="availability yes">Disponibila</span>
+      {% else %}
+        <span class="availability no">Indisponibila</span>
       {% endif %}
 
-      <label for="quantity">Cantitate:</label>
-      <input type="number" name="quantity" id="quantity" value="1" min="1" style="width:4em;">
-      <br><br>
-      <button type="submit">Adauga in cos</button>
-    </form>
-  {% endif %}
+      <span class="dish-price">{{ pizza.price }} lei</span>
 
-  <h2>Recenzii ({{ pizza.reviews.count }})</h2>
-  {% for review in pizza.reviews.all %}
-    <div>
-      <strong>{{ review.display_name }}</strong>
-      - <span style="color:#e8a33d; letter-spacing:0.1em;">{{ review.stars_display }}</span>
-      ({{ review.created_at|date:"d M Y" }})
-      {% if review.comment %}<p>{{ review.comment }}</p>{% endif %}
+      {% if pizza.average_stars_display %}
+        <div class="dish-stars">{{ pizza.average_stars_display }}</div>
+      {% endif %}
+
+      <p>{{ pizza.description }}</p>
+
+      {% if pizza.available_toppings.exists %}
+        <p style="font-size:0.9rem; color:var(--ash);">
+          Toppinguri disponibile: {% for topping in pizza.available_toppings %}{{ topping.name }} (+{{ topping.price }} lei){% if not forloop.last %}, {% endif %}{% endfor %}
+        </p>
+      {% endif %}
+
+      {% if pizza.available %}
+        <div class="order-box">
+          <form action="{% url 'cart:cart_add' pizza.pk %}" method="post">
+            {% csrf_token %}
+
+            {% if pizza.available_toppings.exists %}
+              <div class="field">
+                <label>Alege toppinguri</label>
+                <div class="toppings-list">
+                  {% for topping in pizza.available_toppings %}
+                    <label>
+                      <input type="checkbox" name="toppings" value="{{ topping.id }}">
+                      {{ topping.name }} (+{{ topping.price }} lei)
+                    </label>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+
+            <div class="field">
+              <label for="quantity">Cantitate</label>
+              <input type="number" name="quantity" id="quantity" value="1" min="1" class="qty-input">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Adauga in cos</button>
+          </form>
+        </div>
+      {% endif %}
     </div>
-    <hr>
-  {% empty %}
-    <p>Nicio recenzie inca.</p>
-  {% endfor %}
+  </div>
 
-  <h3>Lasa o recenzie</h3>
-  <form action="{% url 'product:add_review' pizza.pk %}" method="post">
-    {% csrf_token %}
+  <section class="reviews">
+    <h2>Recenzii{% if pizza.reviews.count %} ({{ pizza.reviews.count }}){% endif %}</h2>
 
-    <label for="username">Numele tau:</label><br>
-    <input type="text" name="username" id="username"
-           value="{% if user.is_authenticated %}{{ user.username }}{% endif %}"
-           placeholder="ex: Ion Popescu" required>
-    <br><br>
+    {% for review in pizza.reviews.all %}
+      <div class="review">
+        <div class="meta">
+          <span>{{ review.display_name }}</span>
+          <span class="stars">{{ review.stars_display }}</span>
+          <span>{{ review.created_at|date:"d M Y" }}</span>
+        </div>
+        {% if review.comment %}<p style="margin:0.5rem 0 0;">{{ review.comment }}</p>{% endif %}
+      </div>
+    {% empty %}
+      <p style="color:var(--ash);">Nicio recenzie inca. Fii primul care lasa o parere.</p>
+    {% endfor %}
 
-    <label for="rating">Nota:</label>
-    <select name="rating" id="rating">
-      <option value="5">★★★★★ (5)</option>
-      <option value="4">★★★★☆ (4)</option>
-      <option value="3">★★★☆☆ (3)</option>
-      <option value="2">★★☆☆☆ (2)</option>
-      <option value="1">★☆☆☆☆ (1)</option>
-    </select>
-    <br><br>
+    <form class="review-form" action="{% url 'product:add_review' pizza.pk %}" method="post">
+      {% csrf_token %}
 
-    <label for="comment">Comentariu:</label><br>
-    <textarea name="comment" id="comment"></textarea>
-    <br><br>
+      <div class="field">
+        <label for="username">Numele tau</label>
+        <input type="text" name="username" id="username"
+               value="{% if user.is_authenticated %}{{ user.username }}{% endif %}"
+               placeholder="ex: Ion Popescu" required>
+      </div>
 
-    <button type="submit">Trimite recenzia</button>
-  </form>
+      <div class="field">
+        <label for="rating">Nota</label>
+        <select name="rating" id="rating">
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+          <option value="2">★★☆☆☆ (2)</option>
+          <option value="1">★☆☆☆☆ (1)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="comment">Comentariu</label>
+        <textarea name="comment" id="comment" placeholder="Ce parere ai despre aceasta pizza?"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Trimite recenzia</button>
+    </form>
+  </section>
 {% endblock %}
