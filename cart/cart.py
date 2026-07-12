@@ -1,13 +1,32 @@
 from decimal import Decimal
-from product.models import Dish
+from product.models import Dish, Topping
 
 CART_SESSION_ID = 'cart'
+
+
+def make_item_key(pizza_id, topping_ids):
+    """
+    Fiecare combinatie unica de (pizza, toppinguri alese) e o linie separata in cos,
+    ca sa poti comanda aceeasi pizza de mai multe ori, cu toppinguri diferite.
+    """
+    sorted_ids = sorted(int(t) for t in topping_ids)
+    suffix = '-'.join(str(t) for t in sorted_ids)
+    return f"{pizza_id}_{suffix}"
 
 
 class Cart:
     """
     Cos de cumparaturi salvat in sesiunea utilizatorului.
-    Structura in sesiune: {'<pizza_id>': {'quantity': int, 'price': '12.50'}, ...}
+    Structura in sesiune:
+    {
+      '<item_key>': {
+          'pizza_id': int,
+          'topping_ids': [int, ...],
+          'quantity': int,
+          'unit_price': '12.50',
+      },
+      ...
+    }
     """
 
     def __init__(self, request):
@@ -20,25 +39,36 @@ class Cart:
     def save(self):
         self.session.modified = True
 
-    def add(self, pizza, quantity=1, update_quantity=False):
-        pizza_id = str(pizza.id)
-        if pizza_id not in self.cart:
-            self.cart[pizza_id] = {'quantity': 0, 'price': str(pizza.price)}
+    def add(self, pizza, topping_ids=None, quantity=1, update_quantity=False):
+        topping_ids = topping_ids or []
+        toppings = Topping.objects.filter(id__in=topping_ids, dishes=pizza, available=True)
+        unit_price = pizza.price + sum((t.price for t in toppings), Decimal('0'))
+
+        key = make_item_key(pizza.id, [t.id for t in toppings])
+
+        if key not in self.cart:
+            self.cart[key] = {
+                'pizza_id': pizza.id,
+                'topping_ids': [t.id for t in toppings],
+                'quantity': 0,
+                'unit_price': str(unit_price),
+            }
 
         if update_quantity:
-            self.cart[pizza_id]['quantity'] = quantity
+            self.cart[key]['quantity'] = quantity
         else:
-            self.cart[pizza_id]['quantity'] += quantity
+            self.cart[key]['quantity'] += quantity
 
-        if self.cart[pizza_id]['quantity'] <= 0:
-            self.remove(pizza)
+        if self.cart[key]['quantity'] <= 0:
+            self.remove(key)
         else:
             self.save()
 
-    def remove(self, pizza):
-        pizza_id = str(pizza.id)
-        if pizza_id in self.cart:
-            del self.cart[pizza_id]
+        return key
+
+    def remove(self, key):
+        if key in self.cart:
+            del self.cart[key]
             self.save()
 
     def clear(self):
@@ -46,24 +76,32 @@ class Cart:
         self.save()
 
     def __iter__(self):
-        pizza_ids = self.cart.keys()
-        pizzas = Dish.objects.filter(id__in=pizza_ids)
-        pizzas_by_id = {str(p.id): p for p in pizzas}
+        pizza_ids = {item['pizza_id'] for item in self.cart.values()}
+        pizzas_by_id = {p.id: p for p in Dish.objects.filter(id__in=pizza_ids)}
 
-        for pizza_id, item in self.cart.items():
-            if pizza_id not in pizzas_by_id:
+        all_topping_ids = {tid for item in self.cart.values() for tid in item['topping_ids']}
+        toppings_by_id = {t.id: t for t in Topping.objects.filter(id__in=all_topping_ids)}
+
+        for key, item in self.cart.items():
+            pizza = pizzas_by_id.get(item['pizza_id'])
+            if not pizza:
                 continue
-            data = item.copy()
-            data['pizza'] = pizzas_by_id[pizza_id]
-            data['price'] = Decimal(data['price'])
-            data['total_price'] = data['price'] * data['quantity']
-            yield data
+            toppings = [toppings_by_id[tid] for tid in item['topping_ids'] if tid in toppings_by_id]
+            unit_price = Decimal(item['unit_price'])
+            yield {
+                'key': key,
+                'pizza': pizza,
+                'toppings': toppings,
+                'quantity': item['quantity'],
+                'unit_price': unit_price,
+                'total_price': unit_price * item['quantity'],
+            }
 
     def __len__(self):
         return sum(item['quantity'] for item in self.cart.values())
 
     def get_total_price(self):
         return sum(
-            Decimal(item['price']) * item['quantity']
+            Decimal(item['unit_price']) * item['quantity']
             for item in self.cart.values()
         )

@@ -8,7 +8,11 @@
   <h2>Cosul tau</h2>
   <ul>
     {% for item in cart %}
-      <li>{{ item.pizza.name }} x {{ item.quantity }} = {{ item.total_price }} lei</li>
+      <li>
+        {{ item.pizza.name }}
+        {% if item.toppings %}(+ {% for t in item.toppings %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}){% endif %}
+        x {{ item.quantity }} = {{ item.total_price }} lei
+      </li>
     {% endfor %}
   </ul>
   <p><strong>Total: {{ cart.get_total_price }} lei</strong></p>

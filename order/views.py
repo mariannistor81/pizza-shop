@@ -22,12 +22,13 @@ def order_create(request):
                 address=address,
             )
             for item in cart:
-                OrderItem.objects.create(
+                order_item = OrderItem.objects.create(
                     order=order,
                     pizza=item['pizza'],
-                    price=item['price'],
+                    price=item['unit_price'],
                     quantity=item['quantity'],
                 )
+                order_item.toppings.set(item['toppings'])
             cart.clear()
             return redirect('order:order_detail', order_id=order.id)
 

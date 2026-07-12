@@ -8,27 +8,34 @@
   {% if cart %}
     <div id="cart-items" style="display:flex; flex-wrap:wrap; gap:1rem;">
       {% for item in cart %}
-        <div id="card-{{ item.pizza.id }}" style="border:1px solid #ccc; border-radius:6px; padding:1rem; width:220px;">
+        <div id="card-{{ item.key }}" style="border:1px solid #ccc; border-radius:6px; padding:1rem; width:240px;">
           {% if item.pizza.image %}
             <img src="{{ item.pizza.image.url }}" alt="{{ item.pizza.name }}" style="width:100%; height:120px; object-fit:cover; border-radius:4px; margin-bottom:0.6rem;">
           {% endif %}
 
           <h3 style="margin:0 0 0.3rem;">{{ item.pizza.name }}</h3>
-          <p style="margin:0 0 0.3rem;">Pret unitar: {{ item.price }} lei</p>
 
-          <form class="qty-form" data-pizza-id="{{ item.pizza.id }}"
-                action="{% url 'cart:cart_update' item.pizza.id %}" method="post" style="margin-bottom:0.5rem;">
+          {% if item.toppings %}
+            <p style="margin:0 0 0.3rem; font-size:0.85rem; color:#666;">
+              + {% for t in item.toppings %}{{ t.name }} (+{{ t.price }} lei){% if not forloop.last %}, {% endif %}{% endfor %}
+            </p>
+          {% endif %}
+
+          <p style="margin:0 0 0.3rem;">Pret unitar: {{ item.unit_price }} lei</p>
+
+          <form class="qty-form" data-item-key="{{ item.key }}"
+                action="{% url 'cart:cart_update' item.key %}" method="post" style="margin-bottom:0.5rem;">
             {% csrf_token %}
-            <label for="qty-{{ item.pizza.id }}">Cantitate:</label>
-            <input type="number" name="quantity" id="qty-{{ item.pizza.id }}" value="{{ item.quantity }}" min="1" style="width:4em;">
+            <label for="qty-{{ item.key }}">Cantitate:</label>
+            <input type="number" name="quantity" id="qty-{{ item.key }}" value="{{ item.quantity }}" min="1" style="width:4em;">
           </form>
 
           <p style="margin:0 0 0.5rem;">
-            <strong>Subtotal: <span id="subtotal-{{ item.pizza.id }}">{{ item.total_price }}</span> lei</strong>
+            <strong>Subtotal: <span id="subtotal-{{ item.key }}">{{ item.total_price }}</span> lei</strong>
           </p>
 
-          <form class="remove-form" data-pizza-id="{{ item.pizza.id }}"
-                action="{% url 'cart:cart_remove' item.pizza.id %}" method="post">
+          <form class="remove-form" data-item-key="{{ item.key }}"
+                action="{% url 'cart:cart_remove' item.key %}" method="post">
             {% csrf_token %}
             <button type="submit">Sterge</button>
           </form>
@@ -57,7 +64,7 @@
     document.querySelectorAll('.qty-form').forEach(function (form) {
       const input = form.querySelector('input[name="quantity"]');
       input.addEventListener('change', function () {
-        const pizzaId = form.dataset.pizzaId;
+        const itemKey = form.dataset.itemKey;
         fetch(form.action, {
           method: 'POST',
           headers: { 'X-Requested-With': 'XMLHttpRequest' },
@@ -66,10 +73,10 @@
           .then(function (r) { return r.json(); })
           .then(function (data) {
             if (data.removed) {
-              const card = document.getElementById('card-' + pizzaId);
+              const card = document.getElementById('card-' + itemKey);
               if (card) card.remove();
             } else {
-              const subtotalEl = document.getElementById('subtotal-' + pizzaId);
+              const subtotalEl = document.getElementById('subtotal-' + itemKey);
               if (subtotalEl) subtotalEl.textContent = data.subtotal;
             }
             updateCartUI(data);
@@ -80,7 +87,7 @@
     document.querySelectorAll('.remove-form').forEach(function (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
-        const pizzaId = form.dataset.pizzaId;
+        const itemKey = form.dataset.itemKey;
         fetch(form.action, {
           method: 'POST',
           headers: { 'X-Requested-With': 'XMLHttpRequest' },
@@ -88,7 +95,7 @@
         })
           .then(function (r) { return r.json(); })
           .then(function (data) {
-            const card = document.getElementById('card-' + pizzaId);
+            const card = document.getElementById('card-' + itemKey);
             if (card) card.remove();
             updateCartUI(data);
           });

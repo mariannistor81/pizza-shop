@@ -10,6 +10,18 @@ class Category(models.Model):
         return self.name
 
 
+class Topping(models.Model):
+    name = models.CharField(max_length=60, unique=True)
+    price = models.DecimalField(max_digits=6, decimal_places=2, default=0)
+    available = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['name']
+
+    def __str__(self):
+        return f"{self.name} (+{self.price} lei)"
+
+
 class Dish(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='pizzas')
     name = models.CharField(max_length=100)
@@ -17,9 +29,28 @@ class Dish(models.Model):
     price = models.DecimalField(max_digits=6, decimal_places=2)
     image = models.ImageField(upload_to='pizzas/', blank=True, null=True)
     available = models.BooleanField(default=True)
+    toppings = models.ManyToManyField(Topping, blank=True, related_name='dishes')
 
     def __str__(self):
         return self.name
+
+    @property
+    def average_rating(self):
+        reviews = self.reviews.all()
+        if not reviews:
+            return 0
+        return sum(r.rating for r in reviews) / len(reviews)
+
+    @property
+    def average_stars_display(self):
+        if not self.reviews.exists():
+            return None
+        avg = round(self.average_rating)
+        return "★" * avg + "☆" * (5 - avg)
+
+    @property
+    def available_toppings(self):
+        return self.toppings.filter(available=True)
 
 
 class Review(models.Model):
@@ -41,3 +72,6 @@ class Review(models.Model):
             return self.user.username
         return "Vizitator"
 
+    @property
+    def stars_display(self):
+        return "★" * self.rating + "☆" * (5 - self.rating)

@@ -1,6 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
-from product.models import Dish
+from product.models import Dish, Topping
 
 
 class Order(models.Model):
@@ -30,6 +30,7 @@ class Order(models.Model):
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
     pizza = models.ForeignKey(Dish, on_delete=models.SET_NULL, null=True, related_name='order_items')
+    toppings = models.ManyToManyField(Topping, blank=True)
     price = models.DecimalField(max_digits=6, decimal_places=2)
     quantity = models.PositiveIntegerField(default=1)
 

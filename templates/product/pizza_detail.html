@@ -11,9 +11,28 @@
   <p>Disponibila: {% if pizza.available %}da{% else %}nu{% endif %}</p>
   <p>{{ pizza.description }}</p>
 
+  {% if pizza.available_toppings.exists %}
+    <p>Toppinguri disponibile: {% for topping in pizza.available_toppings %}{{ topping.name }} (+{{ topping.price }} lei){% if not forloop.last %}, {% endif %}{% endfor %}</p>
+  {% endif %}
+
   {% if pizza.available %}
     <form action="{% url 'cart:cart_add' pizza.pk %}" method="post">
       {% csrf_token %}
+
+      {% if pizza.available_toppings.exists %}
+        <p>Alege toppinguri:</p>
+        {% for topping in pizza.available_toppings %}
+          <label>
+            <input type="checkbox" name="toppings" value="{{ topping.id }}">
+            {{ topping.name }} (+{{ topping.price }} lei)
+          </label><br>
+        {% endfor %}
+        <br>
+      {% endif %}
+
+      <label for="quantity">Cantitate:</label>
+      <input type="number" name="quantity" id="quantity" value="1" min="1" style="width:4em;">
+      <br><br>
       <button type="submit">Adauga in cos</button>
     </form>
   {% endif %}
@@ -22,7 +41,7 @@
   {% for review in pizza.reviews.all %}
     <div>
       <strong>{{ review.display_name }}</strong>
-      - {{ review.rating }}/5
+      - <span style="color:#e8a33d; letter-spacing:0.1em;">{{ review.stars_display }}</span>
       ({{ review.created_at|date:"d M Y" }})
       {% if review.comment %}<p>{{ review.comment }}</p>{% endif %}
     </div>
@@ -43,11 +62,11 @@
 
     <label for="rating">Nota:</label>
     <select name="rating" id="rating">
-      <option value="5">5</option>
-      <option value="4">4</option>
-      <option value="3">3</option>
-      <option value="2">2</option>
-      <option value="1">1</option>
+      <option value="5">★★★★★ (5)</option>
+      <option value="4">★★★★☆ (4)</option>
+      <option value="3">★★★☆☆ (3)</option>
+      <option value="2">★★☆☆☆ (2)</option>
+      <option value="1">★☆☆☆☆ (1)</option>
     </select>
     <br><br>
 
