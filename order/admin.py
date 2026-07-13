@@ -9,9 +9,9 @@ class OrderItemInline(admin.TabularInline):
 
 
 @admin.register(Order)
-class OrderAdmin(admin.ModelAdmin):
-    list_display = ('id', 'full_name', 'phone', 'status', 'paid', 'created_at')
-    list_filter = ('status', 'paid', 'created_at')
-    list_editable = ('status', 'paid')
-    search_fields = ('full_name', 'phone', 'address')
-    inlines = [OrderItemInline]
+class OrderAdmin(admin.ModelAdmin): # regulile de editare si afisare.
+    list_display = ('id', 'full_name', 'phone', 'status', 'paid', 'created_at') # coloanele din lista de comenzi
+    list_filter = ('status', 'paid', 'created_at') # adaug filtre la cautare
+    list_editable = ('status', 'paid') #permite midiuficarea campurilor respective (ex: status si paid)
+    search_fields = ('full_name', 'phone', 'address') # cautare dupa criterii in lista de comenzi
+    inlines = [OrderItemInline] # afișează și permite gestionarea produselor (OrderItem) asociate fiecărei comenzi direct în pagina acesteia.
