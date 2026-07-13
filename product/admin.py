@@ -18,10 +18,10 @@ class ToppingAdmin(admin.ModelAdmin):
 
 @admin.register(Dish)
 class DishAdmin(admin.ModelAdmin):
-    list_display = ('name', 'category', 'price', 'available')
-    list_filter = ('category', 'available')
+    list_display = ('name', 'category', 'price', 'available', 'featured')
+    list_filter = ('category', 'available', 'featured')
     search_fields = ('name', 'description')
-    list_editable = ('available', 'price')
+    list_editable = ('available', 'price', 'featured')
     filter_horizontal = ('toppings',)
 
 

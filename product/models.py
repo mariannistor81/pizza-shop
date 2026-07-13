@@ -29,6 +29,7 @@ class Dish(models.Model):
     price = models.DecimalField(max_digits=6, decimal_places=2)
     image = models.ImageField(upload_to='pizzas/', blank=True, null=True)
     available = models.BooleanField(default=True)
+    featured = models.BooleanField(default=False, help_text="Apare in sectiunea 'Recomandarile noastre' de pe pagina de start")
     toppings = models.ManyToManyField(Topping, blank=True, related_name='dishes')
 
     def __str__(self):

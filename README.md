@@ -45,7 +45,7 @@ apoi intră pe <http://127.0.0.1:8000/admin/>
 - **Pagini**: `/order/create/` (formular de livrare, pornind din coș), `/order/<id>/` (confirmare comandă + status)
 - La plasarea comenzii: se salvează comanda + produsele din coș, apoi coșul se golește automat.
 
-## Ce NU e inclus: 
+## Ce NU e inclus
 
 - Autentificare / cont de utilizator pentru clienți (comanda se poate plasa și fără cont — `user` e opțional pe `Order` și `Review`)
 - Plăți online (câmpul `paid` există pe `Order`, dar nu e conectat la niciun procesator de plăți)
