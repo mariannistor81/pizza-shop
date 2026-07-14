@@ -13,6 +13,9 @@ def order_create(request):
         full_name = request.POST.get('full_name', '').strip()
         phone = request.POST.get('phone', '').strip()
         address = request.POST.get('address', '').strip()
+        delivery_method = request.POST.get('delivery_method', Order.DeliveryMethod.LIVRARE)
+        payment_method = request.POST.get('payment_method', Order.PaymentMethod.NUMERAR)
+        delivery_note = cart.get_delivery_note()
 
         if full_name and phone and address:
             order = Order.objects.create(
@@ -20,6 +23,9 @@ def order_create(request):
                 full_name=full_name,
                 phone=phone,
                 address=address,
+                delivery_method=delivery_method,
+                payment_method=payment_method,
+                delivery_note=delivery_note,
             )
             for item in cart:
                 order_item = OrderItem.objects.create(

@@ -9,22 +9,52 @@
   <div class="checkout-grid">
     <div class="summary-box">
       <h3>Cosul tau</h3>
-      <ul style="padding-left:1.1rem;">
+      <ul class="checkout-items">
         {% for item in cart %}
           <li>
-            {{ item.pizza.name }}
-            {% if item.toppings %}(+ {% for t in item.toppings %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}){% endif %}
-            &times; {{ item.quantity }} = {{ item.total_price }} lei
+            <div class="checkout-item-info">
+              <span class="checkout-item-name">{{ item.pizza.name }} <span class="checkout-item-qty">&times; {{ item.quantity }}</span></span>
+              {% if item.toppings %}
+                <span class="checkout-item-toppings">+ {% for t in item.toppings %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+              {% endif %}
+            </div>
+            <span class="checkout-item-price">{{ item.total_price }} lei</span>
           </li>
         {% endfor %}
       </ul>
-      <p style="margin-top:1rem;"><strong>Total: {{ cart.get_total_price }} lei</strong></p>
+      <div class="checkout-total">
+        <span>Total</span>
+        <span>{{ cart.get_total_price }} lei</span>
+      </div>
     </div>
 
-    <div>
-      <h3>Date livrare</h3>
-      <form method="post">
-        {% csrf_token %}
+    <form method="post" class="checkout-form">
+      {% csrf_token %}
+
+      <div class="summary-box">
+        <h3>Metoda de plata</h3>
+        <div class="field">
+          <label for="payment_method">Alege metoda de plata</label>
+          <select name="payment_method" id="payment_method">
+            <option value="numerar">Numerar la livrare</option>
+            <option value="card">Card la livrare</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h3>Modalitate de livrare</h3>
+        <div class="field">
+          <label for="delivery_method">Alege modalitatea de livrare</label>
+          <select name="delivery_method" id="delivery_method">
+            <option value="livrare">Livrare la adresa</option>
+            <option value="ridicare">Ridicare din local</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h3>Date livrare</h3>
         <div class="field">
           <label for="full_name">Nume complet</label>
           <input type="text" name="full_name" id="full_name" required>
@@ -40,9 +70,16 @@
           <textarea name="address" id="address" required></textarea>
         </div>
 
+        {% if cart.get_delivery_note %}
+          <div class="field">
+            <label>Mentiuni finale livrare</label>
+            <p style="margin:0.3rem 0;">{{ cart.get_delivery_note }}</p>
+          </div>
+        {% endif %}
+
         <button type="submit" class="btn btn-primary">Plaseaza comanda</button>
-      </form>
-    </div>
+      </div>
+    </form>
   </div>
 
   <p style="margin-top:1.5rem;"><a href="{% url 'cart:cart_detail' %}" class="btn btn-outline">Inapoi la cos</a></p>

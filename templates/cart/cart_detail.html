@@ -14,32 +14,37 @@
             <img src="{{ item.pizza.image.url }}" alt="{{ item.pizza.name }}" class="dish-photo" style="object-fit:cover;">
           {% endif %}
 
-          <div class="dish-name">{{ item.pizza.name }}</div>
+          <div class="cart-card-info">
+            <div class="dish-name">{{ item.pizza.name }}</div>
 
-          {% if item.toppings %}
-            <p style="margin:0.3rem 0; font-size:0.85rem; color:var(--ash);">
-              + {% for t in item.toppings %}{{ t.name }} (+{{ t.price }} lei){% if not forloop.last %}, {% endif %}{% endfor %}
-            </p>
-          {% endif %}
+            {% if item.toppings %}
+              <p style="margin:0.3rem 0; font-size:0.85rem; color:var(--ash);">
+                + {% for t in item.toppings %}{{ t.name }} (+{{ t.price }} lei){% if not forloop.last %}, {% endif %}{% endfor %}
+              </p>
+            {% endif %}
 
-          <p style="margin:0.3rem 0;">Pret unitar: {{ item.unit_price }} lei</p>
+            <div class="cart-card-price-row">
+              <p style="margin:0.3rem 0;">Pret unitar: {{ item.unit_price }} lei</p>
+              <p style="margin:0.3rem 0;">
+                <strong>Subtotal: <span id="subtotal-{{ item.key }}">{{ item.total_price }}</span> lei</strong>
+              </p>
+            </div>
 
-          <form class="qty-form" data-item-key="{{ item.key }}"
-                action="{% url 'cart:cart_update' item.key %}" method="post" style="margin:0.6rem 0;">
-            {% csrf_token %}
-            <label for="qty-{{ item.key }}" class="eyebrow">Cantitate</label><br>
-            <input type="number" name="quantity" id="qty-{{ item.key }}" value="{{ item.quantity }}" min="1" class="qty-input">
-          </form>
+            <div class="cart-card-actions">
+              <form class="qty-form" data-item-key="{{ item.key }}"
+                    action="{% url 'cart:cart_update' item.key %}" method="post">
+                {% csrf_token %}
+                <label for="qty-{{ item.key }}" class="eyebrow">Cantitate</label><br>
+                <input type="number" name="quantity" id="qty-{{ item.key }}" value="{{ item.quantity }}" min="1" class="qty-input">
+              </form>
 
-          <p style="margin:0.6rem 0;">
-            <strong>Subtotal: <span id="subtotal-{{ item.key }}">{{ item.total_price }}</span> lei</strong>
-          </p>
-
-          <form class="remove-form" data-item-key="{{ item.key }}"
-                action="{% url 'cart:cart_remove' item.key %}" method="post">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger">Sterge</button>
-          </form>
+              <form class="remove-form" data-item-key="{{ item.key }}"
+                    action="{% url 'cart:cart_remove' item.key %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Sterge</button>
+              </form>
+            </div>
+          </div>
         </div>
       {% endfor %}
     </div>
@@ -49,12 +54,24 @@
       <span class="total-amount"><span id="cart-total">{{ cart.get_total_price }}</span> lei</span>
     </div>
 
-    <p style="margin-top:1.2rem;"><a href="{% url 'order:order_create' %}" class="btn btn-primary">Finalizeaza comanda</a></p>
+    <form class="delivery-note-form" action="{% url 'cart:cart_set_delivery_note' %}" method="post" style="margin-top:1.2rem;">
+      {% csrf_token %}
+      <div class="field">
+        <label for="delivery-note">Mentiuni finale livrare</label>
+        <textarea name="note" id="delivery-note" class="note-input"
+                  placeholder="ex: sunati inainte de livrare, lasati la poarta">{{ cart.get_delivery_note }}</textarea>
+      </div>
+    </form>
   {% else %}
     <div class="empty-state" id="empty-msg">Cosul este gol.</div>
   {% endif %}
 
-  <p><a href="{% url 'product:pizza_list' %}" class="btn btn-outline">Continua cumparaturile</a></p>
+  <div class="cart-actions-bar">
+    <a href="{% url 'product:pizza_list' %}" class="btn btn-outline">Continua cumparaturile</a>
+    {% if cart %}
+      <a href="{% url 'order:order_create' %}" class="btn btn-primary">Finalizeaza comanda</a>
+    {% endif %}
+  </div>
 
   <script>
     function updateCartUI(data) {
@@ -85,6 +102,20 @@
             }
             updateCartUI(data);
           });
+      });
+    });
+
+    document.querySelectorAll('.delivery-note-form').forEach(function (form) {
+      const textarea = form.querySelector('textarea[name="note"]');
+      let lastSaved = textarea.value;
+      textarea.addEventListener('blur', function () {
+        if (textarea.value === lastSaved) return;
+        lastSaved = textarea.value;
+        fetch(form.action, {
+          method: 'POST',
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+          body: new FormData(form),
+        });
       });
     });
 

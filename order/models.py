@@ -9,10 +9,21 @@ class Order(models.Model):
         DRUM = 'drum', 'Pe drum'
         LIVRATA = 'livrata', 'Livrata'
 
+    class DeliveryMethod(models.TextChoices):
+        LIVRARE = 'livrare', 'Livrare la adresa'
+        RIDICARE = 'ridicare', 'Ridicare din local'
+
+    class PaymentMethod(models.TextChoices):
+        NUMERAR = 'numerar', 'Numerar la livrare'
+        CARD = 'card', 'Card la livrare'
+
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='orders')
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=30)
     address = models.CharField(max_length=250)
+    delivery_method = models.CharField(max_length=20, choices=DeliveryMethod.choices, default=DeliveryMethod.LIVRARE)
+    payment_method = models.CharField(max_length=20, choices=PaymentMethod.choices, default=PaymentMethod.NUMERAR)
+    delivery_note = models.CharField(max_length=300, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     paid = models.BooleanField(default=False)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PREGATIRE)

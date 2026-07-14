@@ -2,6 +2,7 @@ from decimal import Decimal
 from product.models import Dish, Topping
 
 CART_SESSION_ID = 'cart'
+CART_NOTE_SESSION_ID = 'cart_delivery_note'
 
 
 def make_item_key(pizza_id, topping_ids):
@@ -27,6 +28,8 @@ class Cart:
       },
       ...
     }
+    Mentiunile finale de livrare (pentru toata comanda, nu per produs) se tin separat,
+    sub cheia CART_NOTE_SESSION_ID.
     """
 
     def __init__(self, request):
@@ -73,6 +76,14 @@ class Cart:
 
     def clear(self):
         self.session[CART_SESSION_ID] = {}
+        self.session[CART_NOTE_SESSION_ID] = ''
+        self.save()
+
+    def get_delivery_note(self):
+        return self.session.get(CART_NOTE_SESSION_ID, '')
+
+    def set_delivery_note(self, note):
+        self.session[CART_NOTE_SESSION_ID] = note.strip()[:300]
         self.save()
 
     def __iter__(self):

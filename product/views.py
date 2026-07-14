@@ -1,10 +1,16 @@
 
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Dish, Review
+from django.db.models import Prefetch
+from .models import Dish, Review, Category
 
 def pizza_list(request):
-    pizzas = Dish.objects.filter(available=True)
-    return render(request, 'product/pizza_list.html', {'pizzas': pizzas})
+    categories = list(
+        Category.objects.prefetch_related(
+            Prefetch('pizzas', queryset=Dish.objects.filter(available=True), to_attr='available_pizzas')
+        ).order_by('name')
+    )
+    categories = [category for category in categories if category.available_pizzas]
+    return render(request, 'product/pizza_list.html', {'categories': categories})
 
 def pizza_detail(request, pk):
     pizza = get_object_or_404(Dish, pk=pk)

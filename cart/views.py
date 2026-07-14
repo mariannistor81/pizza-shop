@@ -51,6 +51,17 @@ def cart_update(request, item_key):
 
 
 @require_POST
+def cart_set_delivery_note(request):
+    cart = Cart(request)
+    note = request.POST.get('note', '')
+    cart.set_delivery_note(note)
+
+    if _is_ajax(request):
+        return JsonResponse({'note': cart.get_delivery_note()})
+    return redirect('cart:cart_detail')
+
+
+@require_POST
 def cart_remove(request, item_key):
     cart = Cart(request)
     cart.remove(item_key)

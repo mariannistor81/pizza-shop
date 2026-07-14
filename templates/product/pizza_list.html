@@ -4,60 +4,44 @@
 
 {% block content %}
   <div class="eyebrow">Meniu</div>
-  <h1>Ce comanzi azi?</h1>
 
-  {% if pizzas %}
-    <div class="dish-grid">
-      {% for pizza in pizzas %}
-        <div class="dish-card">
-          <a href="{% url 'product:pizza_detail' pizza.pk %}" style="text-decoration:none; color:inherit;">
-            {% if pizza.image %}
-              <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover;">
-            {% else %}
-              <div class="dish-photo">Fara poza</div>
-            {% endif %}
-          </a>
-          <div class="dish-body">
-            {% if pizza.average_stars_display %}
-              <div class="dish-stars">{{ pizza.average_stars_display }}</div>
-            {% else %}
-              <div class="dish-stars empty">Fara recenzii</div>
-            {% endif %}
+  {% if categories %}
+    {% for category in categories %}
+      <section class="menu-category">
+        <h2>{{ category.name }}</h2>
+        <div class="dish-grid">
+          {% for pizza in category.available_pizzas %}
+            <a href="{% url 'product:pizza_detail' pizza.pk %}" class="dish-card">
+              {% if pizza.image %}
+                <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover;">
+              {% else %}
+                <div class="dish-photo">Fara poza</div>
+              {% endif %}
 
-            <a href="{% url 'product:pizza_detail' pizza.pk %}" style="text-decoration:none; color:inherit;">
-              <div class="dish-name">{{ pizza.name }}</div>
-              {% if pizza.category %}<div class="dish-category">{{ pizza.category.name }}</div>{% endif %}
-            </a>
-
-            <div class="dish-price">{{ pizza.price }} lei</div>
-
-            {% if pizza.available %}
-              <form action="{% url 'cart:cart_add' pizza.pk %}" method="post">
-                {% csrf_token %}
-
-                {% if pizza.available_toppings.exists %}
-                  <div class="toppings-list">
-                    {% for topping in pizza.available_toppings %}
-                      <label>
-                        <input type="checkbox" name="toppings" value="{{ topping.id }}">
-                        {{ topping.name }} (+{{ topping.price }} lei)
-                      </label>
-                    {% endfor %}
-                  </div>
+              <div class="dish-body">
+                {% if pizza.average_stars_display %}
+                  <div class="dish-stars">{{ pizza.average_stars_display }}</div>
+                {% else %}
+                  <div class="dish-stars empty">Fara recenzii</div>
                 {% endif %}
 
-                <div style="display:flex; gap:0.5rem; margin-top:0.6rem;">
-                  <input type="number" name="quantity" value="1" min="1" class="qty-input">
-                  <button type="submit" class="btn btn-primary">Adauga</button>
-                </div>
-              </form>
-            {% else %}
-              <div class="unavailable-tag">Indisponibila momentan</div>
-            {% endif %}
-          </div>
+                <div class="dish-name">{{ pizza.name }}</div>
+
+                {% if pizza.description %}
+                  <p class="dish-description">{{ pizza.description|truncatewords:20 }}</p>
+                {% endif %}
+
+                <div class="dish-price">{{ pizza.price }} lei</div>
+
+                {% if not pizza.available %}
+                  <div class="unavailable-tag">Indisponibila momentan</div>
+                {% endif %}
+              </div>
+            </a>
+          {% endfor %}
         </div>
-      {% endfor %}
-    </div>
+      </section>
+    {% endfor %}
   {% else %}
     <div class="empty-state">Nicio pizza disponibila momentan.</div>
   {% endif %}

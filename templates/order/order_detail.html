@@ -41,11 +41,32 @@
     </div>
 
     <div class="summary-box">
-      <h3>Livrare</h3>
+      <h3>Metoda de plata</h3>
+      <p style="margin:0.3rem 0;">{{ order.get_payment_method_display }}</p>
+    </div>
+
+    <div class="summary-box">
+      <h3>Modalitate de livrare</h3>
+      <p style="margin:0.3rem 0;">{{ order.get_delivery_method_display }}</p>
+    </div>
+
+    <div class="summary-box">
+      <h3>Date livrare</h3>
       <p style="margin:0.3rem 0;">{{ order.phone }}</p>
       <p style="margin:0.3rem 0;">{{ order.address }}</p>
+      {% if order.delivery_note %}
+        <p style="margin:0.6rem 0 0;"><strong>Mentiuni finale livrare:</strong><br>{{ order.delivery_note }}</p>
+      {% endif %}
     </div>
   </div>
 
   <p style="margin-top:1.5rem;"><a href="{% url 'product:pizza_list' %}" class="btn btn-primary">Inapoi la meniu</a></p>
+
+  {% if order.status != 'livrata' %}
+    <script>
+      setInterval(function () {
+        window.location.reload();
+      }, 60000);
+    </script>
+  {% endif %}
 {% endblock %}
