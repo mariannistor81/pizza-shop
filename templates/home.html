@@ -13,16 +13,16 @@
 </div>
 
   {% if featured_pizzas %}
-    <div style="text-align:center; margin-bottom:1.2rem;">
+    <div style="text-align:center; margin-bottom:1.2rem; margin-top:30px;">
       <div class="eyebrow">Alegerea zilei</div>
       <h2 style="margin-bottom:0.3rem;">Recomandarile noastre</h2>
       <p style="color:var(--ash); margin:0;">Cele mai indragite retete din meniu</p>
     </div>
-    <div class="dish-grid" style="max-width:44rem; margin:0 auto 2rem; justify-content:center;">
+    <div class="dish-grid" style="max-width:60rem; margin:0 auto 2rem; justify-content:center; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
       {% for pizza in featured_pizzas %}
         <a href="{% url 'product:pizza_detail' pizza.pk %}" class="dish-card">
           {% if pizza.image %}
-            <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover;">
+            <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover; aspect-ratio:4/4.2;">
           {% else %}
             <div class="dish-photo">Fara poza</div>
           {% endif %}
