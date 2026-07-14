@@ -211,7 +211,7 @@ h1, h2, h3 {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../img/pizza-banner.jpg") no-repeat center right / cover;
+  background: url("../img/pizza4.jpg") no-repeat center right / cover;
 }
 
 .hero::after {
