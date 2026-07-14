@@ -4,11 +4,13 @@
 
 {% block content %}
   <div class="hero">
+  <div class="hero-content">
     <div class="eyebrow" style="color:#c9bfa6;">Copta in vatra pe lemne</div>
     <h1>Pizza cum trebuie</h1>
     <p>Aluat dospit, sos de rosii coapte, ingrediente proaspete. Alege-ti felia si personalizeaz-o cu toppinguri.</p>
     <a href="{% url 'product:pizza_list' %}" class="btn btn-primary">Vezi meniul</a>
   </div>
+</div>
 
   {% if featured_pizzas %}
     <div style="text-align:center; margin-bottom:1.2rem;">
