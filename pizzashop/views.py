@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from product.models import Dish
+from product.models import Dish, HeroMessage
 
 
 def home(request):
@@ -13,6 +13,12 @@ def home(request):
             .order_by('?')[:remaining]
         )
         featured_pizzas += extra
+
+    hero_messages = list(HeroMessage.objects.filter(active=True).values_list('text', flat=True))
+    if not hero_messages:
+        hero_messages = ['Pizza cum trebuie']
+
     return render(request, 'home.html', {
         'featured_pizzas': featured_pizzas,
+        'hero_messages': hero_messages,
     })

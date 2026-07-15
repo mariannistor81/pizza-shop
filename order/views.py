@@ -12,6 +12,8 @@ def order_create(request):
     if request.method == 'POST':
         full_name = request.POST.get('full_name', '').strip()
         phone = request.POST.get('phone', '').strip()
+        county = request.POST.get('county', '').strip()
+        city = request.POST.get('city', '').strip()
         address = request.POST.get('address', '').strip()
         delivery_method = request.POST.get('delivery_method', Order.DeliveryMethod.LIVRARE)
         payment_method = request.POST.get('payment_method', Order.PaymentMethod.NUMERAR)
@@ -22,6 +24,8 @@ def order_create(request):
                 user=request.user if request.user.is_authenticated else None,
                 full_name=full_name,
                 phone=phone,
+                county=county,
+                city=city,
                 address=address,
                 delivery_method=delivery_method,
                 payment_method=payment_method,

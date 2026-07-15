@@ -6,10 +6,10 @@
   <div class="hero">
   <div class="hero-content">
     <div class="eyebrow" style="color:#c9bfa6;">Copta in vatra pe lemne</div>
-    <h1>Pizza cum trebuie</h1>
+    <h1 id="hero-title">{{ hero_messages.0 }}</h1>
     <p>Aluat dospit, sos de rosii coapte, ingrediente proaspete. Alege-ti felia si personalizeaz-o cu toppinguri.</p>
+    <a href="{% url 'product:pizza_list' %}" class="btn btn-primary">Vezi meniul</a>
   </div>
-  <a href="{% url 'product:pizza_list' %}" class="btn btn-primary hero-cta">Vezi meniul</a>
 </div>
 
   {% if featured_pizzas %}
@@ -39,5 +39,21 @@
     </div>
   {% endif %}
 
-  <p style="text-align:center;"><a href="{% url 'cart:cart_detail' %}" class="btn btn-outline">Cosul meu</a></p>
+  <p style="text-align:center;"><a href="{% url 'product:pizza_list' %}" class="btn btn-outline">Vezi meniul</a></p>
+
+  {{ hero_messages|json_script:"hero-messages-data" }}
+  <script>
+    (function () {
+      var dataEl = document.getElementById('hero-messages-data');
+      var titleEl = document.getElementById('hero-title');
+      if (!dataEl || !titleEl) return;
+      var heroTexts = JSON.parse(dataEl.textContent);
+      if (heroTexts.length < 2) return;
+      var index = 0;
+      setInterval(function () {
+        index = (index + 1) % heroTexts.length;
+        titleEl.textContent = heroTexts[index];
+      }, 60000);
+    })();
+  </script>
 {% endblock %}

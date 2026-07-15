@@ -36,15 +36,19 @@ class Dish(models.Model):
         return self.name
 
     @property
+    def approved_reviews(self):
+        return self.reviews.filter(approved=True)
+
+    @property
     def average_rating(self):
-        reviews = self.reviews.all()
+        reviews = self.approved_reviews
         if not reviews:
             return 0
         return sum(r.rating for r in reviews) / len(reviews)
 
     @property
     def average_stars_display(self):
-        if not self.reviews.exists():
+        if not self.approved_reviews.exists():
             return None
         avg = round(self.average_rating)
         return "★" * avg + "☆" * (5 - avg)
@@ -54,13 +58,29 @@ class Dish(models.Model):
         return self.toppings.filter(available=True)
 
 
+class HeroMessage(models.Model):
+    text = models.CharField(max_length=150, help_text="Textul afisat in titlul mare din bannerul de pe pagina de start")
+    active = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0, help_text="Ordinea de afisare (mai mic = primul)")
+
+    class Meta:
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return self.text
+
+
 class Review(models.Model):
     pizza = models.ForeignKey(Dish, on_delete=models.CASCADE, related_name='reviews')
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
     guest_name = models.CharField(max_length=100, blank=True)
     rating = models.PositiveSmallIntegerField(default=5)
     comment = models.TextField(blank=True)
+    approved = models.BooleanField(default=False, help_text="Recenzia apare pe site doar dupa ce e bifata aici")
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
 
     def __str__(self):
         return f"{self.rating} stars - {self.pizza.name}"

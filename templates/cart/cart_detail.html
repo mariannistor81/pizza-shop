@@ -10,6 +10,12 @@
     <div id="cart-items" class="cart-grid">
       {% for item in cart %}
         <div id="card-{{ item.key }}" class="cart-card">
+          <form class="remove-form" data-item-key="{{ item.key }}"
+                action="{% url 'cart:cart_remove' item.key %}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="cart-remove-btn" aria-label="Sterge produsul" title="Sterge">&times;</button>
+          </form>
+
           {% if item.pizza.image %}
             <img src="{{ item.pizza.image.url }}" alt="{{ item.pizza.name }}" class="dish-photo" style="object-fit:cover;">
           {% endif %}
@@ -37,12 +43,6 @@
                 <label for="qty-{{ item.key }}" class="eyebrow">Cantitate</label><br>
                 <input type="number" name="quantity" id="qty-{{ item.key }}" value="{{ item.quantity }}" min="1" class="qty-input">
               </form>
-
-              <form class="remove-form" data-item-key="{{ item.key }}"
-                    action="{% url 'cart:cart_remove' item.key %}" method="post">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-danger">Sterge</button>
-              </form>
             </div>
           </div>
         </div>
@@ -67,9 +67,9 @@
   {% endif %}
 
   <div class="cart-actions-bar">
-    <a href="{% url 'product:pizza_list' %}" class="btn btn-outline">Continua cumparaturile</a>
+    <a href="{% url 'product:pizza_list' %}" class="btn btn-outline" style="font-size:1.05rem; padding:0.8rem 1.1rem;">Continua cumparaturile</a>
     {% if cart %}
-      <a href="{% url 'order:order_create' %}" class="btn btn-primary">Finalizeaza comanda</a>
+      <a href="{% url 'order:order_create' %}" class="btn btn-primary" style="font-size:1.05rem; padding:0.8rem 1.1rem;">Finalizeaza comanda</a>
     {% endif %}
   </div>
 

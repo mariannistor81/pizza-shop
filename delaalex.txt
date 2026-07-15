@@ -1,7 +1,0 @@
-Feedback Marian:
-1. Canitatea sa fie aliniata in card peste tot in partea de jos, pentru un UI mai bun. da
-2. La comanda ta, ar fi bine sa fie produsele pe mai multe linii in loc de cards (sa nu fie la fel cardurile ca pe home) da
-3. La cosul tau preview-ul de elemente din cos sa fie mai bine prezentat da
-4. Refresh din minut in minut da
-5. Sa apara doar recenziile verificate la produs. inca nu
-6. designul in cos modificat pe orizontal da

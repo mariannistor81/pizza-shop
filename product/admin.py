@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Dish, Review, Topping
+from .models import Category, Dish, HeroMessage, Review, Topping
 
 
 @admin.register(Category)
@@ -25,8 +25,27 @@ class DishAdmin(admin.ModelAdmin):
     filter_horizontal = ('toppings',)
 
 
+@admin.register(HeroMessage)
+class HeroMessageAdmin(admin.ModelAdmin):
+    list_display = ('text', 'active', 'order')
+    list_editable = ('active', 'order')
+    list_filter = ('active',)
+    search_fields = ('text',)
+
+
 @admin.register(Review)
 class ReviewAdmin(admin.ModelAdmin):
-    list_display = ('pizza', 'user', 'rating', 'created_at')
-    list_filter = ('rating',)
+    list_display = ('pizza', 'display_name', 'rating', 'approved', 'created_at')
+    list_filter = ('approved', 'rating')
+    list_editable = ('approved',)
+    search_fields = ('guest_name', 'comment', 'pizza__name')
     readonly_fields = ('created_at',)
+    actions = ['approve_reviews', 'unapprove_reviews']
+
+    @admin.action(description='Aproba recenziile selectate')
+    def approve_reviews(self, request, queryset):
+        queryset.update(approved=True)
+
+    @admin.action(description='Retrage aprobarea recenziilor selectate')
+    def unapprove_reviews(self, request, queryset):
+        queryset.update(approved=False)

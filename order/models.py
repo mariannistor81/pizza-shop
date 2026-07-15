@@ -20,6 +20,8 @@ class Order(models.Model):
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='orders')
     full_name = models.CharField(max_length=150)
     phone = models.CharField(max_length=30)
+    county = models.CharField(max_length=100, blank=True, verbose_name='Judet')
+    city = models.CharField(max_length=100, blank=True, verbose_name='Localitate')
     address = models.CharField(max_length=250)
     delivery_method = models.CharField(max_length=20, choices=DeliveryMethod.choices, default=DeliveryMethod.LIVRARE)
     payment_method = models.CharField(max_length=20, choices=PaymentMethod.choices, default=PaymentMethod.NUMERAR)

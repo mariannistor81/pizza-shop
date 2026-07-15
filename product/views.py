@@ -1,5 +1,6 @@
 
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from django.db.models import Prefetch
 from .models import Dish, Review, Category
 
@@ -14,7 +15,11 @@ def pizza_list(request):
 
 def pizza_detail(request, pk):
     pizza = get_object_or_404(Dish, pk=pk)
-    return render(request, 'product/pizza_detail.html', {'pizza': pizza})
+    review_submitted = request.GET.get('review_submitted') == '1'
+    return render(request, 'product/pizza_detail.html', {
+        'pizza': pizza,
+        'review_submitted': review_submitted,
+    })
 
 
 def add_review(request, pk):
@@ -27,4 +32,5 @@ def add_review(request, pk):
             rating=request.POST.get('rating', 5),
             comment=request.POST.get('comment', ''),
         )
+        return redirect(f"{reverse('product:pizza_detail', args=[pizza.pk])}?review_submitted=1")
     return redirect('product:pizza_detail', pk=pizza.pk)
