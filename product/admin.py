@@ -4,7 +4,8 @@ from .models import Category, Dish, HeroMessage, Review, Topping
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    list_display = ('name',)
+    list_display = ('name', 'order')
+    list_editable = ('order',)
     search_fields = ('name',)
 
 

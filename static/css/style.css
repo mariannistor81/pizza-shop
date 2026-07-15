@@ -352,12 +352,8 @@ h1, h2, h3 {
 .dish-price {
   font-family: var(--font-display);
   font-weight: 700;
-  color: var(--paprika-dark);
-  font-size: 1.05rem;
-}
-
-.featured-grid .dish-price {
   color: var(--char);
+  font-size: 1.25rem;
 }
 
 .toppings-list {
@@ -736,7 +732,7 @@ h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.15rem;
-  color: var(--paprika-dark);
+  color: var(--char);
 }
 
 /* ---------- semnatura: tracker de livrare ---------- */

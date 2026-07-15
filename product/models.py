@@ -5,6 +5,10 @@ from django.contrib.auth.models import User
 
 class Category(models.Model):
     name = models.CharField(max_length=100)
+    order = models.PositiveIntegerField(default=0, help_text="Ordinea de afisare in meniu (mai mic = primul)")
+
+    class Meta:
+        ordering = ['order', 'name']
 
     def __str__(self):
         return self.name

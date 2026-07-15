@@ -10,8 +10,20 @@ class OrderItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin): # regulile de editare si afisare.
-    list_display = ('id', 'full_name', 'phone', 'delivery_method', 'payment_method', 'status', 'paid', 'created_at') # coloanele din lista de comenzi
+    list_display = ('id', 'full_name', 'phone', 'order_total', 'delivery_method', 'payment_method', 'status', 'paid', 'created_at', 'daily_revenue') # coloanele din lista de comenzi
     list_filter = ('status', 'paid', 'delivery_method', 'payment_method', 'created_at') # adaug filtre la cautare
     list_editable = ('status', 'paid') #permite midiuficarea campurilor respective (ex: status si paid)
     search_fields = ('full_name', 'phone', 'county', 'city', 'address') # cautare dupa criterii in lista de comenzi
+    date_hierarchy = 'created_at' # permite navigarea rapida pe an/luna/zi
     inlines = [OrderItemInline] # afișează și permite gestionarea produselor (OrderItem) asociate fiecărei comenzi direct în pagina acesteia.
+
+    @admin.display(description='Total comanda')
+    def order_total(self, obj):
+        return f"{obj.get_total_price():.2f} lei"
+
+    @admin.display(description='Incasari zilnice')
+    def daily_revenue(self, obj):
+        day = obj.created_at.date()
+        orders_that_day = Order.objects.filter(created_at__date=day)
+        total = sum(o.get_total_price() for o in orders_that_day)
+        return f"{total:.2f} lei"

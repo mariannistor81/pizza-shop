@@ -8,7 +8,7 @@ def pizza_list(request):
     categories = list(
         Category.objects.prefetch_related(
             Prefetch('pizzas', queryset=Dish.objects.filter(available=True), to_attr='available_pizzas')
-        ).order_by('name')
+        ).order_by('order', 'name')
     )
     categories = [category for category in categories if category.available_pizzas]
     return render(request, 'product/pizza_list.html', {'categories': categories})
