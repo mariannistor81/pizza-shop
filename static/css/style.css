@@ -356,6 +356,10 @@ h1, h2, h3 {
   font-size: 1.05rem;
 }
 
+.featured-grid .dish-price {
+  color: var(--char);
+}
+
 .toppings-list {
   font-size: 0.82rem;
   color: var(--ash);
@@ -445,8 +449,8 @@ h1, h2, h3 {
 }
 
 .order-box {
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: var(--cream-warm);
+  border: 1px solid var(--line-warm);
   border-radius: var(--radius);
   padding: 1.2rem;
   margin-top: 1rem;

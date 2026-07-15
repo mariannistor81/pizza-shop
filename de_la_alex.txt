@@ -12,12 +12,12 @@ da
  da
 
 5. Sa apara doar recenziile verificate la produs. 
-inca nu
+da
 
 6. designul in cos modificat pe orizontal
  da
 
-TODOl:
+done:
 butoanele trebuiesc marite adauga in cos si finalizare comanda si tot.
 da
 

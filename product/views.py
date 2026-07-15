@@ -15,7 +15,14 @@ def pizza_list(request):
 
 def pizza_detail(request, pk):
     pizza = get_object_or_404(Dish, pk=pk)
-    review_submitted = request.GET.get('review_submitted') == '1'
+
+    review_submitted = False
+    submitted_review_id = request.GET.get('review_submitted')
+    if submitted_review_id:
+        review_submitted = Review.objects.filter(
+            id=submitted_review_id, pizza=pizza, approved=False
+        ).exists()
+
     return render(request, 'product/pizza_detail.html', {
         'pizza': pizza,
         'review_submitted': review_submitted,
@@ -25,12 +32,12 @@ def pizza_detail(request, pk):
 def add_review(request, pk):
     pizza = get_object_or_404(Dish, pk=pk)
     if request.method == 'POST':
-        Review.objects.create(
+        review = Review.objects.create(
             pizza=pizza,
             user=request.user if request.user.is_authenticated else None,
             guest_name=request.POST.get('username', '').strip(),
             rating=request.POST.get('rating', 5),
             comment=request.POST.get('comment', ''),
         )
-        return redirect(f"{reverse('product:pizza_detail', args=[pizza.pk])}?review_submitted=1")
+        return redirect(f"{reverse('product:pizza_detail', args=[pizza.pk])}?review_submitted={review.id}")
     return redirect('product:pizza_detail', pk=pizza.pk)
