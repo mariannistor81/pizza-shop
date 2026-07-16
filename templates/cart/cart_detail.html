@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load icons %}
 
 {% block title %}Cos - Pizzashop{% endblock %}
 
@@ -13,7 +14,7 @@
           <form class="remove-form" data-item-key="{{ item.key }}"
                 action="{% url 'cart:cart_remove' item.key %}" method="post">
             {% csrf_token %}
-            <button type="submit" class="cart-remove-btn" aria-label="Sterge produsul" title="Sterge">&times;</button>
+            <button type="submit" class="cart-remove-btn" aria-label="Sterge produsul" title="Sterge">{% icon 'delete' %}</button>
           </form>
 
           {% if item.pizza.image %}

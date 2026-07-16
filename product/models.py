@@ -62,16 +62,30 @@ class Dish(models.Model):
         return self.toppings.filter(available=True)
 
 
-class HeroMessage(models.Model):
-    text = models.CharField(max_length=150, help_text="Textul afisat in titlul mare din bannerul de pe pagina de start")
+class Section(models.Model):
+    """
+    Bloc de continut reutilizabil (titlu + subtitlu + imagine), folosit in diverse
+    locuri din site (ex: bannerul de pe pagina de start). Adauga o valoare noua in
+    Placement cand vrei sa folosesti Section si in alt loc din site.
+    """
+
+    class Placement(models.TextChoices):
+        HERO = 'hero', 'Banner principal (Acasa)'
+
+    placement = models.CharField(max_length=30, choices=Placement.choices, default=Placement.HERO)
+    title = models.CharField(max_length=150, blank=True, help_text="Titlul mare afisat in sectiune")
+    subtitle = models.CharField(max_length=250, blank=True, help_text="Textul secundar afisat sub titlu")
+    image = models.ImageField(upload_to='section/', blank=True, null=True, help_text="Imaginea de fundal/ilustrativa a sectiunii")
     active = models.BooleanField(default=True)
     order = models.PositiveIntegerField(default=0, help_text="Ordinea de afisare (mai mic = primul)")
 
     class Meta:
-        ordering = ['order', 'id']
+        ordering = ['placement', 'order', 'id']
+        verbose_name = 'Section'
+        verbose_name_plural = 'Section'
 
     def __str__(self):
-        return self.text
+        return self.title or f"Sectiune #{self.pk}"
 
 
 class Review(models.Model):

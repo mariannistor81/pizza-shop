@@ -1,5 +1,9 @@
 from django.shortcuts import render
-from product.models import Dish, HeroMessage
+from django.templatetags.static import static
+from product.models import Dish, Section
+
+DEFAULT_HERO_TITLE = 'Pizza cum trebuie'
+DEFAULT_HERO_SUBTITLE = 'Aluat dospit, sos de rosii coapte, ingrediente proaspete. Alege-ti felia si personalizeaz-o cu toppinguri.'
 
 
 def home(request):
@@ -14,11 +18,25 @@ def home(request):
         )
         featured_pizzas += extra
 
-    hero_messages = list(HeroMessage.objects.filter(active=True).values_list('text', flat=True))
-    if not hero_messages:
-        hero_messages = ['Pizza cum trebuie']
+    hero_sections = Section.objects.filter(placement=Section.Placement.HERO, active=True)
+    default_hero_image = static('img/pizza4.jpg')
+
+    hero_data = [
+        {
+            'title': section.title or DEFAULT_HERO_TITLE,
+            'subtitle': section.subtitle or DEFAULT_HERO_SUBTITLE,
+            'image': section.image.url if section.image else default_hero_image,
+        }
+        for section in hero_sections
+    ]
+    if not hero_data:
+        hero_data = [{
+            'title': DEFAULT_HERO_TITLE,
+            'subtitle': DEFAULT_HERO_SUBTITLE,
+            'image': default_hero_image,
+        }]
 
     return render(request, 'home.html', {
         'featured_pizzas': featured_pizzas,
-        'hero_messages': hero_messages,
+        'hero_data': hero_data,
     })

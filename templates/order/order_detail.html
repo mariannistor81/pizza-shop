@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load icons %}
 
 {% block title %}Comanda #{{ order.id }} - Pizzashop{% endblock %}
 
@@ -10,17 +11,17 @@
   <div class="tracker">
     <div class="tracker-step {% if order.status == 'pregatire' %}active{% else %}done{% endif %}">
       <div class="tracker-line"></div>
-      <div class="dot">🔥</div>
+      <div class="dot">{% icon 'fire' %}</div>
       <div class="label">In pregatire</div>
     </div>
     <div class="tracker-step {% if order.status == 'drum' %}active{% elif order.status == 'livrata' %}done{% endif %}">
       <div class="tracker-line"></div>
-      <div class="dot">🛵</div>
+      <div class="dot">{% icon 'delivery' %}</div>
       <div class="label">Pe drum</div>
     </div>
     <div class="tracker-step {% if order.status == 'livrata' %}active{% endif %}">
       <div class="tracker-line"></div>
-      <div class="dot">🏠</div>
+      <div class="dot">{% icon 'delivered' %}</div>
       <div class="label">Livrata</div>
     </div>
   </div>

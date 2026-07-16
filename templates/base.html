@@ -1,4 +1,4 @@
-{% load static %}
+{% load static icons %}
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -7,6 +7,7 @@
   <title>{% block title %}Pizzashop{% endblock %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
@@ -16,10 +17,10 @@
       <a href="{% url 'home' %}">Acasa</a>
       <a href="{% url 'product:pizza_list' %}">Meniu</a>
       <a href="{% url 'cart:cart_detail' %}" style="position:relative;">
-        🛒
+        {% icon 'cart' %}
         {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
       </a>
-      <a href="/admin/">⚙️</a>
+      <a href="/admin/">{% icon 'settings' %}</a>
     </nav>
   </header>
   <div class="check-strip"></div>

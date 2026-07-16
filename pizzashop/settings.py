@@ -40,8 +40,23 @@ INSTALLED_APPS = [
     'cart',
     'order',
     'product',
+    'django_icons',
 ]
 
+DJANGO_ICONS = {
+    "ICONS": {
+        "edit": {"name": "fa-solid fa-pencil"},
+        "cart": {"name": "fa-solid fa-cart-shopping"},
+        "settings": {"name": "fa-solid fa-gear"},
+        "home": {"name": "fa-solid fa-house"},
+        "user": {"name": "fa-solid fa-user"},
+        "star": {"name": "fa-solid fa-star"},
+        "delete": {"name": "fa-solid fa-xmark"},
+        "fire": {"name": "fa-solid fa-fire"},
+        "delivery": {"name": "fa-solid fa-motorcycle"},
+        "delivered": {"name": "fa-solid fa-house-circle-check"},
+    },
+}
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -51,6 +66,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
 
 ROOT_URLCONF = 'pizzashop.urls'
 

@@ -17,11 +17,11 @@ class OrderAdmin(admin.ModelAdmin): # regulile de editare si afisare.
     date_hierarchy = 'created_at' # permite navigarea rapida pe an/luna/zi
     inlines = [OrderItemInline] # afișează și permite gestionarea produselor (OrderItem) asociate fiecărei comenzi direct în pagina acesteia.
 
-    @admin.display(description='Total comanda')
+    @admin.display(description='Total Order')
     def order_total(self, obj):
         return f"{obj.get_total_price():.2f} lei"
 
-    @admin.display(description='Incasari zilnice')
+    @admin.display(description='Daily income')
     def daily_revenue(self, obj):
         day = obj.created_at.date()
         orders_that_day = Order.objects.filter(created_at__date=day)

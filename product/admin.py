@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Dish, HeroMessage, Review, Topping
+from .models import Category, Dish, Review, Section, Topping
 
 
 @admin.register(Category)
@@ -26,12 +26,13 @@ class DishAdmin(admin.ModelAdmin):
     filter_horizontal = ('toppings',)
 
 
-@admin.register(HeroMessage)
-class HeroMessageAdmin(admin.ModelAdmin):
-    list_display = ('text', 'active', 'order')
+@admin.register(Section)
+class SectionAdmin(admin.ModelAdmin):
+    list_display = ('title', 'placement', 'subtitle', 'active', 'order')
     list_editable = ('active', 'order')
-    list_filter = ('active',)
-    search_fields = ('text',)
+    list_display_links = ('title',)
+    list_filter = ('placement', 'active')
+    search_fields = ('title', 'subtitle')
 
 
 @admin.register(Review)

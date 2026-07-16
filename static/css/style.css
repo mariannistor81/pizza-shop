@@ -214,7 +214,10 @@ h1, h2, h3 {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../img/pizza4.jpg") no-repeat center right / cover;
+  background-image: var(--hero-bg-image, url("../img/pizza4.jpg"));
+  background-repeat: no-repeat;
+  background-position: center right;
+  background-size: cover;
 }
 
 .hero::after {
@@ -268,6 +271,8 @@ h1, h2, h3 {
 
 .menu-category h2 {
   margin-bottom: 1.1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--olive-bright);
 }
 
 .dish-grid {
@@ -529,7 +534,7 @@ h1, h2, h3 {
 .review-form .field input[type="text"],
 .review-form .field select,
 .review-form .field textarea {
-  background: var(--paper);
+  background: var(--bg-green);
 }
 
 .field {
@@ -692,6 +697,7 @@ h1, h2, h3 {
 .checkout-form .field select,
 .checkout-form .field textarea {
   font-size: 1.1rem;
+  background: var(--bg-green);
 }
 
 .delivery-text {

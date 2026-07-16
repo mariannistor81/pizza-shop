@@ -1,22 +1,23 @@
 {% extends "base.html" %}
 
+
 {% block title %}Pizzashop - Acasa{% endblock %}
 
 {% block content %}
-  <div class="hero">
+  <div class="hero" style="--hero-bg-image: url('{{ hero_data.0.image }}');">
   <div class="hero-content">
     <div class="eyebrow" style="color:#c9bfa6;">Copta in vatra pe lemne</div>
-    <h1 id="hero-title">{{ hero_messages.0 }}</h1>
-    <p>Aluat dospit, sos de rosii coapte, ingrediente proaspete. Alege-ti felia si personalizeaz-o cu toppinguri.</p>
+    <h1 id="hero-title">{{ hero_data.0.title }}</h1>
+    <p id="hero-subtitle">{{ hero_data.0.subtitle }}</p>
     <a href="{% url 'product:pizza_list' %}" class="btn btn-primary" style="font-size:1.1rem; padding:0.9rem 1.5rem;">Vezi meniul</a>
   </div>
 </div>
 
   {% if featured_pizzas %}
     <div style="text-align:center; margin-bottom:1.2rem; margin-top:30px;">
-      <div class="eyebrow">Alegerea zilei</div>
-      <h2 style="margin-bottom:0.3rem;">Recomandarile noastre</h2>
-      <p style="color:var(--ash); margin:0;">Cele mai indragite retete din meniu</p>
+      <div class="eyebrow" style="font-size:0.85rem;">Alegerea zilei</div>
+      <h2 style="margin-bottom:0.3rem; font-size:2rem;">Recomandarile noastre</h2>
+      <p style="color:var(--ash); margin:0; font-size:1.1rem;">Cele mai indragite retete din meniu</p>
     </div>
     <div class="dish-grid featured-grid" style="margin:0 auto 2rem;">
       {% for pizza in featured_pizzas %}
@@ -41,18 +42,23 @@
 
   <p style="text-align:center;"><a href="{% url 'product:pizza_list' %}" class="btn btn-outline">Vezi meniul</a></p>
 
-  {{ hero_messages|json_script:"hero-messages-data" }}
+  {{ hero_data|json_script:"hero-data" }}
   <script>
     (function () {
-      var dataEl = document.getElementById('hero-messages-data');
+      var dataEl = document.getElementById('hero-data');
       var titleEl = document.getElementById('hero-title');
+      var subtitleEl = document.getElementById('hero-subtitle');
+      var heroEl = document.querySelector('.hero');
       if (!dataEl || !titleEl) return;
-      var heroTexts = JSON.parse(dataEl.textContent);
-      if (heroTexts.length < 2) return;
+      var sections = JSON.parse(dataEl.textContent);
+      if (sections.length < 2) return;
       var index = 0;
       setInterval(function () {
-        index = (index + 1) % heroTexts.length;
-        titleEl.textContent = heroTexts[index];
+        index = (index + 1) % sections.length;
+        var section = sections[index];
+        titleEl.textContent = section.title;
+        if (subtitleEl) subtitleEl.textContent = section.subtitle;
+        if (heroEl) heroEl.style.setProperty('--hero-bg-image', "url('" + section.image + "')");
       }, 60000);
     })();
   </script>
