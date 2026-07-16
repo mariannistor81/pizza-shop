@@ -14,7 +14,8 @@
   --ash: #6b6259;
   --line: #cddbc0;
   --cream-warm: #eef4e1;
-  --line-warm: #cfe0ac;
+  --line-warm: #b9d086;
+  --bg-green: #cfe0b0;
 
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -29,7 +30,7 @@
 
 body {
   margin: 0;
-  background: var(--semolina);
+  background: var(--bg-green);
   color: var(--char);
   font-family: var(--font-body);
   line-height: 1.55;
@@ -74,7 +75,7 @@ h1, h2, h3 {
 .brand {
   font-family: "Manrope", "Inter", sans-serif;
   font-weight: 800;
-  font-size: 1.35rem;
+  font-size: 1.6rem;
   letter-spacing: -0.01em;
   color: var(--paper);
   text-decoration: none;
@@ -342,6 +343,18 @@ h1, h2, h3 {
   color: var(--olive);
 }
 
+.featured-grid .dish-name {
+  font-size: 1.3rem;
+}
+
+.featured-grid .dish-category {
+  font-size: 0.78rem;
+}
+
+.featured-grid .dish-stars {
+  font-size: 1rem;
+}
+
 .dish-description {
   font-size: 0.85rem;
   color: var(--ash);
@@ -445,8 +458,8 @@ h1, h2, h3 {
 }
 
 .order-box {
-  background: var(--cream-warm);
-  border: 1px solid var(--line-warm);
+  background: #e0edc4;
+  border: 1px solid #a8c374;
   border-radius: var(--radius);
   padding: 1.2rem;
   margin-top: 1rem;
@@ -460,16 +473,17 @@ h1, h2, h3 {
   font-family: var(--font-body);
 }
 
-.note-input {
+.note-input,
+.field textarea.note-input {
   width: 100%;
   min-height: 2.4rem;
   padding: 0.4rem 0.6rem;
-  border: 1px solid var(--line);
+  border: 1px solid #a8c374;
   border-radius: 4px;
   font-family: var(--font-body);
   font-size: 0.85rem;
   resize: vertical;
-  background: var(--semolina);
+  background: #e0edc4;
   color: var(--char);
 }
 
@@ -482,8 +496,8 @@ h1, h2, h3 {
 }
 
 .review {
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: #e0edc4;
+  border: 1px solid #a8c374;
   border-radius: var(--radius);
   padding: 1rem 1.2rem;
   margin-bottom: 0.8rem;
@@ -505,11 +519,17 @@ h1, h2, h3 {
 }
 
 .review-form {
-  background: var(--paper);
-  border: 1px solid var(--line);
+  background: #e0edc4;
+  border: 1px solid #a8c374;
   border-radius: var(--radius);
   padding: 1.2rem;
   margin-top: 1.2rem;
+}
+
+.review-form .field input[type="text"],
+.review-form .field select,
+.review-form .field textarea {
+  background: var(--paper);
 }
 
 .field {
@@ -554,8 +574,8 @@ h1, h2, h3 {
 
 .cart-card {
   position: relative;
-  background: var(--cream-warm);
-  border: 1px solid var(--line-warm);
+  background: #e0edc4;
+  border: 1px solid #a8c374;
   border-radius: var(--radius);
   padding: 1.1rem;
   display: flex;
@@ -605,12 +625,17 @@ h1, h2, h3 {
   min-width: 0;
 }
 
+.cart-card .dish-name {
+  font-size: 1.3rem;
+}
+
 .cart-card-price-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
   flex-wrap: wrap;
+  font-size: 1.05rem;
 }
 
 .cart-card-actions {
@@ -659,6 +684,20 @@ h1, h2, h3 {
   gap: 1.5rem;
 }
 
+.checkout-form .field label {
+  font-size: 0.85rem;
+}
+
+.checkout-form .field input[type="text"],
+.checkout-form .field select,
+.checkout-form .field textarea {
+  font-size: 1.1rem;
+}
+
+.delivery-text {
+  font-size: 1.1rem;
+}
+
 @media (max-width: 640px) {
   .checkout-grid {
     grid-template-columns: 1fr;
@@ -666,8 +705,8 @@ h1, h2, h3 {
 }
 
 .summary-box {
-  background: var(--cream-warm);
-  border: 1px solid var(--line-warm);
+  background: #e0edc4;
+  border: 1px solid #a8c374;
   border-radius: var(--radius);
   padding: 1.4rem;
 }

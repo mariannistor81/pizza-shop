@@ -24,7 +24,7 @@
             <div class="dish-name">{{ item.pizza.name }}</div>
 
             {% if item.toppings %}
-              <p style="margin:0.3rem 0; font-size:0.85rem; color:var(--ash);">
+              <p style="margin:0.3rem 0; font-size:0.95rem; color:var(--ash);">
                 + {% for t in item.toppings %}{{ t.name }} (+{{ t.price }} lei){% if not forloop.last %}, {% endif %}{% endfor %}
               </p>
             {% endif %}

@@ -42,24 +42,24 @@
 
     <div class="summary-box">
       <h3>Metoda de plata</h3>
-      <p style="margin:0.3rem 0;">{{ order.get_payment_method_display }}</p>
+      <p class="delivery-text" style="margin:0.3rem 0;">{{ order.get_payment_method_display }}</p>
     </div>
 
     <div class="summary-box">
       <h3>Modalitate de livrare</h3>
-      <p style="margin:0.3rem 0;">{{ order.get_delivery_method_display }}</p>
+      <p class="delivery-text" style="margin:0.3rem 0;">{{ order.get_delivery_method_display }}</p>
     </div>
 
     <div class="summary-box">
       <h3>Date livrare</h3>
-      <p style="margin:0.3rem 0;">{{ order.full_name }}</p>
-      <p style="margin:0.3rem 0;">{{ order.phone }}</p>
+      <p class="delivery-text" style="margin:0.3rem 0;">{{ order.full_name }}</p>
+      <p class="delivery-text" style="margin:0.3rem 0;">{{ order.phone }}</p>
       {% if order.county or order.city %}
-        <p style="margin:0.3rem 0;">{{ order.county }}{% if order.county and order.city %}, {% endif %}{{ order.city }}</p>
+        <p class="delivery-text" style="margin:0.3rem 0;">{{ order.county }}{% if order.county and order.city %}, {% endif %}{{ order.city }}</p>
       {% endif %}
-      <p style="margin:0.3rem 0;">{{ order.address }}</p>
+      <p class="delivery-text" style="margin:0.3rem 0;">{{ order.address }}</p>
       {% if order.delivery_note %}
-        <p style="margin:0.6rem 0 0;"><strong>Mentiuni finale livrare:</strong><br>{{ order.delivery_note }}</p>
+        <p class="delivery-text" style="margin:0.6rem 0 0;"><strong>Mentiuni finale livrare:</strong><br>{{ order.delivery_note }}</p>
       {% endif %}
     </div>
   </div>
