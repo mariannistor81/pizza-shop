@@ -3,7 +3,7 @@
 {% block title %}Finalizare comanda - Pizzashop{% endblock %}
 
 {% block content %}
-  <div class="eyebrow">Ultimul pas</div>
+  <div class="eyebrow checkout-eyebrow">Ultimul pas</div>
   <h1>Finalizeaza comanda</h1>
 
   <div class="checkout-grid">
@@ -92,5 +92,5 @@
     </form>
   </div>
 
-  <p style="margin-top:1.5rem;"><a href="{% url 'cart:cart_detail' %}" class="btn btn-outline">Inapoi la cos</a></p>
+  <p style="margin-top:1.5rem;"><a href="{% url 'cart:cart_detail' %}" class="btn btn-outline" style="font-size:0.85rem; padding:0.8rem 1.1rem;">Inapoi la cos</a></p>
 {% endblock %}

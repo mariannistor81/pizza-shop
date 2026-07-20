@@ -28,11 +28,11 @@ class DishAdmin(admin.ModelAdmin):
 
 @admin.register(Section)
 class SectionAdmin(admin.ModelAdmin):
-    list_display = ('title', 'placement', 'subtitle', 'active', 'order')
+    list_display = ('title', 'placement', 'upper_title', 'subtitle', 'active', 'order')
     list_editable = ('active', 'order')
     list_display_links = ('title',)
     list_filter = ('placement', 'active')
-    search_fields = ('title', 'subtitle')
+    search_fields = ('title', 'upper_title', 'subtitle')
 
 
 @admin.register(Review)

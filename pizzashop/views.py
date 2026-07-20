@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.templatetags.static import static
 from product.models import Dish, Section
 
+DEFAULT_HERO_UPPER_TITLE = 'Copta in vatra pe lemne'
 DEFAULT_HERO_TITLE = 'Pizza cum trebuie'
 DEFAULT_HERO_SUBTITLE = 'Aluat dospit, sos de rosii coapte, ingrediente proaspete. Alege-ti felia si personalizeaz-o cu toppinguri.'
 
@@ -23,6 +24,7 @@ def home(request):
 
     hero_data = [
         {
+            'upper_title': section.upper_title or DEFAULT_HERO_UPPER_TITLE,
             'title': section.title or DEFAULT_HERO_TITLE,
             'subtitle': section.subtitle or DEFAULT_HERO_SUBTITLE,
             'image': section.image.url if section.image else default_hero_image,
@@ -31,6 +33,7 @@ def home(request):
     ]
     if not hero_data:
         hero_data = [{
+            'upper_title': DEFAULT_HERO_UPPER_TITLE,
             'title': DEFAULT_HERO_TITLE,
             'subtitle': DEFAULT_HERO_SUBTITLE,
             'image': default_hero_image,

@@ -6,7 +6,7 @@
 {% block content %}
   <div class="hero" style="--hero-bg-image: url('{{ hero_data.0.image }}');">
   <div class="hero-content">
-    <div class="eyebrow" style="color:#c9bfa6;">Copta in vatra pe lemne</div>
+    <div class="eyebrow" id="hero-upper-title" style="color:#c9bfa6;">{{ hero_data.0.upper_title }}</div>
     <h1 id="hero-title">{{ hero_data.0.title }}</h1>
     <p id="hero-subtitle">{{ hero_data.0.subtitle }}</p>
     <a href="{% url 'product:pizza_list' %}" class="btn btn-primary" style="font-size:1.1rem; padding:0.9rem 1.5rem;">Vezi meniul</a>
@@ -46,6 +46,7 @@
   <script>
     (function () {
       var dataEl = document.getElementById('hero-data');
+      var upperTitleEl = document.getElementById('hero-upper-title');
       var titleEl = document.getElementById('hero-title');
       var subtitleEl = document.getElementById('hero-subtitle');
       var heroEl = document.querySelector('.hero');
@@ -56,6 +57,7 @@
       setInterval(function () {
         index = (index + 1) % sections.length;
         var section = sections[index];
+        if (upperTitleEl) upperTitleEl.textContent = section.upper_title;
         titleEl.textContent = section.title;
         if (subtitleEl) subtitleEl.textContent = section.subtitle;
         if (heroEl) heroEl.style.setProperty('--hero-bg-image', "url('" + section.image + "')");

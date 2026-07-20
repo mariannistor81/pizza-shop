@@ -73,6 +73,7 @@ class Section(models.Model):
         HERO = 'hero', 'Banner principal (Acasa)'
 
     placement = models.CharField(max_length=30, choices=Placement.choices, default=Placement.HERO)
+    upper_title = models.CharField(max_length=100, blank=True, help_text="Textul mic afisat deasupra titlului (ex: Copta in vatra pe lemne)")
     title = models.CharField(max_length=150, blank=True, help_text="Titlul mare afisat in sectiune")
     subtitle = models.CharField(max_length=250, blank=True, help_text="Textul secundar afisat sub titlu")
     image = models.ImageField(upload_to='section/', blank=True, null=True, help_text="Imaginea de fundal/ilustrativa a sectiunii")

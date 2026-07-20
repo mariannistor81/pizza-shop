@@ -675,6 +675,26 @@ h1, h2, h3 {
   color: var(--char);
 }
 
+.cart-total-bar .eyebrow {
+  font-size: 0.9rem;
+}
+
+.cart-eyebrow {
+  font-size: 0.9rem;
+}
+
+.checkout-eyebrow {
+  font-size: 0.9rem;
+}
+
+#hero-upper-title {
+  font-size: 0.9rem;
+}
+
+.delivery-note-form .field label {
+  font-size: 0.9rem;
+}
+
 /* ---------- checkout / order ---------- */
 
 .checkout-grid {

@@ -1,0 +1,83 @@
+Table Category {
+  id integer [pk, increment]
+  name varchar
+  order integer [default: 0]
+}
+
+Table Topping {
+  id integer [pk, increment]
+  name varchar [unique]
+  price decimal
+  available boolean [default: true]
+}
+
+Table Dish {
+  id integer [pk, increment]
+  category_id integer [ref: > Category.id]
+  name varchar
+  description text
+  price decimal
+  image varchar
+  available boolean [default: true]
+  featured boolean [default: false]
+}
+
+Table Dish_Toppings {
+  dish_id integer [ref: > Dish.id]
+  topping_id integer [ref: > Topping.id]
+}
+
+Table Section {
+  id integer [pk, increment]
+  placement varchar
+  title varchar
+  subtitle varchar
+  image varchar
+  active boolean [default: true]
+  order integer [default: 0]
+}
+
+Table Review {
+  id integer [pk, increment]
+  pizza_id integer [ref: > Dish.id]
+  user_id integer [ref: > User.id, null]
+  guest_name varchar
+  rating integer [default: 5]
+  comment text
+  approved boolean [default: false]
+  created_at datetime
+}
+
+Table User {
+  id integer [pk, increment]
+  username varchar
+}
+
+Table Order {
+  id integer [pk, increment]
+  user_id integer [ref: > User.id, null]
+  full_name varchar
+  phone varchar
+  county varchar
+  city varchar
+  address varchar
+  delivery_method varchar
+  payment_method varchar
+  delivery_note varchar
+  created_at datetime
+  paid boolean [default: false]
+  status varchar
+}
+
+Table OrderItem {
+  id integer [pk, increment]
+  order_id integer [ref: > Order.id]
+  pizza_id integer [ref: > Dish.id, null]
+  price decimal
+  quantity integer [default: 1]
+}
+
+Table OrderItem_Toppings {
+  order_item_id integer [ref: > OrderItem.id]
+  topping_id integer [ref: > Topping.id]
+}
