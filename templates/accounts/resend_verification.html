@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Retrimite confirmarea - Pizzashop{% endblock %}
+
+{% block content %}
+  <div class="auth-page">
+    <div class="eyebrow">Confirmare cont</div>
+    <h1>Retrimite emailul de confirmare</h1>
+    <p style="color:var(--ash); margin-top:0.3rem;">Introdu emailul cu care te-ai inregistrat si iti trimitem din nou linkul de activare.</p>
+
+    <div class="auth-box">
+      <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary" style="display:block; width:100%; margin-top:0.6rem; font-size:1.05rem; padding:0.8rem 1.1rem; color:#fff;">Retrimite linkul</button>
+      </form>
+
+      <p style="margin-top:1.2rem; font-size:0.9rem; color:var(--ash);">
+        <a href="{% url 'accounts:login' %}">Inapoi la autentificare</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}

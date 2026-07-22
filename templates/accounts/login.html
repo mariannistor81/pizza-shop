@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Autentificare - Pizzashop{% endblock %}
+
+{% block content %}
+  <div class="auth-page">
+    <div class="eyebrow">Bine ai revenit</div>
+    <h1>Autentifica-te</h1>
+
+    <div class="auth-box">
+      <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <ul class="form-errors">
+            {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <button type="submit" class="btn btn-primary" style="display:block; width:100%; margin-top:0.6rem; font-size:1.05rem; padding:0.8rem 1.1rem; color:#fff;">Autentificare</button>
+      </form>
+
+      <p style="margin-top:1.2rem; font-size:0.9rem; color:var(--ash);">
+        Nu ai cont inca? <a href="{% url 'accounts:register' %}">Inregistreaza-te</a>
+      </p>
+      <p style="margin-top:0.4rem; font-size:0.9rem; color:var(--ash);">
+        Nu ai primit emailul de confirmare? <a href="{% url 'accounts:resend_verification' %}">Retrimite-l</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}

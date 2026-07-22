@@ -57,27 +57,27 @@
         <h3>Date livrare</h3>
         <div class="field">
           <label for="full_name">Nume complet</label>
-          <input type="text" name="full_name" id="full_name" required>
+          <input type="text" name="full_name" id="full_name" value="{{ initial_full_name }}" required>
         </div>
 
         <div class="field">
           <label for="phone">Telefon</label>
-          <input type="text" name="phone" id="phone" required>
+          <input type="text" name="phone" id="phone" value="{{ initial_phone }}" required>
         </div>
 
         <div class="field">
           <label for="county">Judetul</label>
-          <input type="text" name="county" id="county" required>
+          <input type="text" name="county" id="county" value="{{ initial_county }}" required>
         </div>
 
         <div class="field">
           <label for="city">Localitatea</label>
-          <input type="text" name="city" id="city" required>
+          <input type="text" name="city" id="city" value="{{ initial_city }}" required>
         </div>
 
         <div class="field">
           <label for="address">Adresa livrare</label>
-          <textarea name="address" id="address" required></textarea>
+          <textarea name="address" id="address" required>{{ initial_address }}</textarea>
         </div>
 
         {% if cart.get_delivery_note %}

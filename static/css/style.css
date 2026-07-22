@@ -569,6 +569,87 @@ h1, h2, h3 {
   resize: vertical;
 }
 
+/* ---------- auth (login/register/profile) ---------- */
+
+.auth-page {
+  max-width: 440px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.auth-box {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.auth-form .field input[type="text"],
+.auth-form .field input[type="password"],
+.auth-form .field input[type="email"] {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--semolina);
+  color: var(--char);
+}
+
+.field-help {
+  font-size: 0.72rem;
+  color: var(--ash);
+  margin: 0.25rem 0 0;
+  line-height: 1.35;
+}
+
+.field-help ul {
+  margin: 0.15rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.field-help li {
+  margin-bottom: 0.1rem;
+}
+
+.field-error {
+  font-size: 0.8rem;
+  color: var(--paprika-dark);
+  margin: 0.25rem 0 0;
+}
+
+.form-errors {
+  list-style: none;
+  padding: 0.6rem 0.8rem;
+  margin: 0 0 0.9rem;
+  border: 1px solid var(--paprika);
+  color: var(--paprika-dark);
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.messages {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+}
+
+.messages .message {
+  padding: 0.6rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  margin-bottom: 0.5rem;
+  background: var(--bg-green);
+  border: 1px solid var(--olive-bright);
+  color: var(--char);
+}
+
+.messages .message.error {
+  background: #f6dcd2;
+  border-color: var(--paprika);
+  color: var(--paprika-dark);
+}
+
 /* ---------- cart ---------- */
 
 .cart-grid {

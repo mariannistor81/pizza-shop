@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.templatetags.static import static
 from product.models import Dish, Section
 
-DEFAULT_HERO_UPPER_TITLE = 'Copta in vatra pe lemne'
+DEFAULT_HERO_UPPER_TITLE = 'Coapta in vatra pe lemne'
 DEFAULT_HERO_TITLE = 'Pizza cum trebuie'
 DEFAULT_HERO_SUBTITLE = 'Aluat dospit, sos de rosii coapte, ingrediente proaspete. Alege-ti felia si personalizeaz-o cu toppinguri.'
 

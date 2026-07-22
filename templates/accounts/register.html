@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Creeaza cont - Pizzashop{% endblock %}
+
+{% block content %}
+  <div class="auth-page">
+    <div class="eyebrow">Cont nou</div>
+    <h1>Creeaza-ti un cont</h1>
+    <p style="color:var(--ash); margin-top:0.3rem;">Iti salvezi datele de livrare si iti vezi istoricul comenzilor.</p>
+
+    <div class="auth-box">
+      <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <ul class="form-errors">
+            {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="field-help">{{ field.help_text }}</div>{% endif %}
+            {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary" style="display:block; width:100%; margin-top:0.6rem; font-size:1.05rem; padding:0.8rem 1.1rem; color:#fff;">Creeaza cont</button>
+      </form>
+
+      <p style="margin-top:1.2rem; font-size:0.9rem; color:var(--ash);">
+        Ai deja cont? <a href="{% url 'accounts:login' %}">Autentifica-te</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}

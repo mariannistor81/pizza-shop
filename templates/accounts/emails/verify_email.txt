@@ -1,0 +1,10 @@
+Salut {{ user.first_name|default:user.username }},
+
+Multumim ca ti-ai creat cont pe Pizzashop!
+
+Pentru a-ti activa contul, acceseaza linkul de mai jos:
+{{ verify_url }}
+
+Daca nu ai creat tu acest cont, poti ignora acest email.
+
+Pizzashop

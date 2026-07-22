@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Contul meu - Pizzashop{% endblock %}
+
+{% block content %}
+  <div class="eyebrow">Contul meu</div>
+  <h1>Salut, {{ user.first_name|default:user.username }}!</h1>
+
+  <div class="checkout-grid">
+    <div class="summary-box">
+      <h3>Datele mele</h3>
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+
+        <h3 style="margin-top:1.2rem;">Date de livrare</h3>
+        {% for field in details_form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary" style="font-size:0.95rem; padding:0.7rem 1rem; color:#fff;">Salveaza modificarile</button>
+      </form>
+
+      <form method="post" action="{% url 'accounts:logout' %}" style="margin-top:1rem;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline" style="font-size:0.85rem; padding:0.7rem 1rem;">Delogare</button>
+      </form>
+    </div>
+
+    <div class="summary-box">
+      <h3>Comenzile mele</h3>
+      {% if orders %}
+        <ul style="padding-left:1.1rem;">
+          {% for order in orders %}
+            <li style="margin-bottom:0.5rem;">
+              <a href="{% url 'order:order_detail' order.id %}">Comanda #{{ order.id }}</a>
+              &middot; {{ order.created_at|date:"d M Y" }}
+              &middot; {{ order.get_total_price }} lei
+              &middot; <span class="delivery-text">{{ order.get_status_display }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color:var(--ash);">Nu ai plasat inca nicio comanda.</p>
+        <p style="margin-top:0.8rem;"><a href="{% url 'product:pizza_list' %}" class="btn btn-primary" style="font-size:0.9rem; padding:0.7rem 1rem; color:#fff;">Vezi meniul</a></p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

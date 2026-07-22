@@ -42,7 +42,28 @@ def order_create(request):
             cart.clear()
             return redirect('order:order_detail', order_id=order.id)
 
-    return render(request, 'order/order_create.html', {'cart': cart})
+    initial_full_name = ''
+    initial_phone = ''
+    initial_county = ''
+    initial_city = ''
+    initial_address = ''
+    if request.user.is_authenticated:
+        initial_full_name = request.user.get_full_name() or request.user.username
+        profile = getattr(request.user, 'profile', None)
+        if profile:
+            initial_phone = profile.phone
+            initial_county = profile.county
+            initial_city = profile.city
+            initial_address = profile.address
+
+    return render(request, 'order/order_create.html', {
+        'cart': cart,
+        'initial_full_name': initial_full_name,
+        'initial_phone': initial_phone,
+        'initial_county': initial_county,
+        'initial_city': initial_city,
+        'initial_address': initial_address,
+    })
 
 
 def order_detail(request, order_id):

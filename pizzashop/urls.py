@@ -10,6 +10,7 @@ urlpatterns = [
     path('meniu/', include('product.urls')),   # → pizza_list, pizza_detail
     path('cart/', include('cart.urls')),        # → cart_detail, cart_add...
     path('order/', include('order.urls')),      # → order_create
+    path('cont/', include('accounts.urls')),    # → register, login, logout, profile
 ]
 
 if settings.DEBUG:
