@@ -11,6 +11,7 @@ urlpatterns = [
     path('cart/', include('cart.urls')),        # → cart_detail, cart_add...
     path('order/', include('order.urls')),      # → order_create
     path('cont/', include('accounts.urls')),    # → register, login, logout, profile
+    path('contact/', include('contact.urls')),  # → formular de contact
 ]
 
 if settings.DEBUG:

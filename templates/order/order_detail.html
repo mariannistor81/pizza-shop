@@ -38,7 +38,17 @@
           </li>
         {% endfor %}
       </ul>
-      <p style="margin-top:1rem;"><strong>Total: {{ order.get_total_price }} lei</strong></p>
+      {% if order.discount_code %}
+        <p style="margin-top:1rem;">Subtotal: {{ order.get_total_price }} lei</p>
+        {% if order.discount_percent %}
+          <p>Reducere ({{ order.discount_code }}, &minus;{{ order.discount_percent|floatformat:"-2" }}%): &minus;{{ order.discount_amount }} lei</p>
+        {% else %}
+          <p>Reducere ({{ order.discount_code }}): &minus;{{ order.discount_amount }} lei</p>
+        {% endif %}
+        <p><strong>Total: {{ order.get_grand_total }} lei</strong></p>
+      {% else %}
+        <p style="margin-top:1rem;"><strong>Total: {{ order.get_total_price }} lei</strong></p>
+      {% endif %}
     </div>
 
     <div class="summary-box">

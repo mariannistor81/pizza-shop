@@ -32,7 +32,7 @@
 
             <div class="cart-card-price-row">
               <p style="margin:0.3rem 0;">Pret unitar: {{ item.unit_price }} lei</p>
-              <p style="margin:0.3rem 0;">
+              <p class="cart-card-subtotal" style="margin:0.3rem 0;">
                 <strong>Subtotal: <span id="subtotal-{{ item.key }}">{{ item.total_price }}</span> lei</strong>
               </p>
             </div>
@@ -50,10 +50,35 @@
       {% endfor %}
     </div>
 
+    {% with discount=cart.get_discount %}
+    {% if not discount.0 %}
+      <div class="discount-box">
+        <form action="{% url 'cart:cart_apply_discount' %}" method="post" class="discount-form">
+          {% csrf_token %}
+          <div class="field" style="margin-bottom:0;">
+            <label for="discount-code">Cod reducere</label>
+            <div class="discount-input-row">
+              <input type="text" name="code" id="discount-code" placeholder="ex: PIZZA10">
+              <button type="submit" class="btn btn-outline" style="font-size:0.9rem; padding:0.6rem 1rem;">Aplica</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    {% endif %}
+
+    {% if discount.0 %}
+      <div class="cart-total-bar cart-discount-row">
+        <span class="eyebrow">Cod {{ discount.0.code }}</span>
+        <span class="total-amount discount-amount">
+          {% if discount.0.discount_type == 'procent' %}&minus;{{ discount.0.amount|floatformat:"-2" }}%{% else %}&minus;{{ discount.1 }} lei{% endif %}
+        </span>
+      </div>
+    {% endif %}
     <div class="cart-total-bar">
       <span class="eyebrow">Total comanda</span>
-      <span class="total-amount"><span id="cart-total">{{ cart.get_total_price }}</span> lei</span>
+      <span class="total-amount"><span id="cart-total">{{ cart.get_final_total }}</span> lei</span>
     </div>
+    {% endwith %}
 
     <form class="delivery-note-form" action="{% url 'cart:cart_set_delivery_note' %}" method="post" style="margin-top:1.2rem;">
       {% csrf_token %}

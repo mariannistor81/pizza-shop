@@ -45,7 +45,7 @@
             <li style="margin-bottom:0.5rem;">
               <a href="{% url 'order:order_detail' order.id %}">Comanda #{{ order.id }}</a>
               &middot; {{ order.created_at|date:"d M Y" }}
-              &middot; {{ order.get_total_price }} lei
+              &middot; {{ order.get_grand_total }} lei
               &middot; <span class="delivery-text">{{ order.get_status_display }}</span>
             </li>
           {% endfor %}

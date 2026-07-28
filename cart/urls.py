@@ -1,5 +1,8 @@
 from django.urls import path
-from .views import cart_detail, cart_add, cart_update, cart_remove, cart_set_delivery_note
+from .views import (
+    cart_detail, cart_add, cart_update, cart_remove, cart_set_delivery_note,
+    cart_apply_discount,
+)
 
 app_name = "cart"
 
@@ -9,4 +12,5 @@ urlpatterns = [
     path('update/<str:item_key>/', cart_update, name='cart_update'),
     path('note/', cart_set_delivery_note, name='cart_set_delivery_note'),
     path('remove/<str:item_key>/', cart_remove, name='cart_remove'),
+    path('discount/apply/', cart_apply_discount, name='cart_apply_discount'),
 ]

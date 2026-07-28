@@ -1,7 +1,6 @@
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from django.core.exceptions import ValidationError
 
 from .models import Profile
 
@@ -32,8 +31,6 @@ class RegisterForm(UserCreationForm):
     def save(self, commit=True):
         user = super().save(commit=False)
         user.email = self.cleaned_data['email']
-        # Contul ramane inactiv pana cand userul confirma emailul.
-        user.is_active = False
         if commit:
             user.save()
         return user
@@ -57,30 +54,3 @@ class ProfileDetailsForm(forms.ModelForm):
         widgets = {
             'address': forms.Textarea(attrs={'rows': 2}),
         }
-
-
-class EmailVerifiedAuthenticationForm(AuthenticationForm):
-    """La login, arata un mesaj clar daca acel cont exista dar nu a fost inca confirmat prin email."""
-
-    def clean(self):
-        username = self.cleaned_data.get('username')
-        password = self.cleaned_data.get('password')
-
-        if username and password:
-            try:
-                user = User.objects.get(username=username)
-            except User.DoesNotExist:
-                user = None
-
-            if user and not user.is_active and user.check_password(password):
-                raise ValidationError(
-                    'Contul tau nu este confirmat inca. Verifica emailul si acceseaza linkul de confirmare '
-                    '(sau retrimite emailul de confirmare mai jos).',
-                    code='inactive',
-                )
-
-        return super().clean()
-
-
-class ResendVerificationForm(forms.Form):
-    email = forms.EmailField(label='Email', required=True)

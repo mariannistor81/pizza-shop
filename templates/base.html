@@ -45,6 +45,17 @@
   </main>
   <footer class="site-footer">
   <span>Pizzashop &middot; copt cu grija, servit cald</span>
+  <div class="footer-links">
+    <a href="{% url 'contact:contact_form' %}" class="btn btn-outline footer-contact-btn">Contact</a>
+  </div>
+  <div class="footer-anpc">
+    <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener noreferrer" title="Solutionarea Alternativa a Litigiilor - ANPC">
+      <img src="{% static 'img/anpc/sal.svg' %}" alt="ANPC SAL - Solutionarea Alternativa a Litigiilor" width="250" height="50">
+    </a>
+    <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" title="Solutionarea Online a Litigiilor - platforma SOL">
+      <img src="{% static 'img/anpc/sol.svg' %}" alt="SOL - Solutionarea Online a Litigiilor" width="250" height="50">
+    </a>
+  </div>
   <div class="footer-right">By Marian Nistor</div>
   </footer>
   

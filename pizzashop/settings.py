@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'accounts',
     'cart',
+    'contact',
     'order',
     'product',
     'django_icons',
@@ -78,6 +79,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'pizzashop.middleware.AdminAccessMiddleware',
 ]
 
 
@@ -174,4 +176,10 @@ EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True') == 'True'
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)
+
+# Memento cos abandonat (doar pentru useri autentificati, avem nevoie de emailul lor).
+# Peste cate minute de la ultima modificare a cosului (fara finalizare) trimitem un email.
+CART_REMINDER_THRESHOLD_MINUTES = int(os.environ.get('CART_REMINDER_THRESHOLD_MINUTES', '60'))
+# Cat de des verifica firul de fundal (cat timp ruleaza "manage.py runserver").
+CART_REMINDER_CHECK_INTERVAL_MINUTES = int(os.environ.get('CART_REMINDER_CHECK_INTERVAL_MINUTES', '15'))
 

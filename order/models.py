@@ -1,6 +1,53 @@
+from decimal import Decimal
+
 from django.db import models
 from django.contrib.auth.models import User
+from django.utils import timezone
+
 from product.models import Dish, Topping
+
+
+class DiscountCode(models.Model):
+    class DiscountType(models.TextChoices):
+        PROCENT = 'procent', 'Procent (%)'
+        FIX = 'fix', 'Suma fixa (lei)'
+
+    code = models.CharField(max_length=30, unique=True, help_text='Codul introdus de client (ex: PIZZA10)')
+    discount_type = models.CharField(max_length=10, choices=DiscountType.choices, default=DiscountType.PROCENT)
+    amount = models.DecimalField(
+        max_digits=6, decimal_places=2,
+        help_text='Procent (ex: 10 pentru 10%) sau suma fixa in lei, in functie de tip',
+    )
+    active = models.BooleanField(default=True)
+    valid_until = models.DateTimeField(blank=True, null=True, help_text='Lasa gol daca nu vrei o data limita')
+
+    class Meta:
+        ordering = ['-id']
+        verbose_name = 'Cod de reducere'
+        verbose_name_plural = 'Coduri de reducere'
+
+    def __str__(self):
+        return self.code
+
+    def save(self, *args, **kwargs):
+        self.code = (self.code or '').strip().upper()
+        super().save(*args, **kwargs)
+
+    def is_valid(self):
+        if not self.active:
+            return False
+        if self.valid_until and timezone.now() > self.valid_until:
+            return False
+        return True
+
+    def compute_discount(self, subtotal):
+        subtotal = Decimal(subtotal)
+        if self.discount_type == self.DiscountType.PROCENT:
+            value = (subtotal * self.amount) / Decimal('100')
+        else:
+            value = self.amount
+        value = value.quantize(Decimal('0.01'))
+        return min(value, subtotal)
 
 
 class Order(models.Model):
@@ -26,6 +73,12 @@ class Order(models.Model):
     delivery_method = models.CharField(max_length=20, choices=DeliveryMethod.choices, default=DeliveryMethod.LIVRARE)
     payment_method = models.CharField(max_length=20, choices=PaymentMethod.choices, default=PaymentMethod.NUMERAR)
     delivery_note = models.CharField(max_length=300, blank=True)
+    discount_code = models.CharField(max_length=30, blank=True)
+    discount_amount = models.DecimalField(max_digits=6, decimal_places=2, default=0)
+    discount_percent = models.DecimalField(
+        max_digits=5, decimal_places=2, null=True, blank=True,
+        help_text='Completat doar daca reducerea a fost de tip procent',
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     paid = models.BooleanField(default=False)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PREGATIRE)
@@ -38,6 +91,10 @@ class Order(models.Model):
 
     def get_total_price(self):
         return sum(item.get_cost() for item in self.items.all())
+
+    def get_grand_total(self):
+        total = self.get_total_price() - self.discount_amount
+        return total if total > 0 else Decimal('0')
 
 
 class OrderItem(models.Model):

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Acces interzis - Pizzashop{% endblock %}
+
+{% block content %}
+  <div class="eyebrow">Acces interzis</div>
+  <h1>Nu ai voie aici</h1>
+  <p style="color:var(--ash); margin-top:0.5rem;">
+    {{ exception|default:"Nu ai permisiunea sa accesezi aceasta pagina." }}
+  </p>
+  <p style="margin-top:1.5rem;">
+    <a href="{% url 'home' %}" class="btn btn-primary" style="color:#fff;">Inapoi la pagina principala</a>
+  </p>
+{% endblock %}

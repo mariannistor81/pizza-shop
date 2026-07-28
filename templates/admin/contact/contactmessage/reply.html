@@ -1,0 +1,32 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+  <div class="module">
+    <h2>Mesaj original de la {{ contact_message.name }} ({{ contact_message.email }})</h2>
+    <p><strong>Subiect:</strong> {{ contact_message.subject|default:"-" }}</p>
+    <p><strong>Primit la:</strong> {{ contact_message.created_at }}</p>
+    <p style="white-space:pre-wrap; margin-top:0.6rem;">{{ contact_message.message }}</p>
+  </div>
+
+  {% if contact_message.replied_at %}
+    <div class="module">
+      <h2>Ultimul raspuns trimis ({{ contact_message.replied_at }})</h2>
+      <p style="white-space:pre-wrap;">{{ contact_message.reply_text }}</p>
+    </div>
+  {% endif %}
+
+  <div class="module">
+    <h2>Scrie un raspuns</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div>
+        {{ form.as_p }}
+      </div>
+      <div class="submit-row">
+        <input type="submit" value="Trimite raspunsul" class="default">
+        <a href="{% url 'admin:contact_contactmessage_changelist' %}" class="button cancel-link" style="margin-left:auto;">Inapoi la lista</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

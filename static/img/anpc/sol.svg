@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="50" viewBox="0 0 250 50" role="img" aria-label="SOL - Solutionarea Online a Litigiilor">
+  <rect width="250" height="50" rx="6" fill="#003399"/>
+  <rect x="1" y="1" width="248" height="48" rx="5" fill="none" stroke="#ffffff" stroke-opacity="0.25"/>
+  <g transform="translate(29,25)">
+    <circle r="13" fill="none" stroke="#ffcc00" stroke-width="1.2"/>
+    <g fill="#ffcc00">
+      <circle cx="0" cy="-9.5" r="1.1"/>
+      <circle cx="4.75" cy="-8.2" r="1.1"/>
+      <circle cx="8.2" cy="-4.75" r="1.1"/>
+      <circle cx="9.5" cy="0" r="1.1"/>
+      <circle cx="8.2" cy="4.75" r="1.1"/>
+      <circle cx="4.75" cy="8.2" r="1.1"/>
+      <circle cx="0" cy="9.5" r="1.1"/>
+      <circle cx="-4.75" cy="8.2" r="1.1"/>
+      <circle cx="-8.2" cy="4.75" r="1.1"/>
+      <circle cx="-9.5" cy="0" r="1.1"/>
+      <circle cx="-8.2" cy="-4.75" r="1.1"/>
+      <circle cx="-4.75" cy="-8.2" r="1.1"/>
+    </g>
+  </g>
+  <text x="50" y="30" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff">SOL</text>
+  <line x1="94" y1="12" x2="94" y2="38" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="104" y="21" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="600" fill="#ffffff">SOLUTIONAREA ONLINE</text>
+  <text x="104" y="32" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="600" fill="#ffffff">A LITIGIILOR</text>
+  <text x="104" y="43" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#cfe0ff">ec.europa.eu/consumers/odr</text>
+</svg>

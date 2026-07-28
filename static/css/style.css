@@ -143,6 +143,51 @@ h1, h2, h3 {
   margin-top: 3rem;
 }
 
+.footer-links {
+  margin: 0.9rem 0 0;
+}
+
+.footer-contact-btn {
+  font-size: 0.72rem;
+  padding: 0.5rem 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-color: var(--ash);
+  color: var(--ash);
+}
+
+.footer-contact-btn:hover {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.footer-anpc {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0.9rem 0;
+}
+
+.footer-anpc img {
+  display: block;
+  height: 36px;
+  width: auto;
+  opacity: 0.92;
+  transition: opacity 0.15s ease;
+}
+
+.footer-anpc a:hover img {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .footer-anpc img {
+    height: 30px;
+  }
+}
+
 /* ---------- layout wrapper ---------- */
 
 .page {
@@ -715,6 +760,10 @@ h1, h2, h3 {
   font-size: 1.3rem;
 }
 
+.cart-card-subtotal {
+  font-size: 1.15rem;
+}
+
 .cart-card-price-row {
   display: flex;
   justify-content: space-between;
@@ -740,6 +789,19 @@ h1, h2, h3 {
   flex-wrap: wrap;
 }
 
+.discount-box {
+  margin-top: 1.2rem;
+}
+
+.discount-input-row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.discount-input-row input[type="text"] {
+  flex: 1;
+}
+
 .cart-total-bar {
   margin-top: 1.6rem;
   padding-top: 1rem;
@@ -747,6 +809,22 @@ h1, h2, h3 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.cart-total-bar.cart-discount-row {
+  margin-top: 1.6rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.cart-total-bar.cart-discount-row + .cart-total-bar {
+  margin-top: 0.4rem;
+}
+
+.cart-discount-row .eyebrow,
+.cart-discount-row .discount-amount {
+  font-size: 0.9rem;
+  color: var(--olive);
 }
 
 .cart-total-bar .total-amount {
@@ -879,6 +957,10 @@ h1, h2, h3 {
   font-weight: 700;
   font-size: 1.15rem;
   color: var(--char);
+}
+
+.checkout-subtotal-row {
+  font-size: 1.7rem;
 }
 
 /* ---------- semnatura: tracker de livrare ---------- */

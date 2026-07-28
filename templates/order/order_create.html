@@ -22,9 +22,23 @@
           </li>
         {% endfor %}
       </ul>
-      <div class="checkout-total">
-        <span>Total</span>
+      <div class="checkout-total checkout-subtotal-row">
+        <span>Subtotal</span>
         <span>{{ cart.get_total_price }} lei</span>
+      </div>
+      {% if discount %}
+        <div class="checkout-total">
+          {% if discount.discount_type == 'procent' %}
+            <span>Reducere ({{ discount.code }}, &minus;{{ discount.amount|floatformat:"-2" }}%)</span>
+          {% else %}
+            <span>Reducere ({{ discount.code }})</span>
+          {% endif %}
+          <span>&minus;{{ discount_amount }} lei</span>
+        </div>
+      {% endif %}
+      <div class="checkout-total">
+        <span><strong>Total de plata</strong></span>
+        <span><strong>{{ cart.get_final_total }} lei</strong></span>
       </div>
     </div>
 

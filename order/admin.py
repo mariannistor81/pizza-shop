@@ -1,5 +1,13 @@
 from django.contrib import admin
-from .models import Order, OrderItem
+from .models import Order, OrderItem, DiscountCode
+
+
+@admin.register(DiscountCode)
+class DiscountCodeAdmin(admin.ModelAdmin):
+    list_display = ('code', 'discount_type', 'amount', 'active', 'valid_until')
+    list_editable = ('active',)
+    list_filter = ('discount_type', 'active')
+    search_fields = ('code',)
 
 
 class OrderItemInline(admin.TabularInline):
@@ -10,7 +18,7 @@ class OrderItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin): # regulile de editare si afisare.
-    list_display = ('id', 'full_name', 'phone', 'order_total', 'delivery_method', 'payment_method', 'status', 'paid', 'created_at', 'daily_revenue') # coloanele din lista de comenzi
+    list_display = ('id', 'full_name', 'phone', 'order_total', 'discount_code', 'grand_total', 'delivery_method', 'payment_method', 'status', 'paid', 'created_at', 'daily_revenue') # coloanele din lista de comenzi
     list_filter = ('status', 'paid', 'delivery_method', 'payment_method', 'created_at') # adaug filtre la cautare
     list_editable = ('status', 'paid') #permite midiuficarea campurilor respective (ex: status si paid)
     search_fields = ('full_name', 'phone', 'county', 'city', 'address') # cautare dupa criterii in lista de comenzi
@@ -20,6 +28,10 @@ class OrderAdmin(admin.ModelAdmin): # regulile de editare si afisare.
     @admin.display(description='Total Order')
     def order_total(self, obj):
         return f"{obj.get_total_price():.2f} lei"
+
+    @admin.display(description='Total cu reducere')
+    def grand_total(self, obj):
+        return f"{obj.get_grand_total():.2f} lei"
 
     @admin.display(description='Daily income')
     def daily_revenue(self, obj):

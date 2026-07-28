@@ -20,6 +20,7 @@ def order_create(request):
         delivery_note = cart.get_delivery_note()
 
         if full_name and phone and address:
+            discount, discount_amount = cart.get_discount()
             order = Order.objects.create(
                 user=request.user if request.user.is_authenticated else None,
                 full_name=full_name,
@@ -30,6 +31,9 @@ def order_create(request):
                 delivery_method=delivery_method,
                 payment_method=payment_method,
                 delivery_note=delivery_note,
+                discount_code=discount.code if discount else '',
+                discount_amount=discount_amount,
+                discount_percent=discount.amount if discount and discount.discount_type == 'procent' else None,
             )
             for item in cart:
                 order_item = OrderItem.objects.create(
@@ -56,8 +60,12 @@ def order_create(request):
             initial_city = profile.city
             initial_address = profile.address
 
+    discount, discount_amount = cart.get_discount()
+
     return render(request, 'order/order_create.html', {
         'cart': cart,
+        'discount': discount,
+        'discount_amount': discount_amount,
         'initial_full_name': initial_full_name,
         'initial_phone': initial_phone,
         'initial_county': initial_county,

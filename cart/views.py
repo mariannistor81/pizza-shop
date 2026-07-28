@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.http import JsonResponse, Http404
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
@@ -44,7 +45,7 @@ def cart_update(request, item_key):
         return JsonResponse({
             'removed': removed,
             'subtotal': f"{subtotal:.2f}" if subtotal is not None else None,
-            'total': f"{cart.get_total_price():.2f}",
+            'total': f"{cart.get_final_total():.2f}",
             'count': len(cart),
         })
     return redirect('cart:cart_detail')
@@ -62,13 +63,36 @@ def cart_set_delivery_note(request):
 
 
 @require_POST
+def cart_apply_discount(request):
+    cart = Cart(request)
+    code = request.POST.get('code', '')
+    success, message = cart.apply_discount_code(code)
+
+    if _is_ajax(request):
+        discount, discount_amount = cart.get_discount()
+        return JsonResponse({
+            'success': success,
+            'message': message,
+            'code': discount.code if discount else '',
+            'discount_amount': f"{discount_amount:.2f}",
+            'final_total': f"{cart.get_final_total():.2f}",
+        })
+
+    if not success:
+        messages.error(request, message)
+    else:
+        messages.success(request, message)
+    return redirect('cart:cart_detail')
+
+
+@require_POST
 def cart_remove(request, item_key):
     cart = Cart(request)
     cart.remove(item_key)
 
     if _is_ajax(request):
         return JsonResponse({
-            'total': f"{cart.get_total_price():.2f}",
+            'total': f"{cart.get_final_total():.2f}",
             'count': len(cart),
         })
     return redirect('cart:cart_detail')

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Contact - Pizzashop{% endblock %}
+
+{% block content %}
+  <div class="auth-page">
+    <div class="eyebrow">Scrie-ne</div>
+    <h1>Contact</h1>
+    <p style="color:var(--ash); margin-top:0.3rem;">Ai o intrebare sau o nelamurire legata de comanda ta? Lasa-ne un mesaj si iti raspundem cat mai curand.</p>
+
+    <div class="auth-box">
+      <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <ul class="form-errors">
+            {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+
+        {% for field in form %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary" style="display:block; width:100%; margin-top:0.6rem; font-size:1.05rem; padding:0.8rem 1.1rem; color:#fff;">Trimite mesajul</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

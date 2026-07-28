@@ -3,6 +3,7 @@ from product.models import Dish, Topping
 
 CART_SESSION_ID = 'cart'
 CART_NOTE_SESSION_ID = 'cart_delivery_note'
+CART_DISCOUNT_SESSION_ID = 'cart_discount_code'
 
 
 def make_item_key(pizza_id, topping_ids):
@@ -34,6 +35,7 @@ class Cart:
 
     def __init__(self, request):
         self.session = request.session
+        self.user = getattr(request, 'user', None)
         cart = self.session.get(CART_SESSION_ID)
         if not cart:
             cart = self.session[CART_SESSION_ID] = {}
@@ -41,6 +43,26 @@ class Cart:
 
     def save(self):
         self.session.modified = True
+        self._sync_snapshot()
+
+    def _sync_snapshot(self):
+        """Oglindeste cosul in DB pentru userii autentificati, ca sa putem detecta cosuri abandonate."""
+        if not self.user or not getattr(self.user, 'is_authenticated', False):
+            return
+
+        from .models import CartSnapshot
+
+        if self.cart:
+            CartSnapshot.objects.update_or_create(
+                user=self.user,
+                defaults={
+                    'items': self.cart,
+                    'delivery_note': self.get_delivery_note(),
+                    'reminder_sent_at': None,
+                },
+            )
+        else:
+            CartSnapshot.objects.filter(user=self.user).delete()
 
     def add(self, pizza, topping_ids=None, quantity=1, update_quantity=False):
         topping_ids = topping_ids or []
@@ -75,8 +97,10 @@ class Cart:
             self.save()
 
     def clear(self):
+        self.cart = {}
         self.session[CART_SESSION_ID] = {}
         self.session[CART_NOTE_SESSION_ID] = ''
+        self.session[CART_DISCOUNT_SESSION_ID] = ''
         self.save()
 
     def get_delivery_note(self):
@@ -85,6 +109,50 @@ class Cart:
     def set_delivery_note(self, note):
         self.session[CART_NOTE_SESSION_ID] = note.strip()[:300]
         self.save()
+
+    def get_discount_code(self):
+        return self.session.get(CART_DISCOUNT_SESSION_ID, '')
+
+    def apply_discount_code(self, code):
+        from order.models import DiscountCode
+
+        code = (code or '').strip().upper()
+        if not code:
+            return False, 'Introdu un cod de reducere.'
+
+        try:
+            discount = DiscountCode.objects.get(code=code)
+        except DiscountCode.DoesNotExist:
+            return False, 'Codul introdus nu exista.'
+
+        if not discount.is_valid():
+            return False, 'Codul nu mai este valabil.'
+
+        self.session[CART_DISCOUNT_SESSION_ID] = code
+        self.save()
+        return True, f'Codul "{code}" a fost aplicat.'
+
+    def get_discount(self):
+        """Returns (DiscountCode|None, Decimal amount) pentru codul aplicat curent, daca mai e valid."""
+        from order.models import DiscountCode
+
+        code = self.get_discount_code()
+        if not code:
+            return None, Decimal('0')
+
+        try:
+            discount = DiscountCode.objects.get(code=code)
+        except DiscountCode.DoesNotExist:
+            return None, Decimal('0')
+
+        if not discount.is_valid():
+            return None, Decimal('0')
+
+        return discount, discount.compute_discount(self.get_total_price())
+
+    def get_final_total(self):
+        total = self.get_total_price() - self.get_discount()[1]
+        return total if total > 0 else Decimal('0')
 
     def __iter__(self):
         pizza_ids = {item['pizza_id'] for item in self.cart.values()}
