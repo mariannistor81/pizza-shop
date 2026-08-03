@@ -12,7 +12,7 @@ class DiscountCodeAdmin(admin.ModelAdmin):
 
 class OrderItemInline(admin.TabularInline):
     model = OrderItem
-    raw_id_fields = ['pizza']
+    raw_id_fields = ['pizza', 'beverage']
     extra = 0
 
 

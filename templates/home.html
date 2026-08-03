@@ -21,12 +21,16 @@
     </div>
     <div class="dish-grid featured-grid" style="margin:0 auto 2rem;">
       {% for pizza in featured_pizzas %}
-        <a href="{% url 'product:pizza_detail' pizza.pk %}" class="dish-card">
-          {% if pizza.image %}
-            <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover; aspect-ratio:4/4.2;">
-          {% else %}
-            <div class="dish-photo">Fara poza</div>
-          {% endif %}
+        <div class="dish-card">
+          <div class="dish-photo-wrap">
+            {% if pizza.image %}
+              <a href="{% url 'product:pizza_detail' pizza.pk %}" class="dish-photo-link">
+                <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover; aspect-ratio:4/4.2;">
+              </a>
+            {% else %}
+              <div class="dish-photo">Fara poza</div>
+            {% endif %}
+          </div>
           <div class="dish-body">
             {% if pizza.average_stars_display %}
               <div class="dish-stars">{{ pizza.average_stars_display }}</div>
@@ -34,8 +38,9 @@
             <div class="dish-name">{{ pizza.name }}</div>
             {% if pizza.category %}<div class="dish-category">{{ pizza.category.name }}</div>{% endif %}
             <div class="dish-price">{{ pizza.price }} lei</div>
+            <a href="{% url 'product:pizza_detail' pizza.pk %}" class="btn btn-primary dish-more-btn" style="color:#fff;">Vezi mai mult...</a>
           </div>
-        </a>
+        </div>
       {% endfor %}
     </div>
   {% endif %}

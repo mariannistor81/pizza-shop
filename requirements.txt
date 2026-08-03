@@ -1,2 +1,6 @@
-Django==6.0.7
-Pillow==12.3.0
+asgiref==3.11.1        # Dependinta interna a Django (suport async/ASGI); nu e folosita direct in cod.
+Django==6.0.7          # Framework-ul web principal - modele, admin, formulare, autentificare, rutare etc.
+django-icons==26.1     # Randeaza iconitele din site (setari, cos, acasa, user, stea, sterge, foc, livrare) prin tag-ul {% icon %}.
+pillow==12.3.0         # Necesar de Django pentru a procesa/valida imaginile incarcate (poze de pizza, bauturi, sectiuni).
+sqlparse==0.5.5        # Dependenta interna a Django, folosita pentru formatarea interogarilor SQL (ex: in admin).
+tzdata==2026.2         # Baza de date cu fusuri orare, necesara pe Windows pentru ca Django sa lucreze corect cu USE_TZ=True.

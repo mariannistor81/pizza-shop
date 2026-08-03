@@ -32,7 +32,7 @@
       <ul style="padding-left:1.1rem;">
         {% for item in order.items.all %}
           <li>
-            {{ item.pizza.name }}
+            {{ item.product_name }}
             {% if item.toppings.exists %}(+ {% for t in item.toppings.all %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}){% endif %}
             &times; {{ item.quantity }} = {{ item.get_cost }} lei
           </li>

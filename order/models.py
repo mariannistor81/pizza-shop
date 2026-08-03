@@ -99,13 +99,24 @@ class Order(models.Model):
 
 class OrderItem(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='items')
-    pizza = models.ForeignKey(Dish, on_delete=models.SET_NULL, null=True, related_name='order_items')
+    pizza = models.ForeignKey(Dish, on_delete=models.SET_NULL, null=True, blank=True, related_name='order_items')
+    beverage = models.ForeignKey(
+        'product.Beverage', on_delete=models.SET_NULL, null=True, blank=True, related_name='order_items',
+    )
     toppings = models.ManyToManyField(Topping, blank=True)
     price = models.DecimalField(max_digits=6, decimal_places=2)
     quantity = models.PositiveIntegerField(default=1)
 
     def __str__(self):
-        return f"{self.quantity} x {self.pizza}"
+        return f"{self.quantity} x {self.product_name}"
+
+    @property
+    def product_name(self):
+        if self.pizza:
+            return str(self.pizza)
+        if self.beverage:
+            return str(self.beverage)
+        return 'produs sters'
 
     def get_cost(self):
         return self.price * self.quantity

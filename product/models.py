@@ -26,6 +26,26 @@ class Topping(models.Model):
         return f"{self.name} (+{self.price} lei)"
 
 
+class Beverage(models.Model):
+    """
+    Bautura, oferita separat de pizza (fara categorie/toppinguri) - apare pe
+    pagina de detaliu a fiecarei pizza, imediat dupa sectiunea de toppinguri,
+    ca produs suplimentar ce poate fi adaugat in cos alaturi de pizza.
+    """
+    name = models.CharField(max_length=100)
+    price = models.DecimalField(max_digits=6, decimal_places=2)
+    image = models.ImageField(upload_to='beverages/', blank=True, null=True)
+    available = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = 'Bautura'
+        verbose_name_plural = 'Bauturi'
+
+    def __str__(self):
+        return self.name
+
+
 class Dish(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='pizzas')
     name = models.CharField(max_length=100)

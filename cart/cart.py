@@ -1,5 +1,5 @@
 from decimal import Decimal
-from product.models import Dish, Topping
+from product.models import Beverage, Dish, Topping
 
 CART_SESSION_ID = 'cart'
 CART_NOTE_SESSION_ID = 'cart_delivery_note'
@@ -73,10 +73,38 @@ class Cart:
 
         if key not in self.cart:
             self.cart[key] = {
+                'kind': 'dish',
                 'pizza_id': pizza.id,
                 'topping_ids': [t.id for t in toppings],
                 'quantity': 0,
                 'unit_price': str(unit_price),
+            }
+
+        if update_quantity:
+            self.cart[key]['quantity'] = quantity
+        else:
+            self.cart[key]['quantity'] += quantity
+
+        if self.cart[key]['quantity'] <= 0:
+            self.remove(key)
+        else:
+            self.save()
+
+        return key
+
+    def add_beverage(self, beverage, quantity=1, update_quantity=False):
+        """
+        Bautura e un produs separat de Dish (fara categorie/toppinguri) - are propria
+        linie in cos, identificata printr-o cheie distincta (bev_<id>).
+        """
+        key = f"bev_{beverage.id}"
+
+        if key not in self.cart:
+            self.cart[key] = {
+                'kind': 'beverage',
+                'beverage_id': beverage.id,
+                'quantity': 0,
+                'unit_price': str(beverage.price),
             }
 
         if update_quantity:
@@ -155,20 +183,48 @@ class Cart:
         return total if total > 0 else Decimal('0')
 
     def __iter__(self):
-        pizza_ids = {item['pizza_id'] for item in self.cart.values()}
+        pizza_ids = {
+            item['pizza_id'] for item in self.cart.values()
+            if item.get('kind', 'dish') == 'dish'
+        }
         pizzas_by_id = {p.id: p for p in Dish.objects.filter(id__in=pizza_ids)}
 
-        all_topping_ids = {tid for item in self.cart.values() for tid in item['topping_ids']}
+        beverage_ids = {
+            item['beverage_id'] for item in self.cart.values()
+            if item.get('kind') == 'beverage'
+        }
+        beverages_by_id = {b.id: b for b in Beverage.objects.filter(id__in=beverage_ids)}
+
+        all_topping_ids = {
+            tid for item in self.cart.values() for tid in item.get('topping_ids', [])
+        }
         toppings_by_id = {t.id: t for t in Topping.objects.filter(id__in=all_topping_ids)}
 
         for key, item in self.cart.items():
+            unit_price = Decimal(item['unit_price'])
+
+            if item.get('kind') == 'beverage':
+                beverage = beverages_by_id.get(item['beverage_id'])
+                if not beverage:
+                    continue
+                yield {
+                    'key': key,
+                    'kind': 'beverage',
+                    'pizza': beverage,
+                    'toppings': [],
+                    'quantity': item['quantity'],
+                    'unit_price': unit_price,
+                    'total_price': unit_price * item['quantity'],
+                }
+                continue
+
             pizza = pizzas_by_id.get(item['pizza_id'])
             if not pizza:
                 continue
-            toppings = [toppings_by_id[tid] for tid in item['topping_ids'] if tid in toppings_by_id]
-            unit_price = Decimal(item['unit_price'])
+            toppings = [toppings_by_id[tid] for tid in item.get('topping_ids', []) if tid in toppings_by_id]
             yield {
                 'key': key,
+                'kind': 'dish',
                 'pizza': pizza,
                 'toppings': toppings,
                 'quantity': item['quantity'],

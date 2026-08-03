@@ -71,11 +71,24 @@ class ContactMessageAdmin(admin.ModelAdmin):
 
     def _send_reply(self, contact_message, subject, reply_text):
         from_email = getattr(settings, 'DEFAULT_FROM_EMAIL', '') or getattr(settings, 'EMAIL_HOST_USER', '') or None
+        body = self._build_reply_body(contact_message, reply_text)
         email = EmailMessage(
             ascii_safe(subject),
-            ascii_safe(reply_text),
+            ascii_safe(body),
             from_email,
             [contact_message.email],
         )
         email.encoding = 'us-ascii'
         email.send(fail_silently=False)
+
+    @staticmethod
+    def _build_reply_body(contact_message, reply_text):
+        first_name = (contact_message.name or '').split(' ')[0] or contact_message.name
+        header = f"Salut, {first_name}!\n\nIti multumim ca ne-ai scris. Iata raspunsul nostru:\n"
+        footer = (
+            "\n\n--\n"
+            "Echipa Pizzashop\n"
+            "Acest email este un raspuns la mesajul trimis prin formularul de contact de pe site.\n"
+            "Daca mai ai intrebari, ne poti raspunde direct la acest email."
+        )
+        return f"{header}\n{reply_text}{footer}"

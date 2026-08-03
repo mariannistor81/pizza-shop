@@ -36,13 +36,21 @@ def order_create(request):
                 discount_percent=discount.amount if discount and discount.discount_type == 'procent' else None,
             )
             for item in cart:
-                order_item = OrderItem.objects.create(
-                    order=order,
-                    pizza=item['pizza'],
-                    price=item['unit_price'],
-                    quantity=item['quantity'],
-                )
-                order_item.toppings.set(item['toppings'])
+                if item['kind'] == 'beverage':
+                    OrderItem.objects.create(
+                        order=order,
+                        beverage=item['pizza'],
+                        price=item['unit_price'],
+                        quantity=item['quantity'],
+                    )
+                else:
+                    order_item = OrderItem.objects.create(
+                        order=order,
+                        pizza=item['pizza'],
+                        price=item['unit_price'],
+                        quantity=item['quantity'],
+                    )
+                    order_item.toppings.set(item['toppings'])
             cart.clear()
             return redirect('order:order_detail', order_id=order.id)
 

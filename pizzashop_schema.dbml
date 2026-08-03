@@ -30,6 +30,7 @@ Table Dish_Toppings {
 Table Section {
   id integer [pk, increment]
   placement varchar
+  upper_title varchar
   title varchar
   subtitle varchar
   image varchar
@@ -51,6 +52,58 @@ Table Review {
 Table User {
   id integer [pk, increment]
   username varchar
+  email varchar
+  is_staff boolean [default: false]
+  is_superuser boolean [default: false]
+}
+
+Table Group {
+  id integer [pk, increment]
+  name varchar [unique, note: '"Admins" sau "Users" — sincronizat automat prin semnal post_save pe User']
+}
+
+Table User_Groups {
+  user_id integer [ref: > User.id]
+  group_id integer [ref: > Group.id]
+}
+
+Table Profile {
+  id integer [pk, increment]
+  user_id integer [ref: - User.id]
+  phone varchar
+  county varchar
+  city varchar
+  address varchar
+}
+
+Table CartSnapshot {
+  id integer [pk, increment]
+  user_id integer [ref: - User.id, note: 'oglindeste cosul din sesiune pentru useri autentificati']
+  items text [note: 'JSON']
+  delivery_note varchar
+  updated_at datetime
+  reminder_sent_at datetime [null]
+}
+
+Table DiscountCode {
+  id integer [pk, increment]
+  code varchar [unique]
+  discount_type varchar [note: 'procent / fix']
+  amount decimal
+  active boolean [default: true]
+  valid_until datetime [null]
+}
+
+Table ContactMessage {
+  id integer [pk, increment]
+  name varchar
+  email varchar
+  subject varchar
+  message text
+  created_at datetime
+  resolved boolean [default: false]
+  reply_text text
+  replied_at datetime [null]
 }
 
 Table Order {
@@ -64,6 +117,9 @@ Table Order {
   delivery_method varchar
   payment_method varchar
   delivery_note varchar
+  discount_code varchar
+  discount_amount decimal [default: 0]
+  discount_percent decimal [null]
   created_at datetime
   paid boolean [default: false]
   status varchar

@@ -55,6 +55,20 @@
               </div>
             {% endif %}
 
+            {% if beverages %}
+              <div class="field">
+                <label>Adauga o bautura</label>
+                <div class="toppings-list">
+                  {% for beverage in beverages %}
+                    <label>
+                      <input type="checkbox" name="beverages" value="{{ beverage.id }}">
+                      {{ beverage.name }} ({{ beverage.price }} lei)
+                    </label>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+
             <div class="field">
               <label for="quantity">Cantitate</label>
               <input type="number" name="quantity" id="quantity" value="1" min="1" class="qty-input">

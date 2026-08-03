@@ -18,6 +18,7 @@
 
   <div class="module">
     <h2>Scrie un raspuns</h2>
+    <p><strong>Catre:</strong> {{ contact_message.name }} &lt;{{ contact_message.email }}&gt;</p>
     <form method="post">
       {% csrf_token %}
       <div>

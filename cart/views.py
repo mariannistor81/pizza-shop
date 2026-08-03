@@ -3,7 +3,7 @@ from django.http import JsonResponse, Http404
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 
-from product.models import Dish
+from product.models import Beverage, Dish
 from .cart import Cart
 
 
@@ -23,6 +23,13 @@ def cart_add(request, pizza_id):
     quantity = int(request.POST.get('quantity', 1))
     topping_ids = request.POST.getlist('toppings')
     cart.add(pizza=pizza, topping_ids=topping_ids, quantity=quantity)
+
+    beverage_ids = request.POST.getlist('beverages')
+    if beverage_ids:
+        beverages = Beverage.objects.filter(id__in=beverage_ids, available=True)
+        for beverage in beverages:
+            cart.add_beverage(beverage, quantity=1)
+
     return redirect('cart:cart_detail')
 
 
@@ -31,10 +38,16 @@ def cart_update(request, item_key):
     cart = Cart(request)
     if item_key not in cart.cart:
         raise Http404
-    pizza = get_object_or_404(Dish, id=cart.cart[item_key]['pizza_id'])
-    topping_ids = cart.cart[item_key]['topping_ids']
+    stored_item = cart.cart[item_key]
     quantity = int(request.POST.get('quantity', 1))
-    cart.add(pizza=pizza, topping_ids=topping_ids, quantity=quantity, update_quantity=True)
+
+    if stored_item.get('kind') == 'beverage':
+        beverage = get_object_or_404(Beverage, id=stored_item['beverage_id'])
+        cart.add_beverage(beverage, quantity=quantity, update_quantity=True)
+    else:
+        pizza = get_object_or_404(Dish, id=stored_item['pizza_id'])
+        topping_ids = stored_item.get('topping_ids', [])
+        cart.add(pizza=pizza, topping_ids=topping_ids, quantity=quantity, update_quantity=True)
 
     if _is_ajax(request):
         removed = item_key not in cart.cart

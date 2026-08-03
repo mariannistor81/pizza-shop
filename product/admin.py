@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Dish, Review, Section, Topping
+from .models import Beverage, Category, Dish, Review, Section, Topping
 
 
 @admin.register(Category)
@@ -11,6 +11,14 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Topping)
 class ToppingAdmin(admin.ModelAdmin):
+    list_display = ('name', 'price', 'available')
+    list_editable = ('price', 'available')
+    list_filter = ('available',)
+    search_fields = ('name',)
+
+
+@admin.register(Beverage)
+class BeverageAdmin(admin.ModelAdmin):
     list_display = ('name', 'price', 'available')
     list_editable = ('price', 'available')
     list_filter = ('available',)

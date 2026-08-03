@@ -20,14 +20,14 @@
         {% icon 'cart' %}
         {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
       </a>
+      {% if user.is_staff %}
+        <a href="/admin/">{% icon 'settings' %}</a>
+      {% endif %}
       {% if user.is_authenticated %}
         <a href="{% url 'accounts:profile' %}">{% icon 'user' %} {{ user.first_name|default:user.username }}</a>
       {% else %}
         <a href="{% url 'accounts:login' %}">Autentificare</a>
         <a href="{% url 'accounts:register' %}">Inregistrare</a>
-      {% endif %}
-      {% if user.is_staff %}
-        <a href="/admin/">{% icon 'settings' %}</a>
       {% endif %}
     </nav>
   </header>

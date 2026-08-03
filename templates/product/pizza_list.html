@@ -11,12 +11,16 @@
         <h2>{{ category.name }}</h2>
         <div class="dish-grid">
           {% for pizza in category.available_pizzas %}
-            <a href="{% url 'product:pizza_detail' pizza.pk %}" class="dish-card">
-              {% if pizza.image %}
-                <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover;">
-              {% else %}
-                <div class="dish-photo">Fara poza</div>
-              {% endif %}
+            <div class="dish-card">
+              <div class="dish-photo-wrap">
+                {% if pizza.image %}
+                  <a href="{% url 'product:pizza_detail' pizza.pk %}" class="dish-photo-link">
+                    <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover;">
+                  </a>
+                {% else %}
+                  <div class="dish-photo">Fara poza</div>
+                {% endif %}
+              </div>
 
               <div class="dish-body">
                 {% if pizza.average_stars_display %}
@@ -33,11 +37,13 @@
 
                 <div class="dish-price">{{ pizza.price }} lei</div>
 
+                <a href="{% url 'product:pizza_detail' pizza.pk %}" class="btn btn-primary dish-more-btn" style="color:#fff;">Vezi mai mult...</a>
+
                 {% if not pizza.available %}
                   <div class="unavailable-tag">Indisponibila momentan</div>
                 {% endif %}
               </div>
-            </a>
+            </div>
           {% endfor %}
         </div>
       </section>

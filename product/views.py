@@ -2,7 +2,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from django.db.models import Prefetch
-from .models import Dish, Review, Category
+from .models import Beverage, Dish, Review, Category
 
 def pizza_list(request):
     categories = list(
@@ -23,9 +23,12 @@ def pizza_detail(request, pk):
             id=submitted_review_id, pizza=pizza, approved=False
         ).exists()
 
+    beverages = Beverage.objects.filter(available=True)
+
     return render(request, 'product/pizza_detail.html', {
         'pizza': pizza,
         'review_submitted': review_submitted,
+        'beverages': beverages,
     })
 
 
