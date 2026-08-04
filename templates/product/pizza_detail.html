@@ -35,50 +35,50 @@
           Toppinguri disponibile: {% for topping in pizza.available_toppings %}{{ topping.name }} (+{{ topping.price }} lei){% if not forloop.last %}, {% endif %}{% endfor %}
         </p>
       {% endif %}
-
-      {% if pizza.available %}
-        <div class="order-box">
-          <form action="{% url 'cart:cart_add' pizza.pk %}" method="post">
-            {% csrf_token %}
-
-            {% if pizza.available_toppings.exists %}
-              <div class="field">
-                <label>Alege toppinguri</label>
-                <div class="toppings-list">
-                  {% for topping in pizza.available_toppings %}
-                    <label>
-                      <input type="checkbox" name="toppings" value="{{ topping.id }}">
-                      {{ topping.name }} (+{{ topping.price }} lei)
-                    </label>
-                  {% endfor %}
-                </div>
-              </div>
-            {% endif %}
-
-            {% if beverages %}
-              <div class="field">
-                <label>Adauga o bautura</label>
-                <div class="toppings-list">
-                  {% for beverage in beverages %}
-                    <label>
-                      <input type="checkbox" name="beverages" value="{{ beverage.id }}">
-                      {{ beverage.name }} ({{ beverage.price }} lei)
-                    </label>
-                  {% endfor %}
-                </div>
-              </div>
-            {% endif %}
-
-            <div class="field">
-              <label for="quantity">Cantitate</label>
-              <input type="number" name="quantity" id="quantity" value="1" min="1" class="qty-input">
-            </div>
-
-            <button type="submit" class="btn btn-primary" style="font-size:1.05rem; padding:0.8rem 1.1rem; color:#fff;">Adauga in cos</button>
-          </form>
-        </div>
-      {% endif %}
     </div>
+
+    {% if pizza.available %}
+      <div class="order-box">
+        <form action="{% url 'cart:cart_add' pizza.pk %}" method="post">
+          {% csrf_token %}
+
+          {% if pizza.available_toppings.exists %}
+            <div class="field">
+              <label>Alege toppinguri</label>
+              <div class="toppings-list">
+                {% for topping in pizza.available_toppings %}
+                  <label>
+                    <input type="checkbox" name="toppings" value="{{ topping.id }}">
+                    {{ topping.name }} (+{{ topping.price }} lei)
+                  </label>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if beverages %}
+            <div class="field">
+              <label>Adauga o bautura</label>
+              <div class="toppings-list">
+                {% for beverage in beverages %}
+                  <label>
+                    <input type="checkbox" name="beverages" value="{{ beverage.id }}">
+                    {{ beverage.name }} ({{ beverage.price }} lei)
+                  </label>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="field">
+            <label for="quantity">Cantitate</label>
+            <input type="number" name="quantity" id="quantity" value="1" min="1" class="qty-input">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="font-size:1.05rem; padding:0.8rem 1.1rem; color:#fff;">Adauga in cos</button>
+        </form>
+      </div>
+    {% endif %}
   </div>
 
   <section class="reviews">

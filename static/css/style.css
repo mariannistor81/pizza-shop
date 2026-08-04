@@ -147,18 +147,18 @@ h1, h2, h3 {
   margin: 0.9rem 0 0;
 }
 
-.footer-contact-btn {
+.footer-contact-btn.btn-outline {
   font-size: 0.72rem;
   padding: 0.5rem 1.1rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  border-color: var(--ash);
-  color: var(--ash);
-}
-
-.footer-contact-btn:hover {
   border-color: var(--paper);
   color: var(--paper);
+}
+
+.footer-contact-btn.btn-outline:hover {
+  background: var(--paper);
+  color: var(--char);
 }
 
 .footer-anpc {
@@ -492,17 +492,47 @@ h1, h2, h3 {
 .detail-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  grid-auto-rows: auto;
+  column-gap: 2rem;
+  row-gap: 0.6rem;
   margin-bottom: 2.5rem;
+}
+
+/* Fotografia ocupa randul 1 (coloana 1); .detail-info ocupa randul 1 (coloana 2);
+   .order-box e mutat pe randul 2 (coloana 2), astfel incat sa inceapa exact
+   unde se termina fotografia (baza pozei = inceputul chenarului), indiferent
+   cat de lunga e descrierea produsului. */
+.detail-photo {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.detail-info {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.detail-hero > .order-box {
+  grid-column: 2;
+  grid-row: 2;
 }
 
 @media (max-width: 640px) {
   .detail-hero {
     grid-template-columns: 1fr;
   }
+
+  .detail-photo,
+  .detail-info,
+  .detail-hero > .order-box {
+    grid-column: 1;
+    grid-row: auto;
+  }
 }
 
 .detail-photo {
+  width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   background: var(--paper);
   border: 1px solid var(--line);
@@ -548,7 +578,7 @@ h1, h2, h3 {
   border: 1px solid #a8c374;
   border-radius: var(--radius);
   padding: 1.2rem;
-  margin-top: 1rem;
+  margin-top: 0;
 }
 
 .qty-input {
