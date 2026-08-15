@@ -47,6 +47,7 @@ def order_create(request):
                     order_item = OrderItem.objects.create(
                         order=order,
                         pizza=item['pizza'],
+                        size=item.get('size', ''),
                         price=item['unit_price'],
                         quantity=item['quantity'],
                     )

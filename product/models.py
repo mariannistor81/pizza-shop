@@ -1,6 +1,25 @@
+from decimal import Decimal, ROUND_HALF_UP
+
 from django.db import models
 from django.contrib.auth.models import User
 # Create your models here.
+
+# Multiplicatori impliciti folositi ca sa calculam automat preturile Small/Large/La metru
+# pornind de la pretul existent al unei pizza (care devine pretul pentru Medium).
+# Pot fi ajustati oricand manual din admin, per pizza, dupa ce sunt generati.
+SIZE_PRICE_MULTIPLIERS = {
+    'small': Decimal('0.8'),
+    'medium': Decimal('1'),
+    'large': Decimal('1.25'),
+    'metru': Decimal('1.8'),
+}
+
+
+def compute_default_size_price(base_price, size):
+    """Calculeaza automat pretul unei marimi, pornind de la pretul de baza (Medium)."""
+    multiplier = SIZE_PRICE_MULTIPLIERS.get(size, Decimal('1'))
+    value = Decimal(base_price) * multiplier
+    return value.quantize(Decimal('1'), rounding=ROUND_HALF_UP)
 
 
 class Category(models.Model):
@@ -50,7 +69,10 @@ class Dish(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='pizzas')
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
-    price = models.DecimalField(max_digits=6, decimal_places=2)
+    price = models.DecimalField(
+        max_digits=6, decimal_places=2,
+        help_text="Pret de referinta (folosit ca baza pentru marimea Medium cand se genereaza automat preturile pe marimi). Odata generate, preturile reale pe marimi se editeaza mai jos, in sectiunea Marimi pizza.",
+    )
     image = models.ImageField(upload_to='pizzas/', blank=True, null=True)
     available = models.BooleanField(default=True)
     featured = models.BooleanField(default=False, help_text="Apare in sectiunea 'Recomandarile noastre' de pe pagina de start")
@@ -80,6 +102,72 @@ class Dish(models.Model):
     @property
     def available_toppings(self):
         return self.toppings.filter(available=True)
+
+    @property
+    def sizes_ordered(self):
+        """Toate marimile pizza (inclusiv cele dezactivate), in ordinea Small -> Medium -> Large -> La metru."""
+        return sorted(self.sizes.all(), key=lambda s: s.sort_index)
+
+    @property
+    def available_sizes_ordered(self):
+        """Doar marimile disponibile pentru aceasta pizza (ex: unele pizza nu se fac La metru)."""
+        return [s for s in self.sizes_ordered if s.available]
+
+    @property
+    def default_size_code(self):
+        """Marimea bifata implicit in formular: Medium daca e disponibila, altfel prima marime disponibila."""
+        available = self.available_sizes_ordered
+        for s in available:
+            if s.size == DishSize.MEDIUM:
+                return s.size
+        return available[0].size if available else None
+
+    @property
+    def starting_price(self):
+        """Cel mai mic pret dintre marimile disponibile (folosit pe cardurile din meniu, ex: 'de la 22 lei')."""
+        prices = [s.price for s in self.sizes.all() if s.available]
+        if prices:
+            return min(prices)
+        return self.price
+
+
+class DishSize(models.Model):
+    """
+    Pretul unei pizza, pe fiecare din cele 4 marimi standard (aceleasi peste tot in meniu).
+    Cand o pizza noua e salvata fara nicio marime, se genereaza automat cele 4 (vezi signals.py),
+    pornind de la Dish.price ca reper pentru Medium; preturile pot fi ajustate oricand din admin.
+    """
+    SMALL = 'small'
+    MEDIUM = 'medium'
+    LARGE = 'large'
+    METRU = 'metru'
+    SIZE_CHOICES = [
+        (SMALL, 'Small'),
+        (MEDIUM, 'Medium'),
+        (LARGE, 'Large'),
+        (METRU, 'La metru'),
+    ]
+    SIZE_ORDER = {code: index for index, (code, _) in enumerate(SIZE_CHOICES)}
+
+    dish = models.ForeignKey(Dish, on_delete=models.CASCADE, related_name='sizes')
+    size = models.CharField(max_length=10, choices=SIZE_CHOICES)
+    price = models.DecimalField(max_digits=6, decimal_places=2)
+    available = models.BooleanField(
+        default=True,
+        help_text="Debifeaza daca aceasta pizza nu se face in aceasta marime (ex: nu se face La metru).",
+    )
+
+    class Meta:
+        unique_together = ('dish', 'size')
+        verbose_name = 'Marime pizza'
+        verbose_name_plural = 'Marimi pizza'
+
+    def __str__(self):
+        return f"{self.get_size_display()} - {self.price} lei"
+
+    @property
+    def sort_index(self):
+        return self.SIZE_ORDER.get(self.size, 99)
 
 
 class Section(models.Model):

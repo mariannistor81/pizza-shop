@@ -13,7 +13,7 @@
         {% for item in cart %}
           <li>
             <div class="checkout-item-info">
-              <span class="checkout-item-name">{{ item.pizza.name }} <span class="checkout-item-qty">&times; {{ item.quantity }}</span></span>
+              <span class="checkout-item-name">{{ item.pizza.name }}{% if item.size_display %} ({{ item.size_display }}){% endif %} <span class="checkout-item-qty">&times; {{ item.quantity }}</span></span>
               {% if item.toppings %}
                 <span class="checkout-item-toppings">+ {% for t in item.toppings %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
               {% endif %}

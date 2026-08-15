@@ -4,7 +4,7 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.utils import timezone
 
-from product.models import Dish, Topping
+from product.models import Dish, DishSize, Topping
 
 
 class DiscountCode(models.Model):
@@ -104,6 +104,10 @@ class OrderItem(models.Model):
         'product.Beverage', on_delete=models.SET_NULL, null=True, blank=True, related_name='order_items',
     )
     toppings = models.ManyToManyField(Topping, blank=True)
+    size = models.CharField(
+        max_length=10, choices=DishSize.SIZE_CHOICES, blank=True,
+        help_text="Marimea aleasa (doar pentru pizza; bauturile nu au marime).",
+    )
     price = models.DecimalField(max_digits=6, decimal_places=2)
     quantity = models.PositiveIntegerField(default=1)
 

@@ -24,6 +24,10 @@
           <div class="cart-card-info">
             <div class="dish-name">{{ item.pizza.name }}</div>
 
+            {% if item.size_display %}
+              <p style="margin:0.2rem 0; font-size:0.85rem; color:var(--ash);">Marime: {{ item.size_display }}</p>
+            {% endif %}
+
             {% if item.toppings %}
               <p style="margin:0.3rem 0; font-size:0.95rem; color:var(--ash);">
                 + {% for t in item.toppings %}{{ t.name }} (+{{ t.price }} lei){% if not forloop.last %}, {% endif %}{% endfor %}

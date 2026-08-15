@@ -22,7 +22,7 @@
         <span class="availability no">Indisponibila</span>
       {% endif %}
 
-      <span class="dish-price">{{ pizza.price }} lei</span>
+      <span class="dish-price">de la {{ pizza.starting_price }} lei</span>
 
       {% if pizza.average_stars_display %}
         <div class="dish-stars">{{ pizza.average_stars_display }}</div>
@@ -41,6 +41,20 @@
       <div class="order-box">
         <form action="{% url 'cart:cart_add' pizza.pk %}" method="post">
           {% csrf_token %}
+
+          {% if pizza.available_sizes_ordered %}
+            <div class="field">
+              <label>Alege marimea</label>
+              <div class="toppings-list size-options">
+                {% for size in pizza.available_sizes_ordered %}
+                  <label>
+                    <input type="radio" name="size" value="{{ size.size }}" {% if size.size == pizza.default_size_code %}checked{% endif %} required>
+                    {{ size.get_size_display }} ({{ size.price }} lei)
+                  </label>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
 
           {% if pizza.available_toppings.exists %}
             <div class="field">

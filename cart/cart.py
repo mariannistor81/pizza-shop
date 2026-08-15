@@ -1,19 +1,22 @@
 from decimal import Decimal
-from product.models import Beverage, Dish, Topping
+from product.models import Beverage, Dish, DishSize, Topping
 
 CART_SESSION_ID = 'cart'
 CART_NOTE_SESSION_ID = 'cart_delivery_note'
 CART_DISCOUNT_SESSION_ID = 'cart_discount_code'
 
+DEFAULT_SIZE = DishSize.MEDIUM
+SIZE_LABELS = dict(DishSize.SIZE_CHOICES)
 
-def make_item_key(pizza_id, topping_ids):
+
+def make_item_key(pizza_id, size, topping_ids):
     """
-    Fiecare combinatie unica de (pizza, toppinguri alese) e o linie separata in cos,
-    ca sa poti comanda aceeasi pizza de mai multe ori, cu toppinguri diferite.
+    Fiecare combinatie unica de (pizza, marime, toppinguri alese) e o linie separata in cos,
+    ca sa poti comanda aceeasi pizza de mai multe ori, cu marimi/toppinguri diferite.
     """
     sorted_ids = sorted(int(t) for t in topping_ids)
     suffix = '-'.join(str(t) for t in sorted_ids)
-    return f"{pizza_id}_{suffix}"
+    return f"{pizza_id}_{size}_{suffix}"
 
 
 class Cart:
@@ -64,17 +67,29 @@ class Cart:
         else:
             CartSnapshot.objects.filter(user=self.user).delete()
 
-    def add(self, pizza, topping_ids=None, quantity=1, update_quantity=False):
+    def add(self, pizza, size=None, topping_ids=None, quantity=1, update_quantity=False):
         topping_ids = topping_ids or []
         toppings = Topping.objects.filter(id__in=topping_ids, dishes=pizza, available=True)
-        unit_price = pizza.price + sum((t.price for t in toppings), Decimal('0'))
 
-        key = make_item_key(pizza.id, [t.id for t in toppings])
+        # Marimea trebuie sa fie una valida SI disponibila pentru aceasta pizza (unele marimi
+        # pot fi dezactivate din admin, ex: o pizza care nu se face La metru). Daca marimea
+        # trimisa nu e valabila, cadem pe marimea implicita a pizzei (Medium, sau prima disponibila).
+        size_obj = next((s for s in pizza.sizes.all() if s.size == size and s.available), None)
+        if size_obj is None:
+            fallback_code = pizza.default_size_code
+            size_obj = next((s for s in pizza.sizes.all() if s.size == fallback_code), None)
+        size = size_obj.size if size_obj else DEFAULT_SIZE
+
+        base_price = size_obj.price if size_obj else pizza.price
+        unit_price = base_price + sum((t.price for t in toppings), Decimal('0'))
+
+        key = make_item_key(pizza.id, size, [t.id for t in toppings])
 
         if key not in self.cart:
             self.cart[key] = {
                 'kind': 'dish',
                 'pizza_id': pizza.id,
+                'size': size,
                 'topping_ids': [t.id for t in toppings],
                 'quantity': 0,
                 'unit_price': str(unit_price),
@@ -212,6 +227,8 @@ class Cart:
                     'kind': 'beverage',
                     'pizza': beverage,
                     'toppings': [],
+                    'size': '',
+                    'size_display': '',
                     'quantity': item['quantity'],
                     'unit_price': unit_price,
                     'total_price': unit_price * item['quantity'],
@@ -222,11 +239,14 @@ class Cart:
             if not pizza:
                 continue
             toppings = [toppings_by_id[tid] for tid in item.get('topping_ids', []) if tid in toppings_by_id]
+            size = item.get('size', DEFAULT_SIZE)
             yield {
                 'key': key,
                 'kind': 'dish',
                 'pizza': pizza,
                 'toppings': toppings,
+                'size': size,
+                'size_display': SIZE_LABELS.get(size, ''),
                 'quantity': item['quantity'],
                 'unit_price': unit_price,
                 'total_price': unit_price * item['quantity'],

@@ -3,7 +3,7 @@ from django.http import JsonResponse, Http404
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
 
-from product.models import Beverage, Dish
+from product.models import Beverage, Dish, DishSize
 from .cart import Cart
 
 
@@ -22,7 +22,8 @@ def cart_add(request, pizza_id):
     pizza = get_object_or_404(Dish, id=pizza_id, available=True)
     quantity = int(request.POST.get('quantity', 1))
     topping_ids = request.POST.getlist('toppings')
-    cart.add(pizza=pizza, topping_ids=topping_ids, quantity=quantity)
+    size = request.POST.get('size', DishSize.MEDIUM)
+    cart.add(pizza=pizza, size=size, topping_ids=topping_ids, quantity=quantity)
 
     beverage_ids = request.POST.getlist('beverages')
     if beverage_ids:
@@ -47,7 +48,8 @@ def cart_update(request, item_key):
     else:
         pizza = get_object_or_404(Dish, id=stored_item['pizza_id'])
         topping_ids = stored_item.get('topping_ids', [])
-        cart.add(pizza=pizza, topping_ids=topping_ids, quantity=quantity, update_quantity=True)
+        size = stored_item.get('size', DishSize.MEDIUM)
+        cart.add(pizza=pizza, size=size, topping_ids=topping_ids, quantity=quantity, update_quantity=True)
 
     if _is_ajax(request):
         removed = item_key not in cart.cart

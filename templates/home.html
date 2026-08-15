@@ -37,7 +37,7 @@
             {% endif %}
             <div class="dish-name">{{ pizza.name }}</div>
             {% if pizza.category %}<div class="dish-category">{{ pizza.category.name }}</div>{% endif %}
-            <div class="dish-price">{{ pizza.price }} lei</div>
+            <div class="dish-price">de la {{ pizza.starting_price }} lei</div>
             <a href="{% url 'product:pizza_detail' pizza.pk %}" class="btn btn-primary dish-more-btn" style="color:#fff;">Vezi mai mult...</a>
           </div>
         </div>

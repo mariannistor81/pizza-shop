@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Beverage, Category, Dish, Review, Section, Topping
+from .models import Beverage, Category, Dish, DishSize, Review, Section, Topping
 
 
 @admin.register(Category)
@@ -25,6 +25,14 @@ class BeverageAdmin(admin.ModelAdmin):
     search_fields = ('name',)
 
 
+class DishSizeInline(admin.TabularInline):
+    model = DishSize
+    fields = ('size', 'price', 'available')
+    extra = 0
+    max_num = 4
+    can_delete = False
+
+
 @admin.register(Dish)
 class DishAdmin(admin.ModelAdmin):
     list_display = ('name', 'category', 'price', 'available', 'featured')
@@ -32,6 +40,7 @@ class DishAdmin(admin.ModelAdmin):
     search_fields = ('name', 'description')
     list_editable = ('available', 'price', 'featured')
     filter_horizontal = ('toppings',)
+    inlines = [DishSizeInline]
 
 
 @admin.register(Section)
