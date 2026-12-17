@@ -1,17 +1,14 @@
 import threading
 import time
 
-from django.conf import settings
-
 _started = False
 _lock = threading.Lock()
 
 
 def _loop():
     from django.db import close_old_connections
+    from .models import ReminderSettings
     from .reminders import send_abandoned_cart_reminders
-
-    interval_seconds = max(60, getattr(settings, 'CART_REMINDER_CHECK_INTERVAL_MINUTES', 15) * 60)
 
     while True:
         try:
@@ -19,9 +16,18 @@ def _loop():
         except Exception:
             # Nu lasam firul de fundal sa crape serverul daca trimiterea unui email esueaza.
             pass
+
+        # Citim intervalul la fiecare iteratie (nu o singura data la pornire), ca o
+        # schimbare facuta in admin (Cos > Setari memento cos abandonat) sa se aplice
+        # de la urmatoarea verificare, fara sa fie nevoie sa repornesti serverul.
+        try:
+            interval_minutes = ReminderSettings.get_solo().check_interval_minutes
+        except Exception:
+            interval_minutes = 15
         finally:
             close_old_connections()
-        time.sleep(interval_seconds)
+
+        time.sleep(max(60, interval_minutes * 60))
 
 
 def start_background_reminder_thread():

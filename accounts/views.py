@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 
 from order.models import Order
+from product.models import Dish
 from .forms import RegisterForm, ProfileForm, ProfileDetailsForm
 from .models import Profile
 
@@ -16,7 +17,10 @@ def register(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save()
-            login(request, user)
+            # Specificam explicit backend-ul: de cand am adaugat login cu Google/Facebook
+            # (allauth), avem 2 authentication backends configurate, iar Django nu mai poate
+            # ghici singur pe care sa-l foloseasca la login() dupa inregistrarea clasica.
+            login(request, user, backend='django.contrib.auth.backends.ModelBackend')
             messages.success(request, f'Bine ai venit, {user.first_name or user.username}!')
             return redirect('home')
     else:
@@ -48,3 +52,14 @@ def profile(request):
         'details_form': details_form,
         'orders': orders,
     })
+
+
+@login_required
+def favorites(request):
+    pizzas = list(
+        Dish.objects.filter(favorited_by__user=request.user).order_by('-favorited_by__created_at')
+    )
+    for pizza in pizzas:
+        pizza.is_favorited = True
+
+    return render(request, 'accounts/favorites.html', {'pizzas': pizzas})

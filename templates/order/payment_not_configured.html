@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Plata online indisponibila - Pizzashop{% endblock %}
+
+{% block content %}
+  <div class="error-page">
+    <h1>Plata online nu e configurata inca</h1>
+    <p style="margin-top:1rem; max-width:34rem;">
+      Optiunea de plata cu cardul online nu functioneaza momentan pe acest site
+      (lipsesc cheile Stripe din <code>.env</code> - vezi README, sectiunea
+      "Plata online cu Stripe").
+    </p>
+    <p style="margin-top:1.5rem;">
+      <a href="{% url 'order:order_detail' order.id %}" class="btn btn-primary" style="color:#fff;">
+        Inapoi la comanda #{{ order.id }}
+      </a>
+    </p>
+  </div>
+{% endblock %}

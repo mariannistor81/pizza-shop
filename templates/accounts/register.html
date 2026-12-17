@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% load socialaccount %}
+{% load icons %}
 
 {% block title %}Creeaza cont - Pizzashop{% endblock %}
 
@@ -9,6 +11,12 @@
     <p style="color:var(--ash); margin-top:0.3rem;">Iti salvezi datele de livrare si iti vezi istoricul comenzilor.</p>
 
     <div class="auth-box">
+      <div class="social-auth">
+        <a href="{% provider_login_url 'google' %}" class="btn-social btn-google">{% icon 'google' %} Continua cu Google</a>
+        <a href="{% provider_login_url 'facebook' %}" class="btn-social btn-facebook">{% icon 'facebook' %} Continua cu Facebook</a>
+      </div>
+      <div class="auth-divider">sau</div>
+
       <form method="post" class="auth-form" novalidate>
         {% csrf_token %}
 

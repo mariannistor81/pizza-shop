@@ -9,8 +9,57 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css">
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <script>
+    // Aplicam preferintele de accesibilitate salvate INAINTE de randare, ca sa nu
+    // apara o pagina normala pentru o fractiune de secunda si abia apoi sa sara la
+    // contrast marit / font marit (asa-numitul "flash" de continut nestilizat).
+    (function () {
+      try {
+        var saved = JSON.parse(localStorage.getItem('pizzashop-a11y') || '{}');
+        var root = document.documentElement;
+        if (saved.textStep) root.classList.add('a11y-text-' + saved.textStep);
+        if (saved.contrast) root.classList.add('a11y-contrast');
+        if (saved.underline) root.classList.add('a11y-underline');
+        if (saved.dyslexic) root.classList.add('a11y-dyslexic');
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+  <div class="a11y-widget">
+    <button type="button" class="a11y-toggle-btn" id="a11y-toggle-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="Meniu de accesibilitate">
+      <i class="fa-solid fa-universal-access"></i>
+    </button>
+    <div class="a11y-panel" id="a11y-panel" role="dialog" aria-label="Optiuni de accesibilitate" hidden>
+      <h3>Accesibilitate</h3>
+
+      <div class="a11y-row">
+        <span>Marime text</span>
+        <div class="a11y-text-controls">
+          <button type="button" id="a11y-text-decrease" aria-label="Micsoreaza textul">A&minus;</button>
+          <button type="button" id="a11y-text-increase" aria-label="Mareste textul">A+</button>
+        </div>
+      </div>
+
+      <label class="a11y-row a11y-switch-row">
+        <span>Contrast marit</span>
+        <input type="checkbox" id="a11y-contrast">
+      </label>
+
+      <label class="a11y-row a11y-switch-row">
+        <span>Subliniaza linkurile</span>
+        <input type="checkbox" id="a11y-underline">
+      </label>
+
+      <label class="a11y-row a11y-switch-row">
+        <span>Font pentru dislexie</span>
+        <input type="checkbox" id="a11y-dyslexic">
+      </label>
+
+      <button type="button" class="a11y-reset-btn" id="a11y-reset-btn">Reseteaza optiunile</button>
+    </div>
+  </div>
+
   <header class="site-header">
     <a href="{% url 'home' %}" class="brand">Pizza<span>shop</span></a>
     <nav class="site-nav">
@@ -24,6 +73,7 @@
         <a href="/admin/">{% icon 'settings' %}</a>
       {% endif %}
       {% if user.is_authenticated %}
+        <a href="{% url 'accounts:favorites' %}">{% icon 'favorites' %} Favorite</a>
         <a href="{% url 'accounts:profile' %}">{% icon 'user' %} {{ user.first_name|default:user.username }}</a>
       {% else %}
         <a href="{% url 'accounts:login' %}">Autentificare</a>
@@ -58,6 +108,127 @@
   </div>
   <div class="footer-right">By Marian Nistor</div>
   </footer>
-  
+
+  <script>
+    document.addEventListener('submit', function (event) {
+      var form = event.target.closest ? event.target.closest('.favorite-form') : null;
+      if (!form) return;
+      event.preventDefault();
+
+      var button = form.querySelector('.favorite-btn');
+      var icon = button ? button.querySelector('i') : null;
+
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        body: new FormData(form),
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error('Cererea a esuat');
+          return response.json();
+        })
+        .then(function (data) {
+          if (!button || !icon) return;
+          button.classList.toggle('active', data.is_favorited);
+          icon.classList.toggle('fa-solid', data.is_favorited);
+          icon.classList.toggle('fa-regular', !data.is_favorited);
+          var label = data.is_favorited ? 'Scoate de la favorite' : 'Adauga la favorite';
+          button.setAttribute('aria-label', label);
+          button.setAttribute('title', label);
+        })
+        .catch(function () {
+          form.submit();
+        });
+    });
+  </script>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'pizzashop-a11y';
+      var TEXT_STEPS = [1, 2, 3, 4]; // 4 = maxim, 0/absent = normal
+      var root = document.documentElement;
+
+      var toggleBtn = document.getElementById('a11y-toggle-btn');
+      var panel = document.getElementById('a11y-panel');
+      var contrastBox = document.getElementById('a11y-contrast');
+      var underlineBox = document.getElementById('a11y-underline');
+      var dyslexicBox = document.getElementById('a11y-dyslexic');
+      var increaseBtn = document.getElementById('a11y-text-increase');
+      var decreaseBtn = document.getElementById('a11y-text-decrease');
+      var resetBtn = document.getElementById('a11y-reset-btn');
+
+      function loadSettings() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveSettings(settings) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        } catch (e) {}
+      }
+
+      function applySettings(settings) {
+        TEXT_STEPS.forEach(function (step) { root.classList.remove('a11y-text-' + step); });
+        if (settings.textStep) root.classList.add('a11y-text-' + settings.textStep);
+
+        root.classList.toggle('a11y-contrast', !!settings.contrast);
+        root.classList.toggle('a11y-underline', !!settings.underline);
+        root.classList.toggle('a11y-dyslexic', !!settings.dyslexic);
+
+        contrastBox.checked = !!settings.contrast;
+        underlineBox.checked = !!settings.underline;
+        dyslexicBox.checked = !!settings.dyslexic;
+      }
+
+      var settings = loadSettings();
+      applySettings(settings);
+
+      function update(partial) {
+        settings = Object.assign({}, settings, partial);
+        saveSettings(settings);
+        applySettings(settings);
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        var isOpen = !panel.hidden;
+        panel.hidden = isOpen;
+        toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      document.addEventListener('click', function (event) {
+        if (panel.hidden) return;
+        if (panel.contains(event.target) || toggleBtn.contains(event.target)) return;
+        panel.hidden = true;
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      increaseBtn.addEventListener('click', function () {
+        var current = settings.textStep || 0;
+        var next = Math.min(current + 1, 4);
+        update({ textStep: next || undefined });
+      });
+
+      decreaseBtn.addEventListener('click', function () {
+        var current = settings.textStep || 0;
+        var next = Math.max(current - 1, 0);
+        update({ textStep: next || undefined });
+      });
+
+      contrastBox.addEventListener('change', function () { update({ contrast: contrastBox.checked }); });
+      underlineBox.addEventListener('change', function () { update({ underline: underlineBox.checked }); });
+      dyslexicBox.addEventListener('change', function () { update({ dyslexic: dyslexicBox.checked }); });
+
+      resetBtn.addEventListener('click', function () {
+        settings = {};
+        saveSettings(settings);
+        applySettings(settings);
+      });
+    })();
+  </script>
+  {% block extra_js %}{% endblock %}
 </body>
 </html>

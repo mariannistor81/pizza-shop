@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.templatetags.static import static
-from product.models import Dish, Section
+from product.models import Dish, Section, get_favorite_pizza_ids
 
 DEFAULT_HERO_UPPER_TITLE = 'Coapta in vatra pe lemne'
 DEFAULT_HERO_TITLE = 'Pizza cum trebuie'
@@ -18,6 +18,10 @@ def home(request):
             .order_by('?')[:remaining]
         )
         featured_pizzas += extra
+
+    favorite_ids = get_favorite_pizza_ids(request.user)
+    for pizza in featured_pizzas:
+        pizza.is_favorited = pizza.id in favorite_ids
 
     hero_sections = Section.objects.filter(placement=Section.Placement.HERO, active=True)
     default_hero_image = static('img/pizza4.jpg')

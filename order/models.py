@@ -63,9 +63,14 @@ class Order(models.Model):
     class PaymentMethod(models.TextChoices):
         NUMERAR = 'numerar', 'Numerar la livrare'
         CARD = 'card', 'Card la livrare'
+        CARD_ONLINE = 'card_online', 'Card online (plata acum)'
 
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='orders')
     full_name = models.CharField(max_length=150)
+    email = models.EmailField(
+        blank=True,
+        help_text='Folosit pentru notificarile automate la schimbarea statusului comenzii.',
+    )
     phone = models.CharField(max_length=30)
     county = models.CharField(max_length=100, blank=True, verbose_name='Judet')
     city = models.CharField(max_length=100, blank=True, verbose_name='Localitate')
@@ -82,6 +87,10 @@ class Order(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     paid = models.BooleanField(default=False)
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.PREGATIRE)
+    stripe_checkout_session_id = models.CharField(
+        max_length=255, blank=True,
+        help_text='Completat automat cand se initiaza o plata online (Stripe) - nu se editeaza manual.',
+    )
 
     class Meta:
         ordering = ['-created_at']

@@ -22,11 +22,16 @@
         <span class="availability no">Indisponibila</span>
       {% endif %}
 
-      <span class="dish-price">de la {{ pizza.starting_price }} lei</span>
+      <span class="dish-price">{% if pizza.has_multiple_sizes %}de la {% endif %}{{ pizza.starting_price }} lei</span>
 
-      {% if pizza.average_stars_display %}
-        <div class="dish-stars">{{ pizza.average_stars_display }}</div>
-      {% endif %}
+      <div class="dish-stars-row">
+        {% if pizza.average_stars_display %}
+          <div class="dish-stars">{{ pizza.average_stars_display }}</div>
+        {% else %}
+          <div class="dish-stars empty">Fara recenzii</div>
+        {% endif %}
+        {% include 'product/_favorite_button.html' with pizza=pizza favorite_inline=True %}
+      </div>
 
       <p>{{ pizza.description }}</p>
 
@@ -42,7 +47,7 @@
         <form action="{% url 'cart:cart_add' pizza.pk %}" method="post">
           {% csrf_token %}
 
-          {% if pizza.available_sizes_ordered %}
+          {% if pizza.has_multiple_sizes %}
             <div class="field">
               <label>Alege marimea</label>
               <div class="toppings-list size-options">
@@ -54,6 +59,8 @@
                 {% endfor %}
               </div>
             </div>
+          {% elif pizza.available_sizes_ordered %}
+            <input type="hidden" name="size" value="{{ pizza.available_sizes_ordered.0.size }}">
           {% endif %}
 
           {% if pizza.available_toppings.exists %}

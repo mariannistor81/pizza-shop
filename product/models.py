@@ -22,7 +22,30 @@ def compute_default_size_price(base_price, size):
     return value.quantize(Decimal('1'), rounding=ROUND_HALF_UP)
 
 
+class ProductType(models.Model):
+    """
+    Tip de produs de nivel superior (ex: Pizza, Burgeri, Platouri), afisat ca
+    tab separat pe pagina de meniu. Fiecare Category apartine unui singur tip.
+    """
+    name = models.CharField(max_length=100)
+    order = models.PositiveIntegerField(default=0, help_text="Ordinea de afisare a tab-ului in meniu (mai mic = primul)")
+    has_sizes = models.BooleanField(
+        default=True,
+        help_text="Bifat: produsele din acest tip au marimi (Small/Medium/Large/La metru), ca la pizza. "
+                   "Debifat: fiecare produs are un singur pret, fara alegere de marime (ex: burgeri).",
+    )
+
+    class Meta:
+        ordering = ['order', 'name']
+        verbose_name = 'Tip produs'
+        verbose_name_plural = 'Tipuri produs'
+
+    def __str__(self):
+        return self.name
+
+
 class Category(models.Model):
+    product_type = models.ForeignKey(ProductType, on_delete=models.CASCADE, related_name='categories')
     name = models.CharField(max_length=100)
     order = models.PositiveIntegerField(default=0, help_text="Ordinea de afisare in meniu (mai mic = primul)")
 
@@ -114,6 +137,11 @@ class Dish(models.Model):
         return [s for s in self.sizes_ordered if s.available]
 
     @property
+    def has_multiple_sizes(self):
+        """False pentru produse cu un singur pret (ex: burgeri) - ascunde selectorul de marime si 'de la' din preturi."""
+        return len(self.available_sizes_ordered) > 1
+
+    @property
     def default_size_code(self):
         """Marimea bifata implicit in formular: Medium daca e disponibila, altfel prima marime disponibila."""
         available = self.available_sizes_ordered
@@ -195,6 +223,35 @@ class Section(models.Model):
 
     def __str__(self):
         return self.title or f"Sectiune #{self.pk}"
+
+
+class Favorite(models.Model):
+    """
+    Pizza salvata la favorite de un user autentificat (buton inima pe carduri si pe
+    pagina de detaliu). Fiecare combinatie (user, pizza) apare o singura data.
+    """
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='favorites')
+    pizza = models.ForeignKey(Dish, on_delete=models.CASCADE, related_name='favorited_by')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('user', 'pizza')
+        ordering = ['-created_at']
+        verbose_name = 'Favorit'
+        verbose_name_plural = 'Favorite'
+
+    def __str__(self):
+        return f"{self.user.username} - {self.pizza.name}"
+
+
+def get_favorite_pizza_ids(user):
+    """
+    Multimea id-urilor de pizza favorite ale userului curent - un singur query,
+    folosit ca sa marcam inima plina/goala pe carduri fara N+1 queries.
+    """
+    if not getattr(user, 'is_authenticated', False):
+        return set()
+    return set(Favorite.objects.filter(user=user).values_list('pizza_id', flat=True))
 
 
 class Review(models.Model):

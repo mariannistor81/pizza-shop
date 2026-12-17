@@ -5,50 +5,89 @@
 {% block content %}
   <div class="eyebrow">Meniu</div>
 
-  {% if categories %}
-    {% for category in categories %}
-      <section class="menu-category">
-        <h2>{{ category.name }}</h2>
-        <div class="dish-grid">
-          {% for pizza in category.available_pizzas %}
-            <div class="dish-card">
-              <div class="dish-photo-wrap">
-                {% if pizza.image %}
-                  <a href="{% url 'product:pizza_detail' pizza.pk %}" class="dish-photo-link">
-                    <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover;">
-                  </a>
-                {% else %}
-                  <div class="dish-photo">Fara poza</div>
-                {% endif %}
-              </div>
+  {% if product_types %}
+    {% if product_types|length > 1 %}
+      <div class="menu-tabs" role="tablist">
+        {% for product_type in product_types %}
+          <button type="button" class="menu-tab {% if forloop.first %}active{% endif %}" data-menu-tab="type-{{ product_type.id }}">
+            {{ product_type.name }}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
 
-              <div class="dish-body">
-                {% if pizza.average_stars_display %}
-                  <div class="dish-stars">{{ pizza.average_stars_display }}</div>
-                {% else %}
-                  <div class="dish-stars empty">Fara recenzii</div>
-                {% endif %}
+    {% for product_type in product_types %}
+      <div class="menu-type-panel {% if forloop.first %}active{% endif %}" id="type-{{ product_type.id }}">
+        {% for category in product_type.visible_categories %}
+          <section class="menu-category">
+            <h2>{{ category.name }}</h2>
+            <div class="dish-grid">
+              {% for pizza in category.available_pizzas %}
+                <div class="dish-card">
+                  <div class="dish-photo-wrap">
+                    {% if pizza.image %}
+                      <a href="{% url 'product:pizza_detail' pizza.pk %}" class="dish-photo-link">
+                        <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover;">
+                      </a>
+                    {% else %}
+                      <div class="dish-photo">Fara poza</div>
+                    {% endif %}
+                  </div>
 
-                <div class="dish-name">{{ pizza.name }}</div>
+                  <div class="dish-body">
+                    <div class="dish-stars-row">
+                      {% if pizza.average_stars_display %}
+                        <div class="dish-stars">{{ pizza.average_stars_display }}</div>
+                      {% else %}
+                        <div class="dish-stars empty">Fara recenzii</div>
+                      {% endif %}
+                      {% include 'product/_favorite_button.html' with pizza=pizza favorite_inline=True %}
+                    </div>
 
-                {% if pizza.description %}
-                  <p class="dish-description">{{ pizza.description|truncatewords:20 }}</p>
-                {% endif %}
+                    <div class="dish-name">{{ pizza.name }}</div>
 
-                <div class="dish-price">de la {{ pizza.starting_price }} lei</div>
+                    {% if pizza.description %}
+                      <p class="dish-description">{{ pizza.description|truncatewords:20 }}</p>
+                    {% endif %}
 
-                <a href="{% url 'product:pizza_detail' pizza.pk %}" class="btn btn-primary dish-more-btn" style="color:#fff;">Vezi mai mult...</a>
+                    <div class="dish-price">{% if pizza.has_multiple_sizes %}de la {% endif %}{{ pizza.starting_price }} lei</div>
 
-                {% if not pizza.available %}
-                  <div class="unavailable-tag">Indisponibila momentan</div>
-                {% endif %}
-              </div>
+                    <a href="{% url 'product:pizza_detail' pizza.pk %}" class="btn btn-primary dish-more-btn" style="color:#fff;">Vezi mai mult...</a>
+
+                    {% if not pizza.available %}
+                      <div class="unavailable-tag">Indisponibila momentan</div>
+                    {% endif %}
+                  </div>
+                </div>
+              {% endfor %}
             </div>
-          {% endfor %}
-        </div>
-      </section>
+          </section>
+        {% endfor %}
+      </div>
     {% endfor %}
   {% else %}
     <div class="empty-state">Nicio pizza disponibila momentan.</div>
   {% endif %}
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var tabs = document.querySelectorAll('.menu-tab');
+      var panels = document.querySelectorAll('.menu-type-panel');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('data-menu-tab');
+
+          tabs.forEach(function (t) { t.classList.remove('active'); });
+          tab.classList.add('active');
+
+          panels.forEach(function (panel) {
+            panel.classList.toggle('active', panel.id === targetId);
+          });
+        });
+      });
+    });
+  </script>
 {% endblock %}

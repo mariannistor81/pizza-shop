@@ -52,6 +52,7 @@
           <select name="payment_method" id="payment_method">
             <option value="numerar">Numerar la livrare</option>
             <option value="card">Card la livrare</option>
+            <option value="card_online">Card online (plata acum)</option>
           </select>
         </div>
       </div>
@@ -80,6 +81,12 @@
         </div>
 
         <div class="field">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" value="{{ initial_email }}" required>
+          <p style="font-size:0.8rem; color:var(--ash); margin:0.3rem 0 0;">Iti trimitem aici confirmari cand se schimba statusul comenzii.</p>
+        </div>
+
+        <div class="field">
           <label for="county">Judetul</label>
           <input type="text" name="county" id="county" value="{{ initial_county }}" required>
         </div>
@@ -101,10 +108,27 @@
           </div>
         {% endif %}
 
-        <button type="submit" class="btn btn-primary" style="display:block; width:100%; margin-top:0.6rem; font-size:1.05rem; padding:0.8rem 1.1rem; color:#fff;">Plaseaza comanda</button>
+        <button type="submit" class="btn btn-primary" id="checkout-submit-btn" style="display:block; width:100%; margin-top:0.6rem; font-size:1.05rem; padding:0.8rem 1.1rem; color:#fff;">Plaseaza comanda</button>
       </div>
     </form>
   </div>
 
   <p style="margin-top:1.5rem;"><a href="{% url 'cart:cart_detail' %}" class="btn btn-outline" style="font-size:0.85rem; padding:0.8rem 1.1rem;">Inapoi la cos</a></p>
+{% endblock %}
+
+{% block extra_js %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var select = document.getElementById('payment_method');
+      var button = document.getElementById('checkout-submit-btn');
+      if (!select || !button) return;
+
+      function updateButtonLabel() {
+        button.textContent = select.value === 'card_online' ? 'Continua spre plata' : 'Plaseaza comanda';
+      }
+
+      select.addEventListener('change', updateButtonLabel);
+      updateButtonLabel();
+    });
+  </script>
 {% endblock %}

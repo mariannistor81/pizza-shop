@@ -80,6 +80,11 @@ class Cart:
             size_obj = next((s for s in pizza.sizes.all() if s.size == fallback_code), None)
         size = size_obj.size if size_obj else DEFAULT_SIZE
 
+        # Produsele cu o singura marime (ex: burgeri) nu retin marimea in cos/comanda -
+        # clientul n-a ales nicio marime, deci nu are sens sa apara "Marime: Medium" pe undeva.
+        if not pizza.has_multiple_sizes:
+            size = ''
+
         base_price = size_obj.price if size_obj else pizza.price
         unit_price = base_price + sum((t.price for t in toppings), Decimal('0'))
 

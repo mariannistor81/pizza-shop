@@ -1,0 +1,21 @@
+{% extends "admin/change_list.html" %}
+
+{% block search %}
+  {{ block.super }}
+  <form method="get" id="dish-type-filter" style="display:flex; align-items:center; gap:0.6rem; margin:0.8rem 0 1.2rem;">
+    {% for key, value in request.GET.items %}
+      {% if key != 'category__product_type__id__exact' %}
+        <input type="hidden" name="{{ key }}" value="{{ value }}">
+      {% endif %}
+    {% endfor %}
+    <label for="dish-type-select" style="font-weight:600;">Tip produs:</label>
+    <select name="category__product_type__id__exact" id="dish-type-select" onchange="this.form.submit()">
+      <option value="" {% if not current_product_type_id %}selected{% endif %}>Toate</option>
+      {% for product_type in product_types %}
+        <option value="{{ product_type.id }}" {% if current_product_type_id == product_type.id|stringformat:"s" %}selected{% endif %}>
+          {{ product_type.name }}
+        </option>
+      {% endfor %}
+    </select>
+  </form>
+{% endblock %}

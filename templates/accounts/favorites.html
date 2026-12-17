@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Favoritele mele - Pizzashop{% endblock %}
+
+{% block content %}
+  <div class="eyebrow">Contul tau</div>
+  <h1>Favoritele mele</h1>
+
+  {% if pizzas %}
+    <div class="dish-grid" style="margin-top:1.5rem;">
+      {% for pizza in pizzas %}
+        <div class="dish-card">
+          <div class="dish-photo-wrap">
+            {% if pizza.image %}
+              <a href="{% url 'product:pizza_detail' pizza.pk %}" class="dish-photo-link">
+                <img src="{{ pizza.image.url }}" alt="{{ pizza.name }}" class="dish-photo" style="object-fit:cover;">
+              </a>
+            {% else %}
+              <div class="dish-photo">Fara poza</div>
+            {% endif %}
+          </div>
+
+          <div class="dish-body">
+            <div class="dish-stars-row">
+              {% if pizza.average_stars_display %}
+                <div class="dish-stars">{{ pizza.average_stars_display }}</div>
+              {% else %}
+                <div class="dish-stars empty">Fara recenzii</div>
+              {% endif %}
+              {% include 'product/_favorite_button.html' with pizza=pizza favorite_inline=True %}
+            </div>
+
+            <div class="dish-name">{{ pizza.name }}</div>
+
+            {% if pizza.description %}
+              <p class="dish-description">{{ pizza.description|truncatewords:20 }}</p>
+            {% endif %}
+
+            <div class="dish-price">{% if pizza.has_multiple_sizes %}de la {% endif %}{{ pizza.starting_price }} lei</div>
+
+            <a href="{% url 'product:pizza_detail' pizza.pk %}" class="btn btn-primary dish-more-btn" style="color:#fff;">Vezi mai mult...</a>
+
+            {% if not pizza.available %}
+              <div class="unavailable-tag">Indisponibila momentan</div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      Nu ai nicio pizza favorita inca.
+      <p style="margin-top:0.8rem;">
+        <a href="{% url 'product:pizza_list' %}" class="btn btn-primary" style="color:#fff;">Vezi meniul</a>
+      </p>
+    </div>
+  {% endif %}
+{% endblock %}

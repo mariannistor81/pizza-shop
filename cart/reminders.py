@@ -6,7 +6,7 @@ from django.utils import timezone
 
 from product.models import Dish
 
-from .models import CartSnapshot
+from .models import CartSnapshot, ReminderSettings
 
 _DIACRITICS_MAP = str.maketrans({
     'ă': 'a', 'Ă': 'A',
@@ -30,9 +30,14 @@ def send_abandoned_cart_reminders(threshold_minutes=None):
     `threshold_minutes` minute si nu au primit deja un memento pentru acest cos
     (reminder_sent_at se reseteaza automat de fiecare data cand userul mai
     modifica cosul, deci primeste memento din nou daca ramane iar inactiv).
-    Returneaza numarul de emailuri trimise cu succes.
+    Fara argument explicit, foloseste setarile din admin (Cos > Setari memento cos
+    abandonat). Returneaza numarul de emailuri trimise cu succes.
     """
-    minutes = threshold_minutes if threshold_minutes is not None else getattr(settings, 'CART_REMINDER_THRESHOLD_MINUTES', 60)
+    reminder_settings = ReminderSettings.get_solo()
+    if threshold_minutes is None and not reminder_settings.enabled:
+        return 0
+
+    minutes = threshold_minutes if threshold_minutes is not None else reminder_settings.threshold_minutes
     cutoff = timezone.now() - timedelta(minutes=minutes)
 
     snapshots = CartSnapshot.objects.filter(

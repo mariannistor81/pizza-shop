@@ -37,7 +37,21 @@ SECRET_KEY = 'django-insecure-whi6=r3vxo3p8s%+3tf^^+n7ie0&0anyua-okkk585kol*=32%
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    # Domeniul ngrok, folosit temporar doar ca sa testezi local login-ul cu Facebook
+    # (Facebook cere HTTPS pentru redirect URI, iar ngrok iti da un tunel HTTPS catre
+    # localhost:8000). Poti sterge linia asta cand nu mai ai nevoie de ngrok.
+    'supply-drilling-props.ngrok-free.dev',
+]
+
+# Necesare cat timp testezi prin ngrok (altfel orice formular - inclusiv login-ul -
+# da eroare CSRF): ngrok vorbeste cu serverul tau local prin HTTP simplu, dar ii spune
+# browserului ca e HTTPS - liniile de mai jos ii spun si lui Django acelasi lucru.
+# Poti sterge ambele cand nu mai ai nevoie de ngrok.
+CSRF_TRUSTED_ORIGINS = ['https://supply-drilling-props.ngrok-free.dev']
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # Application definition
@@ -49,13 +63,24 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sites',
     'accounts',
     'cart',
     'contact',
     'order',
     'product',
     'django_icons',
+    # Login/inregistrare cu Google si Facebook (butoanele "Continua cu..." de pe
+    # paginile de autentificare/inregistrare). Formularul clasic (user+parola) ramane
+    # neschimbat - allauth e folosit doar pentru partea de social login.
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+    'allauth.socialaccount.providers.facebook',
 ]
+
+SITE_ID = 1
 
 DJANGO_ICONS = {
     "ICONS": {
@@ -69,6 +94,9 @@ DJANGO_ICONS = {
         "fire": {"name": "fa-solid fa-fire"},
         "delivery": {"name": "fa-solid fa-motorcycle"},
         "delivered": {"name": "fa-solid fa-house-circle-check"},
+        "favorites": {"name": "fa-solid fa-heart"},
+        "google": {"name": "fa-brands fa-google"},
+        "facebook": {"name": "fa-brands fa-facebook"},
     },
 }
 MIDDLEWARE = [
@@ -80,6 +108,12 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'pizzashop.middleware.AdminAccessMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
+]
+
+AUTHENTICATION_BACKENDS = [
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
 
@@ -179,9 +213,58 @@ EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)
 
 
+# Login cu Google / Facebook (django-allauth). Ca sa functioneze, trebuie sa creezi
+# o aplicatie pe Google Cloud Console si/sau Meta for Developers si sa pui datele
+# obtinute in fisierul .env (vezi README.md pentru pasii exacti):
+#   GOOGLE_CLIENT_ID=...
+#   GOOGLE_CLIENT_SECRET=...
+#   FACEBOOK_CLIENT_ID=...
+#   FACEBOOK_CLIENT_SECRET=...
+# Fara aceste variabile, butoanele "Continua cu Google/Facebook" raman vizibile dar
+# providerul respectiv va afisa o eroare de configurare daca e apasat.
+SOCIALACCOUNT_PROVIDERS = {
+    'google': {
+        'APP': {
+            'client_id': os.environ.get('GOOGLE_CLIENT_ID', ''),
+            'secret': os.environ.get('GOOGLE_CLIENT_SECRET', ''),
+            'key': '',
+        },
+        'SCOPE': ['profile', 'email'],
+    },
+    'facebook': {
+        'APP': {
+            'client_id': os.environ.get('FACEBOOK_CLIENT_ID', ''),
+            'secret': os.environ.get('FACEBOOK_CLIENT_SECRET', ''),
+        },
+        'FIELDS': ['id', 'email', 'first_name', 'last_name'],
+    },
+}
+
+# Daca cineva se autentifica cu Google/Facebook folosind acelasi email cu care are deja
+# cont clasic (user+parola) pe site, il conectam automat la contul existent, in loc sa
+# aratam o eroare de "email deja folosit".
+SOCIALACCOUNT_EMAIL_AUTHENTICATION = True
+SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = True
+SOCIALACCOUNT_AUTO_SIGNUP = True
+# Butoanele de login social functioneaza ca simple linkuri (GET), nu necesita formular.
+SOCIALACCOUNT_LOGIN_ON_GET = True
+# Fara pas suplimentar de verificare prin email dupa login social (email-ul e deja
+# confirmat de Google/Facebook) - la fel ca la inregistrarea clasica de pe site.
+ACCOUNT_EMAIL_VERIFICATION = 'none'
+
 # Memento cos abandonat (doar pentru useri autentificati, avem nevoie de emailul lor).
-# Peste cate minute de la ultima modificare a cosului (fara finalizare) trimitem un email.
+# Aceste 2 variabile sunt folosite DOAR ca valori initiale, prima data cand rulezi
+# "migrate" pe o baza de date noua. Dupa aceea, timpii chiar folositi de aplicatie se
+# editeaza din admin (Cos > Setari memento cos abandonat) - fara sa mai fie nevoie sa
+# atingi .env sau sa repornesti serverul.
 CART_REMINDER_THRESHOLD_MINUTES = int(os.environ.get('CART_REMINDER_THRESHOLD_MINUTES', '60'))
-# Cat de des verifica firul de fundal (cat timp ruleaza "manage.py runserver").
 CART_REMINDER_CHECK_INTERVAL_MINUTES = int(os.environ.get('CART_REMINDER_CHECK_INTERVAL_MINUTES', '15'))
+
+# Plata online cu cardul (Stripe Checkout) - optiunea "Card online (plata acum)" la
+# finalizarea comenzii. Fara aceste chei, optiunea ramane afisata dar da eroare la
+# apasare - trebuie sa iti faci tu un cont gratuit pe https://dashboard.stripe.com,
+# din modul de TEST (nu live), si sa iei cheile de acolo. Vezi sectiunea "Plata online
+# cu Stripe" din README pentru pasi detaliati si carduri de test.
+STRIPE_PUBLISHABLE_KEY = os.environ.get('STRIPE_PUBLISHABLE_KEY', '')
+STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '')
 

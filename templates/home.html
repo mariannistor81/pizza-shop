@@ -32,12 +32,17 @@
             {% endif %}
           </div>
           <div class="dish-body">
-            {% if pizza.average_stars_display %}
-              <div class="dish-stars">{{ pizza.average_stars_display }}</div>
-            {% endif %}
+            <div class="dish-stars-row">
+              {% if pizza.average_stars_display %}
+                <div class="dish-stars">{{ pizza.average_stars_display }}</div>
+              {% else %}
+                <div class="dish-stars empty">Fara recenzii</div>
+              {% endif %}
+              {% include 'product/_favorite_button.html' with pizza=pizza favorite_inline=True %}
+            </div>
             <div class="dish-name">{{ pizza.name }}</div>
             {% if pizza.category %}<div class="dish-category">{{ pizza.category.name }}</div>{% endif %}
-            <div class="dish-price">de la {{ pizza.starting_price }} lei</div>
+            <div class="dish-price">{% if pizza.has_multiple_sizes %}de la {% endif %}{{ pizza.starting_price }} lei</div>
             <a href="{% url 'product:pizza_detail' pizza.pk %}" class="btn btn-primary dish-more-btn" style="color:#fff;">Vezi mai mult...</a>
           </div>
         </div>

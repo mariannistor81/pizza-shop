@@ -1,8 +1,29 @@
 from django.contrib import admin
+from django.shortcuts import redirect
 from django.utils.html import format_html, format_html_join
 
 from product.models import Beverage, Dish, Topping
-from .models import CartSnapshot
+from .models import CartSnapshot, ReminderSettings
+
+
+@admin.register(ReminderSettings)
+class ReminderSettingsAdmin(admin.ModelAdmin):
+    """
+    Singleton: exista mereu un singur rand, deci nu are sens sa aratam o lista sau
+    optiunea de "adauga" alt rand - trimitem direct la formularul de editare.
+    """
+    fields = ('enabled', 'threshold_minutes', 'check_interval_minutes', 'updated_at')
+    readonly_fields = ('updated_at',)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        obj = ReminderSettings.get_solo()
+        return redirect('admin:cart_remindersettings_change', obj.pk)
 
 
 @admin.register(CartSnapshot)

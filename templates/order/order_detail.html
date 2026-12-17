@@ -55,6 +55,17 @@
     <div class="summary-box">
       <h3>Metoda de plata</h3>
       <p class="delivery-text" style="margin:0.3rem 0;">{{ order.get_payment_method_display }}</p>
+
+      {% if order.payment_method == 'card_online' %}
+        {% if order.paid %}
+          <p style="margin-top:0.6rem; color:var(--olive); font-weight:700;">&#10003; Platita online</p>
+        {% else %}
+          <p style="margin-top:0.6rem; color:var(--paprika-dark);">Neplatita inca</p>
+          <a href="{% url 'order:pay' order.id %}" class="btn btn-primary" style="display:inline-block; margin-top:0.4rem; color:#fff;">
+            Plateste online acum
+          </a>
+        {% endif %}
+      {% endif %}
     </div>
 
     <div class="summary-box">

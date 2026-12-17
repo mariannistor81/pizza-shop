@@ -59,6 +59,23 @@ h1, h2, h3 {
   color: var(--olive);
 }
 
+.error-page {
+  min-height: 55vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.error-code {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--olive);
+}
+
 /* ---------- header ---------- */
 
 .site-header {
@@ -304,6 +321,53 @@ h1, h2, h3 {
   margin: 0 0 1.4rem;
 }
 
+/* ---------- menu type tabs (Pizza / Burgeri / Platouri etc.) ---------- */
+
+.menu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 1.2rem 0 0.8rem;
+}
+
+.menu-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-label);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.9rem 1.8rem;
+  border-radius: var(--radius);
+  border: none;
+  background: var(--olive-bright);
+  color: var(--char);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.menu-tab:hover {
+  background: var(--olive);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+
+.menu-tab.active {
+  background: var(--olive);
+  color: var(--paper);
+}
+
+.menu-type-panel {
+  display: none;
+}
+
+.menu-type-panel.active {
+  display: block;
+}
+
 /* ---------- grid of dish cards ---------- */
 
 .menu-category {
@@ -380,6 +444,50 @@ h1, h2, h3 {
   transform: scale(1.08);
 }
 
+.favorite-form {
+  display: inline-flex;
+  margin: 0;
+  line-height: 0;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--char);
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.favorite-btn:hover {
+  background: #fff;
+  transform: scale(1.08);
+}
+
+.favorite-btn.active {
+  color: #e0435c;
+}
+
+.favorite-btn-inline {
+  position: static;
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+  background: var(--semolina);
+  border: 1px solid var(--line);
+}
+
 .dish-more-btn {
   align-self: stretch;
   text-align: center;
@@ -396,6 +504,24 @@ h1, h2, h3 {
   flex-direction: column;
   gap: 0.35rem;
   flex: 1;
+}
+
+.dish-stars-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dish-stars-row .dish-stars {
+  flex: 1;
+  min-width: 0;
+}
+
+.dish-stars-row > .favorite-form,
+.dish-stars-row > .favorite-btn {
+  flex-shrink: 0;
+  margin-right: -0.7rem;
 }
 
 .dish-stars {
@@ -692,6 +818,58 @@ h1, h2, h3 {
   max-width: 420px;
   margin: 0 auto;
   text-align: left;
+}
+
+.social-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.btn-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--char);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-social:hover {
+  background: var(--semolina);
+  border-color: var(--ash);
+}
+
+.btn-google i { color: #4285F4; }
+.btn-facebook i { color: #1877F2; }
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.2rem 0;
+  font-size: 0.78rem;
+  color: var(--ash);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
 }
 
 .auth-form .field input[type="text"],
@@ -1097,6 +1275,166 @@ h1, h2, h3 {
 
 .tracker-step:first-child .tracker-line {
   display: none;
+}
+
+/* ---------- widget de accesibilitate ---------- */
+
+.a11y-widget {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 999;
+}
+
+.a11y-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: none;
+  background: var(--olive);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.a11y-toggle-btn:hover {
+  background: var(--char);
+  transform: scale(1.05);
+}
+
+.a11y-panel {
+  position: absolute;
+  right: 0;
+  bottom: 3.6rem;
+  width: 15.5rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  padding: 1rem;
+}
+
+.a11y-panel h3 {
+  font-size: 1rem;
+  margin: 0 0 0.8rem;
+}
+
+.a11y-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.a11y-panel .a11y-row:last-of-type {
+  border-bottom: none;
+}
+
+.a11y-switch-row {
+  cursor: pointer;
+}
+
+.a11y-switch-row input {
+  width: 1.15rem;
+  height: 1.15rem;
+  cursor: pointer;
+}
+
+.a11y-text-controls {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.a11y-text-controls button {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--semolina);
+  color: var(--char);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.a11y-text-controls button:hover {
+  background: var(--olive);
+  color: #fff;
+  border-color: var(--olive);
+}
+
+.a11y-reset-btn {
+  width: 100%;
+  margin-top: 0.8rem;
+  padding: 0.5rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--char);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.a11y-reset-btn:hover {
+  border-color: var(--olive);
+  color: var(--olive);
+}
+
+/* Marime text - se aplica pe <html>, deci scaleaza tot layout-ul in rem */
+html.a11y-text-1 { font-size: 106%; }
+html.a11y-text-2 { font-size: 113%; }
+html.a11y-text-3 { font-size: 122%; }
+html.a11y-text-4 { font-size: 132%; }
+
+/* Subliniaza linkurile */
+html.a11y-underline a { text-decoration: underline; }
+
+/* Font prietenos cu dislexia - stiva de fonturi late, cu litere usor de distins,
+   disponibile deja pe orice calculator (fara sa mai descarcam ceva extern). */
+html.a11y-dyslexic body,
+html.a11y-dyslexic input,
+html.a11y-dyslexic textarea,
+html.a11y-dyslexic select,
+html.a11y-dyslexic button {
+  font-family: 'Comic Sans MS', 'Comic Sans', Verdana, Tahoma, sans-serif !important;
+}
+
+/* Contrast marit - rescriem variabilele de culoare, restul site-ului se adapteaza
+   automat pentru ca aproape tot CSS-ul foloseste deja var(--...). */
+html.a11y-contrast {
+  --char: #000000;
+  --char-soft: #000000;
+  --olive: #000000;
+  --olive-bright: #000000;
+  --paprika: #000000;
+  --paprika-dark: #000000;
+  --semolina: #ffffff;
+  --paper: #ffffff;
+  --ash: #000000;
+  --line: #000000;
+  --line-warm: #000000;
+  --cream-warm: #ffffff;
+  --bg-green: #ffffff;
+}
+
+html.a11y-contrast body {
+  background: #ffffff;
+}
+
+html.a11y-contrast a {
+  text-decoration: underline;
+}
+
+html.a11y-contrast .a11y-toggle-btn {
+  background: #000000;
+  border: 2px solid #ffffff;
 }
 
 /* ---------- responsive / mobil ---------- */

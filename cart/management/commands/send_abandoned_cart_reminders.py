@@ -10,7 +10,7 @@ class Command(BaseCommand):
         parser.add_argument(
             '--minutes', type=int, default=None,
             help='Peste cate minute de inactivitate se considera cosul abandonat '
-                 '(implicit: settings.CART_REMINDER_THRESHOLD_MINUTES).',
+                 '(implicit: valoarea din admin, Cos > Setari memento cos abandonat).',
         )
 
     def handle(self, *args, **options):

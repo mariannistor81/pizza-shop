@@ -1,0 +1,17 @@
+{% if user.is_authenticated %}
+  <form action="{% url 'product:toggle_favorite' pizza.pk %}" method="post" class="favorite-form">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button type="submit" class="favorite-btn {% if favorite_inline %}favorite-btn-inline{% endif %} {% if pizza.is_favorited %}active{% endif %}"
+            aria-label="{% if pizza.is_favorited %}Scoate de la favorite{% else %}Adauga la favorite{% endif %}"
+            title="{% if pizza.is_favorited %}Scoate de la favorite{% else %}Adauga la favorite{% endif %}">
+      <i class="fa-{% if pizza.is_favorited %}solid{% else %}regular{% endif %} fa-heart"></i>
+    </button>
+  </form>
+{% else %}
+{% comment %} logged-out fallback below stays a plain link to the login page {% endcomment %}
+  <a href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode }}" class="favorite-btn {% if favorite_inline %}favorite-btn-inline{% endif %}"
+     aria-label="Autentifica-te ca sa adaugi la favorite" title="Autentifica-te ca sa adaugi la favorite">
+    <i class="fa-regular fa-heart"></i>
+  </a>
+{% endif %}

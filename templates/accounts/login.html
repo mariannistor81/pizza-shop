@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% load socialaccount %}
+{% load icons %}
 
 {% block title %}Autentificare - Pizzashop{% endblock %}
 
@@ -8,6 +10,12 @@
     <h1>Autentifica-te</h1>
 
     <div class="auth-box">
+      <div class="social-auth">
+        <a href="{% provider_login_url 'google' %}" class="btn-social btn-google">{% icon 'google' %} Continua cu Google</a>
+        <a href="{% provider_login_url 'facebook' %}" class="btn-social btn-facebook">{% icon 'facebook' %} Continua cu Facebook</a>
+      </div>
+      <div class="auth-divider">sau</div>
+
       <form method="post" class="auth-form" novalidate>
         {% csrf_token %}
 
@@ -30,7 +38,11 @@
         <button type="submit" class="btn btn-primary" style="display:block; width:100%; margin-top:0.6rem; font-size:1.05rem; padding:0.8rem 1.1rem; color:#fff;">Autentificare</button>
       </form>
 
-      <p style="margin-top:1.2rem; font-size:0.9rem; color:var(--ash);">
+      <p style="margin-top:0.8rem; font-size:0.9rem;">
+        <a href="{% url 'accounts:password_reset' %}">Ai uitat parola?</a>
+      </p>
+
+      <p style="margin-top:0.6rem; font-size:0.9rem; color:var(--ash);">
         Nu ai cont inca? <a href="{% url 'accounts:register' %}">Inregistreaza-te</a>
       </p>
     </div>
