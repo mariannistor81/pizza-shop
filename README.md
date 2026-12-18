@@ -1,214 +1,392 @@
-# Pizzashop — proiect Django
+# 🍕 Pizza Shop
 
-Magazin online de pizza: meniu pe categorii, coș de cumpărături, cod de reducere, checkout, cont de utilizator, urmărire status comandă și panou de administrare complet.
+Full-Stack Django E-Commerce Application | Python Development & Quality Assurance
 
-## Cum rulezi proiectul local
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-6.0-092E20?logo=django)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)
+![Stripe](https://img.shields.io/badge/Payments-Stripe-635BFF?logo=stripe&logoColor=white)
+![Git](https://img.shields.io/badge/Version_Control-Git-F05032?logo=git&logoColor=white)
+![License](https://img.shields.io/badge/License-Proprietary-red)
+
+## Project Overview
+
+Pizza Shop is a full-stack web application designed to simulate a real-world online food ordering platform.
+
+Developed with Python and Django, the application provides an interactive product catalog, customizable products, user authentication, shopping cart management, discount codes, order tracking, online payment integration, and administrative tools.
+
+The project demonstrates practical skills in software development, database design, third-party service integration, functional testing, regression testing, and secure configuration management.
+
+## Application Screenshots
+
+### Homepage
+
+Landing page with promotional banners, featured products and navigation.
+
+![Homepage](docs/screenshots/homepage.png)
+
+### Product Catalog Preview
+
+Categorized food menu with product images, prices, ratings and favorites.
+
+![Product Catalog](docs/screenshots/product-catalog.png)
+
+### Product Details
+
+Product customization with size selection, additional toppings, drinks and quantity.
+
+![Product Details](docs/screenshots/product-details.png)
+
+### Shopping Cart Preview
+
+Shopping cart with quantity management, price calculation, discount codes and delivery notes.
+
+![Shopping Cart](docs/screenshots/shopping-cart.png)
+
+### Checkout
+
+Order summary, payment methods, delivery options and customer information form.
+
+![Checkout](docs/screenshots/checkout.png)
+
+### Authentication Preview
+
+Traditional authentication, Google and Facebook sign-in options, registration and password recovery.
+
+![User Authentication](docs/screenshots/login.png)
+
+### Favorites
+
+Personalized collection of saved products for authenticated users.
+
+![Favorites](docs/screenshots/favorites.png)
+
+### Order Tracking
+
+Order confirmation, delivery information and visual order status tracking.
+
+![Order Tracking](docs/screenshots/order-tracking.png)
+
+### Administration Dashboard
+
+Django administration interface for managing products, users, orders, discounts and application settings.
+
+![Administration Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Responsive Mobile View
+
+Mobile layout demonstrated using Chrome DevTools at a viewport of 422 × 993 pixels.
+
+![Responsive Mobile View](docs/screenshots/mobile-view.png)
+
+## Key Features
+
+### Product Catalog
+
+- Product browsing by category and product type
+- Multiple product size options
+- Customizable toppings
+- Product images and detailed descriptions
+- Customer reviews with administrator moderation
+- AJAX-based favorites management
+
+### User Authentication
+
+- User registration and login
+- User profile and delivery address management
+- Google OAuth authentication
+- Facebook OAuth integration
+- Personal order history
+- Role-based administrative access
+
+### Shopping Cart
+
+- Session-based shopping cart
+- Dynamic quantity updates using AJAX
+- Product removal without page reload
+- Percentage-based and fixed-amount discount codes
+- Abandoned cart reminders
+
+### Checkout & Payments
+
+- Customer and delivery information
+- Automatic checkout data population from user profiles
+- Cash on delivery
+- Card payment on delivery
+- Stripe-hosted online checkout
+- Server-side payment verification
+- Order confirmation and status tracking
+
+### Notifications & Administration
+
+- Email notifications for order status changes
+- Automated abandoned cart reminders
+- Customer contact form
+- Administrative responses to customer messages
+- Product, category, user, and order management
+- Configurable reminder settings through Django Admin
+
+## Technology Stack
+
+| Component               | Technology                            |
+| ----------------------- | ------------------------------------- |
+| Programming Language    | Python 3.14                           |
+| Backend Framework       | Django 6.0                            |
+| Frontend                | HTML, CSS, JavaScript                 |
+| Dynamic Interactions    | AJAX                                  |
+| Database                | SQLite                                |
+| Authentication          | Django Authentication, django-allauth |
+| Social Authentication   | Google OAuth, Facebook OAuth          |
+| Payment Integration     | Stripe Checkout                       |
+| Email Services          | SMTP                                  |
+| Image Processing        | Pillow                                |
+| Icons                   | Django Icons                          |
+| Database Documentation  | DBML                                  |
+| Version Control         | Git & GitHub                          |
+| Development Environment | PyCharm, Visual Studio Code           |
+
+## Project Structure
+
+```text
+pizza-shop/
+├── accounts/              # Authentication and user profiles
+├── cart/                  # Shopping cart and reminders
+├── contact/               # Customer contact management
+├── order/                 # Checkout, payments and orders
+├── pizzashop/             # Core Django configuration
+├── product/               # Products, categories and reviews
+├── static/                # CSS, JavaScript and static assets
+├── templates/             # HTML templates
+├── .env.example           # Environment configuration template
+├── .gitattributes         # Git file normalization
+├── .gitignore             # Git exclusion rules
+├── manage.py              # Django management utility
+├── pizzashop_schema.dbml   # Database schema
+├── requirements.txt       # Python dependencies
+├── LICENSE                # Proprietary license
+└── README.md              # Project documentation
+```
+
+## Installation & Local Setup
+
+The following instructions are intended for authorized users.
+
+### 1. Clone the Repository
 
 ```bash
-cd pizzashop
-python -m venv venv
-# Windows: venv\Scripts\activate
-# Mac/Linux: source venv/bin/activate
-pip install -r requirements.txt
+git clone https://github.com/mariannistor81/pizza-shop.git
+cd pizza-shop
+```
 
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment on Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+On macOS or Linux:
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+On Windows:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+On macOS or Linux:
+
+```bash
+cp .env.example .env
+```
+
+Configure the required credentials for the external services you intend to use.
+
+### 5. Apply Database Migrations
+
+```bash
 python manage.py migrate
+```
+
+### 6. Create an Administrator Account
+
+```bash
 python manage.py createsuperuser
+```
+
+### 7. Start the Development Server
+
+```bash
 python manage.py runserver
 ```
 
-Apoi deschide <http://127.0.0.1:8000/>
+Application: <http://127.0.0.1:8000/>
 
-**Notă**: arhivele nu includ `db.sqlite3` — trebuie să rulezi `migrate` ca să-ți creezi baza de date locală, și `createsuperuser` ca să ai cont de admin. Așa nu se mai suprascrie baza ta de date locală (cu contul tău, comenzile tale) de fiecare dată când primești un update de cod.
+Administration panel: <http://127.0.0.1:8000/admin/>
 
-## Configurare `.env` (opțional)
+The local SQLite database and uploaded media files are excluded from version control. A fresh installation requires database initialization and product data configuration.
 
-Fișierul `.env` (langă `manage.py`, ignorat de git) e folosit pentru trimiterea de emailuri reale — formularul de contact și mementourile de coș abandonat. Copiază `.env.example` ca `.env` și completează:
+## Environment Variables
 
-```
-EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USE_TLS=True
-EMAIL_HOST_USER=adresa@gmail.com
-EMAIL_HOST_PASSWORD=parola-de-aplicatie-16-caractere   # myaccount.google.com/apppasswords
-DEFAULT_FROM_EMAIL=adresa@gmail.com
-```
+External services are configured through environment variables.
 
-Fără `.env`, emailurile nu se trimit real — apar în terminalul unde rulează `runserver` (`console.EmailBackend`, setat implicit).
+| Variable               | Purpose                         |
+| ---------------------- | ------------------------------- |
+| EMAIL_HOST             | SMTP server                     |
+| EMAIL_PORT             | SMTP port                       |
+| EMAIL_USE_TLS          | TLS configuration               |
+| EMAIL_HOST_USER        | SMTP account                    |
+| EMAIL_HOST_PASSWORD    | SMTP application password       |
+| DEFAULT_FROM_EMAIL     | Default sender address          |
+| GOOGLE_CLIENT_ID       | Google OAuth client identifier  |
+| GOOGLE_CLIENT_SECRET   | Google OAuth client secret      |
+| FACEBOOK_CLIENT_ID     | Facebook application identifier |
+| FACEBOOK_CLIENT_SECRET | Facebook application secret     |
+| STRIPE_PUBLISHABLE_KEY | Stripe publishable key          |
+| STRIPE_SECRET_KEY      | Stripe secret key               |
 
-Alte variabile opționale din `.env` (folosite doar ca valori inițiale, la primul `migrate` pe o bază de date nouă — după aceea se editează din admin, vezi mai jos):
+Never commit real credentials to version control. Use `.env.example` exclusively as a configuration template.
 
-- `CART_REMINDER_THRESHOLD_MINUTES` — după câte minute de inactivitate se consideră un coș abandonat (implicit `60`).
-- `CART_REMINDER_CHECK_INTERVAL_MINUTES` — la ce interval verifică firul de fundal cât timp rulează `runserver` (implicit `15`).
+## Testing & Quality Assurance
 
-## Login cu Google și Facebook
+Quality assurance is an important part of the development process. Manual functional testing and technical validation have been performed to verify application behavior, configuration integrity, and regression risks.
 
-Pe lângă formularul clasic (user + parolă), paginile de autentificare/înregistrare au și butoanele **„Continuă cu Google”** și **„Continuă cu Facebook”**. Ca să funcționeze real, trebuie să creezi tu însuți câte o aplicație pe consola de dezvoltatori a fiecărui provider (Anthropic/Claude nu poate crea conturi sau aplicații în numele tău) și să pui datele obținute în `.env` (**nu** în `.env.example` — ăla e doar șablonul).
+### Manual Functional Testing
 
-**Important, diferența dintre cei doi provideri**: Google acceptă `http://127.0.0.1:8000` direct, fără nimic în plus. Facebook **nu** mai acceptă `http://` deloc pentru redirect URI (doar `https://`) — pentru el ai nevoie de un tunel HTTPS către `localhost`, cel mai simplu prin [ngrok](https://ngrok.com) (vezi secțiunea dedicată mai jos).
+| Test Scenario                      | Status  |
+| ---------------------------------- | ------- |
+| Homepage rendering                 | PASS    |
+| Product image display              | PASS    |
+| Product catalog navigation         | PASS    |
+| Category filtering                 | PASS    |
+| Product size selection             | PASS    |
+| Add product to cart                | PASS    |
+| Cart quantity updates              | PASS    |
+| Standard user authentication       | PASS    |
+| Google OAuth authentication        | PASS    |
+| Favorites management               | PASS    |
+| Checkout page accessibility        | PASS    |
+| Administration panel accessibility | PASS    |
+| SMTP email delivery                | PASS    |
+| Facebook OAuth authentication      | Pending |
+| Stripe end-to-end payment          | Pending |
 
-### Google
+### Technical Validation
 
-1. Intră pe [console.cloud.google.com](https://console.cloud.google.com/) și creează un proiect nou (sau folosește unul existent).
-2. Meniu → **APIs & Services** → **Google Auth Platform** (dacă nu apare, caută-l în bara de căutare de sus; apasă **Get Started** dacă e prima dată).
-3. Tabul **Audience** → alege **External** → completează numele aplicației (ex: Pizzashop) și emailul tău la **Branding** dacă ți se cere → salvează. Apare apoi un buton **Publish App** — poți să-l apeși liniștit: folosim doar scope-uri de bază (`profile`, `email`), deci publicarea NU cere verificare din partea Google. (Alternativ, poți să nu publici și să te adaugi manual la **Test users**, în aceeași secțiune — merge la fel de bine pentru un proiect rulat local.)
-4. Tabul **Clients** → **Create Client** → tip aplicație **Web application**.
-5. La **Authorized redirect URIs**, adaugă exact:
-   ```
-   http://127.0.0.1:8000/accounts/google/login/callback/
-   ```
-6. Copiază **Client ID** și **Client Secret** generate și pune-le în `.env`:
-   ```
-   GOOGLE_CLIENT_ID=...
-   GOOGLE_CLIENT_SECRET=...
-   ```
-   **Atenție**: Client ID-ul e lung (70+ caractere) și se termină mereu cu `.apps.googleusercontent.com` — dacă al tău e mult mai scurt, l-ai copiat incomplet.
-7. Testezi direct pe `http://127.0.0.1:8000/cont/autentificare/`.
-
-### Facebook
-
-1. Intră pe [developers.facebook.com](https://developers.facebook.com/) → înregistrează-te ca dezvoltator dacă nu ai făcut-o deja (butonul „My Apps” apare abia după înregistrare, la [developers.facebook.com/async/registration](https://developers.facebook.com/async/registration)) → **Create App**.
-2. La pasul **Use cases**, alege **„Authenticate and request data from users with Facebook Login”**.
-3. La permisiuni, adaugă `email` (opțional, dar necesar) — `public_profile` vine deja inclus obligatoriu. Nu bifa altceva (celelalte cer aprobare Meta).
-4. Mergi la **Cazuri de utilizare** (Use cases) → cardul **Facebook Login** → tabul **Settings**. La **Valid OAuth Redirect URIs**, adaugă adresa ta ngrok (vezi mai jos):
-   ```
-   https://<adresa-ta>.ngrok-free.app/accounts/facebook/login/callback/
-   ```
-5. Din **App Settings → Basic**: copiază **App ID**, apasă **Show** lângă **App Secret** și copiază-l și pe el; la **App domains**, adaugă `127.0.0.1`. Pune-le în `.env`:
-   ```
-   FACEBOOK_CLIENT_ID=...
-   FACEBOOK_CLIENT_SECRET=...
-   ```
-6. Cât timp aplicația e în modul „Development” (implicit), doar tu și conturile adăugate manual la **Roles → Test Users/Roles** te poți loga cu Facebook — pentru acces public e nevoie de „App Review” din partea Meta.
-
-#### De ce ai nevoie de ngrok, doar pentru Facebook
-
-Facebook refuză orice redirect URI care nu e `https://` — inclusiv `http://127.0.0.1`. [ngrok](https://ngrok.com) e un tunel gratuit care îți dă o adresă HTTPS publică, temporară, ce trimite traficul către serverul tău local.
-
-1. Descarcă și instalează ngrok, fă-ți cont gratuit, rulează `ngrok config add-authtoken ...` (comanda ți-o dă site-ul lor).
-2. Pornește Django normal: `python manage.py runserver`.
-3. Într-un terminal nou: `ngrok http 8000`.
-4. Îți dă o adresă gen `https://ceva-random.ngrok-free.app` (sau `.ngrok-free.dev`) — copiaz-o.
-5. Adaug-o la Facebook (pasul 4 de mai sus) și în `settings.py`:
-   ```python
-   ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'ceva-random.ngrok-free.app']
-   CSRF_TRUSTED_ORIGINS = ['https://ceva-random.ngrok-free.app']
-   SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-   ```
-   (`CSRF_TRUSTED_ORIGINS` și `SECURE_PROXY_SSL_HEADER` sunt necesare altfel orice formular — inclusiv login-ul — dă eroare CSRF prin tunel.)
-6. **Testezi Facebook Login doar accesând site-ul prin adresa ngrok** (nu prin 127.0.0.1): `https://ceva-random.ngrok-free.app/cont/autentificare/`. Google rămâne testabil normal pe `127.0.0.1:8000`.
-
-Cu planul gratuit, adresa ngrok se schimbă la fiecare repornire a tunelului — trebuie actualizată din nou în Facebook și în `settings.py` de fiecare dată (sau treci pe un domeniu fix, plătit).
-
-### Cele mai frecvente probleme
-
-- **„ID de aplicație nevalid" / „invalid_client" / eroare 401** — aproape mereu înseamnă `GOOGLE_CLIENT_ID`/`FACEBOOK_CLIENT_ID`/`_SECRET` lipsă, greșit sau incomplet copiat în `.env` (verifică și lungimea — vezi nota de la Google mai sus). Repornește serverul după orice modificare în `.env`, doar salvarea fișierului nu e suficientă.
-- **`ModuleNotFoundError` la pornirea serverului** — de obicei venv-ul nu e activat (promptul terminalului ar trebui să înceapă cu `(venv)`). Pe Windows, dacă `venv\Scripts\Activate.ps1` refuză să ruleze, încearcă întâi: `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`, apoi activează din nou și rulează `pip install -r requirements.txt` cu venv-ul activ.
-- **Eroare CSRF prin ngrok** — verifică `CSRF_TRUSTED_ORIGINS` și `SECURE_PROXY_SSL_HEADER` din pasul de mai sus.
-- **„Facebook a detectat că nu folosești o conexiune sigură"** — ai apăsat butonul de Facebook de pe pagina `127.0.0.1` în loc de adresa ngrok.
-
-**Notă generală**: dacă rulezi serverul pe alt host/port decât `127.0.0.1:8000`, folosește acel host în redirect URI, atât pe Google/Facebook cât și în adresa din browser.
-
-## Plata online cu Stripe
-
-La finalizarea comenzii apare si optiunea **"Card online (plata acum)"**, pe langa cele clasice (numerar/card la livrare). Alegand-o, clientul e dus pe o pagina de plata gazduita de Stripe (Stripe Checkout) - nicio informatie de card nu trece prin serverul nostru.
-
-Ca sa functioneze, ai nevoie de un cont Stripe (gratuit) si de cheile de **test**:
-
-1. Intra pe [dashboard.stripe.com/register](https://dashboard.stripe.com/register) si creeaza-ti un cont (nu iti cere date de business reale ca sa incepi in modul de test).
-2. Asigura-te ca esti in modul **Test** (comutatorul e vizibil in coltul din dreapta sus al dashboard-ului Stripe).
-3. Mergi la **Developers → API keys**. Copiaza **Publishable key** (incepe cu `pk_test_...`) si **Secret key** (incepe cu `sk_test_...`).
-4. Pune-le in `.env`:
-   ```
-   STRIPE_PUBLISHABLE_KEY=pk_test_...
-   STRIPE_SECRET_KEY=sk_test_...
-   ```
-5. Repornește serverul.
-
-Fara aceste chei, optiunea "Card online" ramane vizibila in formular, dar la apasare arata o pagina care spune ca plata nu e configurata inca (nu da eroare urata).
-
-### Testare (fara bani reali)
-
-In modul de test, Stripe accepta orice data viitoare si orice CVC, plus niste numere de card dedicate testarii:
-
-- **4242 4242 4242 4242** - plata reusita
-- **4000 0000 0000 0002** - card refuzat (ca sa vezi si scenariul de esec)
-
-Dupa plata reusita, Stripe te trimite inapoi pe pagina comenzii, care acum arata "Platita online". Statusul de plata (`Order.paid`) se seteaza doar dupa ce serverul verifica direct la Stripe (prin `session_id`) ca plata chiar s-a facut - nu se are incredere doar in faptul ca userul a ajuns pe pagina de retur.
-
-### Limitari fata de o integrare completa
-
-- **Fara webhook**: confirmarea platii se intampla doar cand clientul e redirectionat inapoi de Stripe. Daca cineva plateste dar inchide fila inainte de redirect (rar, dar posibil), comanda ramane "Neplatita" - clientul poate apasa din nou "Plateste online acum" din pagina comenzii ca sa reincerce. O integrare de productie ar adauga si un endpoint de webhook (necesita URL public, ex. ngrok in dezvoltare) ca sa prinda si aceste cazuri.
-- **Modul Live** nu a fost testat - pentru bani reali, ai nevoie de un cont Stripe complet verificat (date de business) si de cheile din modul Live (`pk_live_...`/`sk_live_...`).
-
-## Notificari email la schimbarea statusului comenzii
-
-Cand modifici statusul unei comenzi din admin (**Order → Orders**, coloana "status": in pregatire / pe drum / livrata), clientul primeste automat un email de confirmare. Nu trebuie sa apesi nimic in plus - notificarea pleaca automat la salvare, doar cand statusul chiar se schimba (nu se retrimite daca modifici alt camp, ex. `paid`).
-
-Foloseste aceleasi setari `EMAIL_*` din `.env` ca formularul de contact - daca nu le-ai completat, mesajul apare doar in terminal (`console.EmailBackend`), fara sa se trimita real. Are nevoie de o adresa de email pe comanda - acum se cere si emailul clientului la finalizarea comenzii (langa telefon).
-
-## Cont de admin
+The following commands have been executed successfully:
 
 ```bash
-python manage.py createsuperuser
+python -m pip check
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py migrate --plan
 ```
 
-apoi intră pe <http://127.0.0.1:8000/admin/>
+Validation results:
 
-Userii care nu sunt staff/superuser primesc răspuns **403 Forbidden** dacă încearcă să acceseze `/admin/` (`pizzashop/middleware.py`).
+- No broken Python dependencies
+- No Django system check issues
+- No untracked model changes requiring migrations
+- No pending database migrations
+- Repository and local database integrity verified following Git history maintenance
 
-## Structura aplicațiilor
+### Testing Approach
 
-### `pizzashop` — nucleul proiectului
+- Manual functional testing
+- Regression testing
+- Authentication validation
+- Configuration validation
+- Dependency verification
+- Database migration validation
+- Repository security verification
 
-- Pagina principală (`/`), banner rotativ (`Section`), configurare globală (`settings.py`, `urls.py`, `middleware.py`).
+Automated test coverage and formal QA documentation are planned improvements.
 
-### `accounts` — cont de utilizator
+## Security & Configuration Management
 
-- **Modele**: `Profile` (telefon, județ, localitate, adresă — legat 1:1 de `User`)
-- **Pagini**: `/cont/inregistrare/`, `/cont/autentificare/`, `/cont/delogare/`, `/cont/profil/`
-- La înregistrare, contul e creat și logat imediat (fără verificare prin email).
-- Login/înregistrare și cu Google sau Facebook (`django-allauth`, rute sub `/accounts/`) — vezi secțiunea „Login cu Google și Facebook” mai jos pentru configurare.
-- Fiecare user e adăugat automat într-un grup Django: `Admins` (staff/superuser) sau `Users` (restul), sincronizat printr-un semnal `post_save`.
-- Din pagina de profil se pot edita datele de livrare (telefon/adresă), preluate automat la checkout, și se vede istoricul comenzilor.
+The project applies several configuration and repository security practices:
 
-### `product` — meniul
+- Environment-based credential management
+- Exclusion of private configuration files from Git
+- Exclusion of local databases and virtual environments
+- Django CSRF protection
+- Role-based administrative access
+- Stripe-hosted payment processing
+- Server-side payment verification
+- Credential rotation and revocation
+- Git history sanitization
 
-- **Modele**: `Category`, `Dish`, `Topping`, `Section`, `Review`, `Favorite`
-- **Pagini**: `/meniu/` (listă produse pe categorii), `/meniu/pizza/<id>/` (detaliu + recenzii)
-- Poți lăsa o recenzie (nume + notă 1-5 + comentariu) direct din pagina de detaliu, cu sau fără cont; recenziile apar public doar după aprobare din admin.
-- **Favorite**: userii autentificați pot marca o pizza ca favorită din inimioara de pe card (meniu, pagina principală) sau din pagina de detaliu; lista completă e la `/cont/favorite/` („Favoritele mele”, link în meniul de navigare). Toggle-ul se face prin AJAX, fără reload de pagină.
+These practices support secure development but do not constitute a comprehensive security audit or production security certification.
 
-### `cart` — coșul de cumpărături
+## Database Design
 
-- Coșul propriu-zis e ținut în **sesiunea** utilizatorului (`cart/cart.py`), fără model în DB.
-- **Pagini**: `/cart/` — actualizare automată (AJAX) la schimbarea cantității sau ștergere, fără reload de pagină.
-- Cod de reducere: câmp în coș, procent sau sumă fixă, aplicat o singură dată pe comandă (`order.DiscountCode`).
-- **Memento coș abandonat**: pentru userii autentificați, coșul e oglindit în DB (`CartSnapshot`). Un fir de fundal, pornit odată cu `runserver`, verifică periodic coșurile neschimbate și trimite un email de reamintire dacă a trecut pragul configurat. Poate fi rulat și manual/prin cron: `python manage.py send_abandoned_cart_reminders`.
-  Pragul de inactivitate, intervalul de verificare și pornit/oprit se editează direct din admin — **Cos → Setari memento cos abandonat** — fără să fie nevoie să atingi `.env` sau să repornești serverul.
+The application uses a relational SQLite database managed through Django ORM.
 
-### `order` — comanda / checkout
+The database includes entities for products, categories, users, profiles, reviews, favorites, orders, order items, discount codes, cart snapshots, and contact messages.
 
-- **Modele**: `Order` (date livrare, metodă plată, cod/sumă/procent reducere, `paid`, `status`: în pregătire / pe drum / livrată), `OrderItem` (produs, toppinguri, preț, cantitate)
-- **Pagini**: `/order/create/` (formular de livrare, pornind din coș — prefill din profil dacă ești logat), `/order/<id>/` (confirmare comandă + tracker status)
-- La plasarea comenzii: se salvează comanda + produsele din coș, apoi coșul se golește automat.
-- Metoda de plată: numerar la livrare, card la livrare, sau **card online** (Stripe Checkout) — vezi secțiunea „Plata online cu Stripe" mai sus.
-- La schimbarea statusului din admin, clientul primește automat un email — vezi secțiunea „Notificari email" mai jos.
+The database schema is available in:
 
-### `contact` — formular de contact
+- [Database Schema — DBML](pizzashop_schema.dbml)
 
-- **Modele**: `ContactMessage` (nume, email, subiect, mesaj, răspuns)
-- Buton „Contact” în footer → formular care salvează mesajul în DB și trimite o notificare pe email către proprietar.
-- Din Django Admin se poate răspunde direct la un mesaj (trimite email către client și salvează răspunsul).
+The DBML file can be imported into [dbdiagram.io](https://dbdiagram.io/) for visualization.
 
-## Ce NU e inclus
+## Known Limitations
 
-- Webhook Stripe (confirmarea platii se face doar prin pagina de retur, nu si printr-un endpoint separat notificat direct de Stripe - vezi "Plata online cu Stripe" mai sus pentru detalii si limitari)
-- Notificări SMS la schimbarea statusului comenzii (doar email, momentan - vezi "Notificari email" mai sus)
-- Adrese multiple salvate per cont (profilul are o singură adresă)
+- Stripe webhook integration is not yet implemented.
+- Payment confirmation currently depends on the return flow from Stripe Checkout.
+- Production Stripe payments have not been validated.
+- Facebook authentication requires further functional testing.
+- SMS notifications are not implemented.
+- Each user profile supports one saved delivery address.
+- Automated regression test coverage is planned.
 
-## Fișiere de proiect
+## Future Improvements
 
-- `requirements.txt` — Django 6.0.7 + Pillow (necesar pentru câmpurile `image`)
-- `.env.example` — șablon pentru `.env` (trimitere email)
-- `pizzashop_schema.dbml` — schema completă a bazei de date, pentru import pe [dbdiagram.io](https://dbdiagram.io)
+- Automated Django unit and integration tests
+- End-to-end browser testing
+- Formal test plans and test cases
+- Structured bug reporting
+- Stripe webhook integration
+- Continuous integration with GitHub Actions
+- Additional security and performance testing
+- Production deployment configuration
+
+## Author
+
+Marian Nistor
+
+Python Development | Software Testing | Quality Assurance
+
+- [GitHub](https://github.com/mariannistor81)
+- [LinkedIn](https://www.linkedin.com/in/marian-nistor/)
+
+## License
+
+Copyright © 2026 Marian Nistor. All rights reserved.
+
+This project is proprietary software. No rights to use, copy, modify, or distribute the software are granted implicitly.
+
+For licensing terms, please refer to the [LICENSE](LICENSE) file.
+
+## Technical Documentation
+
+For detailed configuration instructions, social authentication,
+Stripe integration, email services, and troubleshooting, see:
+
+- [Detailed Setup Guide (Romanian)](docs/SETUP.md)
