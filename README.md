@@ -265,58 +265,187 @@ Never commit real credentials to version control. Use `.env.example` exclusively
 
 ## Testing & Quality Assurance
 
-Quality assurance is an important part of the development process. Manual functional testing and technical validation have been performed to verify application behavior, configuration integrity, and regression risks.
+The project includes a completed formal QA testing cycle based on a
+structured, risk-based testing approach.
 
-### Manual Functional Testing
+Testing was performed in an isolated QA environment using fictional
+test data, controlled authentication configurations and Stripe Test Mode.
 
-| Test Scenario                      | Status  |
-| ---------------------------------- | ------- |
-| Homepage rendering                 | PASS    |
-| Product image display              | PASS    |
-| Product catalog navigation         | PASS    |
-| Category filtering                 | PASS    |
-| Product size selection             | PASS    |
-| Add product to cart                | PASS    |
-| Cart quantity updates              | PASS    |
-| Standard user authentication       | PASS    |
-| Google OAuth authentication        | PASS    |
-| Favorites management               | PASS    |
-| Checkout page accessibility        | PASS    |
-| Administration panel accessibility | PASS    |
-| SMTP email delivery                | PASS    |
-| Facebook OAuth authentication      | Pending |
-| Stripe end-to-end payment          | Pending |
+### Formal QA Results — Cycle 01
+
+| Metric                           | Result |
+| -------------------------------- | -----: |
+| Documented Requirements          |     22 |
+| Designed Test Cases              |    120 |
+| Test Suites                      |     22 |
+| Requirement-to-Test Associations |    167 |
+| Requirements Design Coverage     |   100% |
+| Test Case Status Coverage        |   100% |
+| Smoke Tests Passed               |  12/12 |
+| Passed Test Cases                |    112 |
+| Failed Test Cases                |      2 |
+| Blocked Test Cases               |      6 |
+| Not Run                          |      0 |
+| Execution Rate                   | 95.00% |
+| Pass Rate                        | 98.25% |
+| Reported Defects                 |      3 |
+
+The pass rate is calculated using executed test cases only.
+Blocked test cases are excluded from the pass rate calculation.
+
+Requirements design coverage represents documented traceability,
+not successful execution or complete functional coverage.
+
+### Risk-Based Test Distribution
+
+| Priority  | Planned |    Pass |  Fail | Blocked |
+| --------- | ------: | ------: | ----: | ------: |
+| Critical  |      28 |      27 |     1 |       0 |
+| High      |      69 |      62 |     1 |       6 |
+| Medium    |      23 |      23 |     0 |       0 |
+| Low       |       0 |       0 |     0 |       0 |
+| **Total** | **120** | **112** | **2** |   **6** |
+
+Critical and High priority test cases represent 80.83%
+of the planned test scope.
+
+### QA Documentation
+
+The complete QA documentation is available in the
+[QA directory](docs/qa/).
+
+| Document                                              | Description                                                |
+| ----------------------------------------------------- | ---------------------------------------------------------- |
+| [Test Plan](docs/qa/TEST_PLAN.md)                     | Testing strategy, scope, risks and exit criteria           |
+| [Manual Test Cases](docs/qa/TEST_CASES.md)            | 120 structured test cases                                  |
+| [Requirements Traceability Matrix](docs/qa/RTM.md)    | Requirement-to-test-case mappings                          |
+| [Test Execution Report](docs/qa/TEST_EXECUTION.md)    | Actual results across 22 test suites                       |
+| [Defect Reports](docs/qa/BUG_REPORTS.md)              | Reproduction steps, severity and priority                  |
+| [Test Summary Report](docs/qa/TEST_SUMMARY_REPORT.md) | Quality metrics, residual risks and release recommendation |
+
+### Testing Types
+
+- Smoke Testing
+- Functional Testing
+- Integration Testing
+- End-to-End Testing
+- Regression Testing
+- Negative Testing
+- Exploratory Testing
+- Usability Testing
+- Responsive Design Testing
+- Basic Security and Access Control Testing
+
+### Test Design Techniques
+
+- Equivalence Partitioning
+- Boundary Value Analysis
+- Decision Table Testing
+- State Transition Testing
+- Error Guessing
+- Checklist-Based Testing
+- Risk-Based Test Prioritization
+- Static Testing
 
 ### Technical Validation
 
-The following commands have been executed successfully:
+The following technical checks were performed successfully:
 
 ```bash
 python -m pip check
 python manage.py check
 python manage.py makemigrations --check --dry-run
 python manage.py migrate --plan
+python manage.py check --settings=pizzashop.settings_qa
+python manage.py check --settings=pizzashop.settings_qa_https
 ```
 
-Validation results:
+Additional validation included:
 
-- No broken Python dependencies
-- No Django system check issues
-- No untracked model changes requiring migrations
-- No pending database migrations
-- Repository and local database integrity verified following Git history maintenance
+- Database backup and SHA-256 integrity verification.
+- Isolated QA database and media storage.
+- Local email capture.
+- Stripe test-mode credential protection.
+- Dedicated Google and Facebook QA configurations.
+- CSRF protection verification.
+- Selected SQL injection and XSS checks.
+- Password hashing and session invalidation verification.
+- Git repository and sensitive configuration checks.
 
-### Testing Approach
+### Isolated QA Environment
 
-- Manual functional testing
-- Regression testing
-- Authentication validation
-- Configuration validation
-- Dependency verification
-- Database migration validation
-- Repository security verification
+The project provides a dedicated QA configuration and a reusable
+management command for generating fictional test data.
 
-Automated test coverage and formal QA documentation are planned improvements.
+Initialize the QA database:
+
+```bash
+python manage.py migrate --settings=pizzashop.settings_qa
+```
+
+Generate QA test data:
+
+```bash
+python manage.py seed_qa_data --settings=pizzashop.settings_qa
+```
+
+Create a local QA administrator:
+
+```bash
+python manage.py createsuperuser --settings=pizzashop.settings_qa
+```
+
+Start the isolated QA server:
+
+```bash
+python manage.py runserver 127.0.0.1:8001 --settings=pizzashop.settings_qa
+```
+
+QA application URL: <http://127.0.0.1:8001/>
+
+The QA environment uses:
+
+- A separate SQLite database.
+- A separate media directory.
+- Local email capture instead of real email delivery.
+- Dedicated session and CSRF cookies.
+- Disabled automatic abandoned cart reminders.
+- Stripe test-mode credentials only.
+- Optional dedicated OAuth credentials stored in an ignored `.env.qa` file.
+
+Product images, administrator accounts and external provider
+credentials require separate local preparation.
+
+Optional HTTPS testing requires a trusted reverse proxy and
+appropriate local configuration.
+
+### Defect Summary
+
+| Defect ID     | Description                                   | Severity | Priority |
+| ------------- | --------------------------------------------- | -------- | -------- |
+| BUG-PIZZA-001 | Applied discount code cannot be removed       | Medium   | P3       |
+| BUG-PIZZA-002 | Password recovery page fails to load          | High     | P2       |
+| BUG-PIZZA-003 | Unauthorized access to customer order details | High     | P1       |
+
+All three defects remain unresolved at the end of Cycle 01.
+
+### Release Readiness
+
+**QA Recommendation: NO-GO for unrestricted production release.**
+
+The quantitative execution and pass rate targets were achieved.
+
+However, unresolved high-severity functional and access control
+defects prevent unconditional release approval.
+
+Corrective development, confirmation testing and targeted
+regression testing are required.
+
+The project remains suitable for controlled local development
+and portfolio demonstration using fictional test data.
+
+For the complete assessment, see the
+[Test Summary Report](docs/qa/TEST_SUMMARY_REPORT.md).
 
 ## Security & Configuration Management
 
@@ -348,24 +477,37 @@ The DBML file can be imported into [dbdiagram.io](https://dbdiagram.io/) for vis
 
 ## Known Limitations
 
-- Stripe webhook integration is not yet implemented.
+- Three unresolved defects were identified during formal QA Cycle 01.
+- Order tracking requires improved authorization controls.
+- Password recovery requires corrective development.
+- Applied discount code removal and replacement require clarification.
 - Payment confirmation currently depends on the return flow from Stripe Checkout.
 - Production Stripe payments have not been validated.
-- Facebook authentication requires further functional testing.
+- Facebook authentication was verified using an authorized QA configuration only.
 - SMS notifications are not implemented.
 - Each user profile supports one saved delivery address.
+- Responsive testing was performed using browser emulation.
+- Cross-browser compatibility was not comprehensively verified.
 - Automated regression test coverage is planned.
+- Comprehensive security, performance and production deployment testing remain outside the completed QA scope.
+
+See [Defect Reports](docs/qa/BUG_REPORTS.md) and
+[Test Summary Report](docs/qa/TEST_SUMMARY_REPORT.md)
+for additional details.
 
 ## Future Improvements
 
-- Automated Django unit and integration tests
-- End-to-end browser testing
-- Formal test plans and test cases
-- Structured bug reporting
-- Stripe webhook integration
-- Continuous integration with GitHub Actions
-- Additional security and performance testing
-- Production deployment configuration
+- Resolve identified access control vulnerabilities.
+- Restore and validate password recovery functionality.
+- Improve discount code management.
+- Perform confirmation and targeted regression testing.
+- Implement automated Django unit and integration tests.
+- Implement automated end-to-end browser tests.
+- Extend requirements and regression test coverage.
+- Integrate Stripe webhooks.
+- Implement continuous integration with GitHub Actions.
+- Expand security and performance testing.
+- Validate production deployment configuration.
 
 ## Author
 
@@ -390,36 +532,3 @@ For detailed configuration instructions, social authentication,
 Stripe integration, email services, and troubleshooting, see:
 
 - [Detailed Setup Guide (Romanian)](docs/SETUP.md)
-
-## Quality Assurance & Software Testing
-
-The project includes structured QA documentation based on a risk-based testing approach.
-
-| Metric | Value |
-| --- | --- |
-| Documented requirements | 22 |
-| Designed manual test cases | 120 |
-| Requirement-to-test associations | 167 |
-| Requirements design coverage | 100% |
-| Critical priority test cases | 28 |
-| High priority test cases | 69 |
-| Medium priority test cases | 23 |
-
-### QA Documentation
-
-- [Test Plan](docs/qa/TEST_PLAN.md)
-- [Manual Test Cases](docs/qa/TEST_CASES.md)
-- [Requirements Traceability Matrix](docs/qa/RTM.md)
-
-### Testing Techniques
-
-- Equivalence Partitioning
-- Boundary Value Analysis
-- Decision Table Testing
-- State Transition Testing
-- Risk-Based Testing
-- Static Testing
-
-Formal test execution and defect reporting are planned as the next QA phase.
-
-Requirements design coverage represents documented traceability, not the test execution pass rate.
