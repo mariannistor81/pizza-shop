@@ -390,3 +390,36 @@ For detailed configuration instructions, social authentication,
 Stripe integration, email services, and troubleshooting, see:
 
 - [Detailed Setup Guide (Romanian)](docs/SETUP.md)
+
+## Quality Assurance & Software Testing
+
+The project includes structured QA documentation based on a risk-based testing approach.
+
+| Metric | Value |
+| --- | --- |
+| Documented requirements | 22 |
+| Designed manual test cases | 120 |
+| Requirement-to-test associations | 167 |
+| Requirements design coverage | 100% |
+| Critical priority test cases | 28 |
+| High priority test cases | 69 |
+| Medium priority test cases | 23 |
+
+### QA Documentation
+
+- [Test Plan](docs/qa/TEST_PLAN.md)
+- [Manual Test Cases](docs/qa/TEST_CASES.md)
+- [Requirements Traceability Matrix](docs/qa/RTM.md)
+
+### Testing Techniques
+
+- Equivalence Partitioning
+- Boundary Value Analysis
+- Decision Table Testing
+- State Transition Testing
+- Risk-Based Testing
+- Static Testing
+
+Formal test execution and defect reporting are planned as the next QA phase.
+
+Requirements design coverage represents documented traceability, not the test execution pass rate.
