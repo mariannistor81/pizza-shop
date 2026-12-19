@@ -9,13 +9,21 @@ __pycache__/
 
 # Django
 db.sqlite3
+db_qa.sqlite3
+db_qa.sqlite3-*
 media/
+media_qa/
+qa_emails/
 
 # Environment / secrete
 .env
+.env.qa
 
 # Editor / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local ngrok QA credentials
+ngrok-qa-policy.yml
