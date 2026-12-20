@@ -1,6 +1,6 @@
 # 🍕 Pizza Shop
 
-Full-Stack Django E-Commerce Application | Python Development & Quality Assurance
+Full-Stack Python & Django E-Commerce Application | Backend Development & Software Quality Assurance
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-6.0-092E20?logo=django)
@@ -11,11 +11,15 @@ Full-Stack Django E-Commerce Application | Python Development & Quality Assuranc
 
 ## Project Overview
 
-Pizza Shop is a full-stack web application designed to simulate a real-world online food ordering platform.
+Pizza Shop is a personal full-stack e-commerce web application developed using Python and Django to simulate a real-world online food ordering platform.
 
-Developed with Python and Django, the application provides an interactive product catalog, customizable products, user authentication, shopping cart management, discount codes, order tracking, online payment integration, and administrative tools.
+The project focuses on backend development, relational database modelling, business logic implementation, user authentication, third-party service integration, and software maintainability.
 
-The project demonstrates practical skills in software development, database design, third-party service integration, functional testing, regression testing, and secure configuration management.
+The application provides an interactive product catalog, customizable products, shopping cart management, discount codes, checkout functionality, order tracking, Stripe payment integration, email notifications, and administrative tools.
+
+The project also includes a dedicated QA environment and comprehensive software testing documentation, demonstrating a structured approach to software development, defect identification, and quality assurance.
+
+This application was developed for educational and professional portfolio purposes.
 
 ## Application Screenshots
 
@@ -166,6 +170,102 @@ pizza-shop/
 ├── LICENSE                # Proprietary license
 └── README.md              # Project documentation
 ```
+
+## Application Architecture & Development Highlights
+
+The application follows Django's Model-View-Template (MVT) architectural pattern and is organized into separate Django applications with distinct functional responsibilities.
+
+### Architecture Overview
+
+| Layer             | Responsibility                                                           |
+| ----------------- | ------------------------------------------------------------------------ |
+| Presentation      | Django templates, HTML, CSS and JavaScript                               |
+| Request Handling  | Django URL routing and views                                             |
+| Business Logic    | Product customization, cart calculations, discounts and order processing |
+| Data Access       | Django ORM, models and database queries                                  |
+| Data Storage      | SQLite relational database                                               |
+| External Services | Stripe Checkout, OAuth providers and SMTP                                |
+| Administration    | Django administration interface                                          |
+| Quality Assurance | Isolated QA environment and structured test documentation                |
+
+### Django Application Modules
+
+| Module      | Responsibility                                                                              |
+| ----------- | ------------------------------------------------------------------------------------------- |
+| `accounts`  | User authentication, registration, profiles and account-related functionality               |
+| `product`   | Product catalog, categories, product sizes, toppings, beverages, favorites and reviews      |
+| `cart`      | Shopping cart management, pricing calculations, discount codes and abandoned cart reminders |
+| `order`     | Checkout, order creation, payment integration, order tracking and status notifications      |
+| `contact`   | Customer contact forms and message management                                               |
+| `pizzashop` | Project configuration, URL routing and environment-specific settings                        |
+
+### Planned Backend Enhancements
+
+The application implements backend functionality using Django views, models, forms, URL routing, and session management.
+
+Development highlights include:
+
+- Modular Django application organization.
+- Relational database models and relationships.
+- Database schema management through Django migrations.
+- Product customization and dynamic pricing calculations.
+- Session-based shopping cart management.
+- Discount code validation and price calculations.
+- Checkout and order processing workflows.
+- User authentication and account management.
+- Order status management and email notifications.
+- Administrative management of application data.
+
+### Database and ORM
+
+Django ORM is used to manage application data and relational database operations.
+
+The data model includes:
+
+- Product types and categories.
+- Products, sizes, toppings and beverages.
+- User accounts and profiles.
+- Favorites and reviews.
+- Discount codes.
+- Orders and order items.
+- Abandoned cart snapshots.
+- Customer contact messages.
+
+Database migrations provide a structured mechanism for managing schema changes throughout development.
+
+### External Service Integrations
+
+The application integrates several external services:
+
+- Google OAuth authentication.
+- Facebook OAuth authentication.
+- Stripe Checkout for online payments.
+- SMTP-based email notifications.
+
+Payment functionality was validated using Stripe Test Mode. Social authentication was tested using dedicated QA configurations.
+
+### Configuration and Development Environment
+
+The project uses environment-based configuration to separate credentials and sensitive settings from source code.
+
+Development and QA practices include:
+
+- Python virtual environments.
+- Dependency management through `requirements.txt`.
+- Git and GitHub version control.
+- Environment-specific Django settings.
+- Isolated QA database and media storage.
+- Local email capture for QA validation.
+- Reusable QA test data through a Django management command.
+- Technical documentation and requirements traceability.
+
+### Software Quality and Maintainability
+
+Software testing is integrated into the development workflow through structured test planning, manual test execution, defect reporting, and technical validation.
+
+The completed QA Cycle 01 provides a documented baseline for future defect remediation, refactoring, automated testing, and regression testing.
+
+The application remains a portfolio project and is not currently recommended for unrestricted production deployment.
 
 ## Installation & Local Setup
 
@@ -497,23 +597,51 @@ for additional details.
 
 ## Future Improvements
 
+### Corrective Development
+
 - Resolve identified access control vulnerabilities.
 - Restore and validate password recovery functionality.
 - Improve discount code management.
 - Perform confirmation and targeted regression testing.
+
+### Backend Development
+
+- Refactor existing backend functionality for improved maintainability.
+- Improve separation of business logic and request handling.
+- Develop REST API endpoints using Django REST Framework.
+- Introduce API serialization, validation and permission controls.
+- Evaluate migration from SQLite to PostgreSQL.
+- Improve exception handling and application logging.
+- Integrate Stripe webhooks for payment confirmation.
+- Strengthen payment verification and idempotency controls.
+
+### Automated Testing
+
 - Implement automated Django unit and integration tests.
+- Introduce pytest and pytest-django.
+- Implement automated API tests.
 - Implement automated end-to-end browser tests.
 - Extend requirements and regression test coverage.
-- Integrate Stripe webhooks.
+
+### DevOps and Deployment
+
+- Introduce Docker containerization.
 - Implement continuous integration with GitHub Actions.
 - Expand security and performance testing.
 - Validate production deployment configuration.
+- Introduce production monitoring and logging.
+
+All items listed above represent planned improvements rather than completed functionality.
 
 ## Author
 
-Marian Nistor
+## Marian Nistor
 
-Python Development | Software Testing | Quality Assurance
+Junior Python Developer | Django | Backend Development | SQL | Git | Software Testing
+
+Engineering professional focused on Python development, Django web applications, relational databases, backend business logic, and software quality assurance.
+
+Open to Junior Python Developer, Junior Django Developer, Junior Backend Developer, and Software Developer opportunities.
 
 - [GitHub](https://github.com/mariannistor81)
 - [LinkedIn](https://www.linkedin.com/in/marian-nistor/)
