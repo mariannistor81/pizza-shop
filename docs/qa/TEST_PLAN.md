@@ -6,7 +6,7 @@
 | ---------------- | ------------------------------------------------------------------ |
 | Project          | Pizzashop                                                          |
 | Document ID      | TP-PIZZA-001                                                       |
-| Version          | 1.1                                                                |
+| Version          | 1.2                                                                |
 | Author           | Marian Nistor                                                      |
 | Role             | Software Tester / QA Engineer (Portfolio Project)                  |
 | Created          | December 19, 2026                                                  |
@@ -18,10 +18,11 @@
 
 ### Revision History
 
-| Version | Date       | Description                                                                                                 |
-| ------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
-| 1.0     | 2026-12-19 | Original approved test plan.                                                                                |
-| 1.1     | 2026-12-21 | Updated QA environment, regression strategy, traceability and post-cycle status. Revision approval pending. |
+| Version | Date       | Description                                                                                                         |
+| ------- | ---------- | ------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-12-19 | Original approved test plan.                                                                                        |
+| 1.1     | 2026-12-21 | Updated QA environment, regression strategy, traceability and post-cycle status. Revision approval pending.         |
+| 1.2     | 2026-12-21 | Updated integration status, regression verification and remaining corrective activities. Revision approval pending. |
 
 - **Last updated:** 2026-12-21
 - **Test cycle:** Cycle 01 + Post-Cycle Retesting
@@ -261,13 +262,13 @@ Failure to meet these criteria must be documented and reflected in the final qua
 
 The original exit criteria above remain unchanged. Apply the execution-rate formula in section 14.1; blocked cases are not executed and remain in the denominator unless Not Applicable.
 
-| Criterion                                                | Cycle 01                    | Current assessment                                                   |
-| -------------------------------------------------------- | --------------------------- | -------------------------------------------------------------------- |
-| Execution rate at least 95%                              | 95.00%                      | Expanded catalog 91.20% (114/125); below target                      |
-| Pass rate at least 95%                                   | 98.25%                      | Historical target met; no new full-cycle rate                        |
-| Requirements design coverage                             | 100%                        | 22/22 mapped; not acceptance coverage                                |
-| No unresolved Critical or High defects                   | Two High                    | One High remains unresolved; not met                                 |
-| Critical/high-priority execution and relevant regression | Historical results recorded | Five new formal procedures Not Run; integration verification pending |
+| Criterion                                                | Cycle 01                    | Current assessment                                                                 |
+| -------------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------- |
+| Execution rate at least 95%                              | 95.00%                      | Expanded catalog 91.20% (114/125); below target                                    |
+| Pass rate at least 95%                                   | 98.25%                      | Historical target met; no new full-cycle rate                                      |
+| Requirements design coverage                             | 100%                        | 22/22 mapped; not acceptance coverage                                              |
+| No unresolved Critical or High defects                   | Two High                    | One High remains unresolved; not met                                               |
+| Critical/high-priority execution and relevant regression | Historical results recorded | Five new formal procedures Not Run; post-integration automated verification passed |
 
 Release recommendation remains **NO-GO**. Local closure of BUG-PIZZA-003 does not establish production readiness. Refer to [TEST_SUMMARY_REPORT.md](TEST_SUMMARY_REPORT.md) for the full assessment.
 
@@ -325,7 +326,7 @@ This is an individual portfolio project. Development and testing responsibilitie
 | Password recovery unavailable | High; restore templates and execute failed and blocked cases.                                                                                                                               |
 | Discount removal              | Medium; clarify expected behavior, correct and retest.                                                                                                                                      |
 | Payment processing            | Partial regression coverage; guest online payment, dashboard reconciliation, session manipulation, webhook replay, concurrency and idempotency require further verification as appropriate. |
-| Public evidence               | Both BUG-PIZZA-003 screenshots visually reviewed and sanitized; fictional order data confirmed and PNG metadata removal verified.                                                                                             |
+| Public evidence               | Both BUG-PIZZA-003 screenshots visually reviewed and sanitized; fictional order data confirmed and PNG metadata removal verified.                                                           |
 
 Other original risks remain applicable unless explicitly reassessed. Production, physical devices and comprehensive security testing remain outside the verified local scope.
 
@@ -380,11 +381,11 @@ Severity and priority will be evaluated separately.
 
 ### 12.4 Defect Resolution and Retest Status
 
-| Defect        | Severity | Priority | Status as of 2026-12-21                                 |
-| ------------- | -------- | -------- | ------------------------------------------------------- |
-| BUG-PIZZA-001 | Medium   | P3       | New                                                     |
-| BUG-PIZZA-002 | High     | P2       | New                                                     |
-| BUG-PIZZA-003 | High     | P1       | Closed within verified local scope; integration pending |
+| Defect        | Severity | Priority | Status as of 2026-12-21                               |
+| ------------- | -------- | -------- | ----------------------------------------------------- |
+| BUG-PIZZA-001 | Medium   | P3       | New                                                   |
+| BUG-PIZZA-002 | High     | P2       | New                                                   |
+| BUG-PIZZA-003 | High     | P1       | Closed within verified QA scope; integrated into main |
 
 Retest RT-PIZZA-003-001 passed 11 unique automated tests and nine manual scenarios, including Stripe Sandbox order #9. The 12 Stripe checkpoints are part of one manual scenario, not additional tests. Closure rate is 1/3 (33.33%). Preserve original Cycle 01 failures and blocked results; record confirmation separately. See [BUG_REPORTS.md](BUG_REPORTS.md) and [TEST_EXECUTION.md](TEST_EXECUTION.md).
 
@@ -488,7 +489,7 @@ Potential user interface and content issues observed during preliminary explorat
 
 The preliminary observations above are historical. Cycle 01 formal testing is documented in [TEST_EXECUTION.md](TEST_EXECUTION.md). Stripe Sandbox payment and targeted order authorization regression were subsequently verified locally. This does not imply comprehensive payment, browser, device or security coverage.
 
-Remaining work includes integration and post-integration verification of BUG-PIZZA-003, correction and retesting of BUG-PIZZA-002 and BUG-PIZZA-001, execution of the five new formal cases, broader regression as appropriate, semantic RTM review. No complete 125-case regression cycle or production validation has been performed.
+BUG-PIZZA-003 integration and post-integration automated verification are complete. Remaining work includes correction and retesting of BUG-PIZZA-002 and BUG-PIZZA-001, execution of the five new formal cases, broader regression as appropriate, semantic RTM review. No complete 125-case regression cycle or production validation has been performed.
 
 ## 17. Approval and Completion
 

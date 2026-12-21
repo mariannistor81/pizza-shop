@@ -6,7 +6,7 @@
 | ------------------------- | ------------------------------------------------- |
 | Project                   | Pizzashop                                         |
 | Document ID               | DR-PIZZA-001                                      |
-| Version                   | 1.1                                               |
+| Version                   | 1.2                                               |
 | Author                    | Marian Nistor                                     |
 | Role                      | Software Tester / QA Engineer (Portfolio Project) |
 | Created                   | 2026-12-19                                        |
@@ -27,6 +27,7 @@
 | ------- | ---------- | ------------- | -------------------------------------------------------------------------------------------------------- |
 | 1.0     | 2026-12-19 | Marian Nistor | Initial Cycle 01 defect reporting.                                                                       |
 | 1.1     | 2026-12-21 | Marian Nistor | Documented BUG-PIZZA-003 resolution, retest results, supporting evidence, and updated defect statistics. |
+| 1.2     | 2026-12-21 | Marian Nistor | Recorded BUG-PIZZA-003 integration into main and successful post-integration automated verification.     |
 
 ## 2. Purpose
 
@@ -236,7 +237,7 @@ BUG-PIZZA-001 requires clarification of the intended discount code removal and r
 
 **Defect Closure Rate:** 33.33%.
 
-**Release Integration Status:** BUG-PIZZA-003 correction pending integration.
+**Release Integration Status:** BUG-PIZZA-003 correction integrated into main through Pull Request #1 on 2026-12-21. Post-integration automated regression and Django system checks passed.
 
 **Release Recommendation:** NO-GO for unrestricted production release.
 
@@ -537,7 +538,7 @@ The Stripe Sandbox payment workflow was successfully verified for order #9, incl
 
 **Closure Date:** 2026-12-21.
 
-**Release Integration:** Pending commit and integration.
+**Release Integration:** Completed on 2026-12-21 through Pull Request #1, merge commit 6d0b094. Post-integration verification passed: 11/11 automated tests and zero Django system check issues.
 
 ### Retest Evidence — BUG-003
 
