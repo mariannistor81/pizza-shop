@@ -6,7 +6,7 @@
 | ------------------------- | --------------------------------------------------- |
 | Project                   | Pizzashop                                           |
 | Document ID               | TE-PIZZA-001                                        |
-| Version                   | 1.1                                                 |
+| Version                   | 1.2                                                 |
 | Author                    | Marian Nistor                                       |
 | Role                      | Software Tester / QA Engineer (Portfolio Project)   |
 | Created                   | 2026-12-19                                          |
@@ -29,6 +29,7 @@
 | ------- | ---------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1.0     | 2026-12-19 | Marian Nistor | Initial formal execution report covering 120 planned test cases across 22 test suites.                                                                                                                                                  |
 | 1.1     | 2026-12-21 | Marian Nistor | Added post-cycle confirmation testing and targeted regression testing results for BUG-PIZZA-003, including automated tests, manual verification and Stripe test-mode payment validation. Preserved original Cycle 01 execution results. |
+| 1.2     | 2026-12-21 | Marian Nistor | Added post-integration verification record PIV-PIZZA-003-001, automated regression results, commit traceability and testing limitations.                                                                                                |
 
 ## 2. Purpose
 
@@ -114,7 +115,7 @@ Abandoned cart reminder functionality was verified through controlled manual exe
 | Automated Testing Framework    | Django TestCase and unittest.mock                                   |
 | Automated Testing Database     | Django-managed temporary test database                              |
 | Test Execution Type            | Confirmation, Targeted Regression, Security and Integration Testing |
-| Integration Status             | Correction branch not yet merged into main                          |
+| Integration Status             | Merged into main via PR #1 (6d0b094)                                |
 
 Manual confirmation and regression testing were performed using the isolated local QA environment.
 
@@ -1217,7 +1218,7 @@ access through the administration interface.
 | Test Execution Type            | Confirmation Testing and Targeted Regression Testing |
 | Retest Result                  | Passed within verified scenarios                     |
 | Defect Status                  | Closed                                               |
-| Integration Status             | Pending integration into main                        |
+| Integration Status             | Integrated into main via PR #1                       |
 
 ### 12.2. Retest Objectives
 
@@ -1283,7 +1284,7 @@ Authorization is evaluated before order details are displayed or payment-related
 
 The correction was implemented and verified locally on the dedicated fix/BUG-PIZZA-003 branch.
 
-Integration into the main branch and production deployment remain outside the completed retest scope.
+The original retest was performed before integration. Subsequent integration into main and post-integration automated verification were completed on 2026-12-21. Production deployment remains outside the verified scope.
 
 ### 12.4. Automated Test Execution
 
@@ -1648,7 +1649,7 @@ The following limitations apply to the BUG-PIZZA-003 post-cycle retesting activi
 - Manual browser verification was performed using Google Chrome.
 - Additional browser and physical device compatibility testing was not performed during this retest.
 - Production environment behavior was not verified.
-- The correction was tested locally before integration into the main branch.
+- The correction was tested locally before integration and the automated regression suite was repeated successfully on main after integration.
 
 #### Automated Testing Limitations
 
@@ -1695,7 +1696,7 @@ The following limitations apply to the BUG-PIZZA-003 post-cycle retesting activi
 
 The corrective implementation and completed retesting provide evidence that the original unauthorized order access defect has been resolved within the verified scenarios.
 
-Residual risks remain associated with unverified authorization scenarios, guest session lifecycle behavior, broader payment security and integration into the main branch.
+Residual risks remain associated with unverified authorization scenarios, guest session lifecycle behavior, broader payment security and unverified production behavior.
 
 The successful retest does not establish complete application security, comprehensive regression coverage or production release readiness.
 
@@ -1751,7 +1752,7 @@ No additional confirmed defects were identified during the completed targeted re
 
 **Closure Date:** 2026-12-21.
 
-**Integration Status:** Pending integration into main.
+**Integration Status:** Integrated into main via PR #1.
 
 The defect closure decision applies to the corrective implementation verified locally on the dedicated correction branch.
 
@@ -1786,8 +1787,8 @@ The defect closure decision applies to the corrective implementation verified lo
 | Remaining unresolved Medium defects                | 1                            |
 | Zero unresolved Critical or High defects criterion | Not Met                      |
 | Additional formal regression execution             | Pending                      |
-| Correction branch integration                      | Pending                      |
-| Post-integration regression verification           | Pending                      |
+| Correction branch integration                      | Completed - PR #1            |
+| Post-integration regression verification           | Pass - 11/11 automated tests |
 | Production environment validation                  | Not Performed                |
 
 **Current Release Recommendation:** NO-GO.
@@ -1801,8 +1802,8 @@ The application is therefore not recommended for release at this stage.
 #### Recommended Next Actions
 
 1. Complete documentation and evidence review for BUG-PIZZA-003.
-2. Integrate the verified correction into the main branch following repository review.
-3. Perform post-integration regression verification.
+2. Completed: integrated the verified correction into main through Pull Request #1.
+3. Completed: post-integration automated regression and Django system checks passed.
 4. Implement and verify the correction for BUG-PIZZA-002.
 5. Implement and verify the correction for BUG-PIZZA-001.
 6. Execute the outstanding formal regression test procedures.
@@ -1818,3 +1819,101 @@ The original Cycle 01 execution results remain preserved as historical records.
 Defect closure represents verified corrective progress but does not establish complete application security or production release readiness.
 
 Further corrective development, integration and regression verification are required before a GO release recommendation can be considered.
+
+---
+
+## 13. Post-Integration Verification — BUG-PIZZA-003
+
+### 13.1. Execution Information
+
+| Field                        | Value                                 |
+| ---------------------------- | ------------------------------------- |
+| Verification ID              | PIV-PIZZA-003-001                     |
+| Related retest               | RT-PIZZA-003-001                      |
+| Execution date               | 2026-12-21                            |
+| Executed by                  | Marian Nistor                         |
+| Defect ID                    | BUG-PIZZA-003                         |
+| Pull Request                 | #1                                    |
+| Correction branch            | fix/BUG-PIZZA-003                     |
+| Target branch                | main                                  |
+| Correction commit            | 7659256                               |
+| Evidence sanitization commit | 370d933                               |
+| Merge commit                 | 6d0b094                               |
+| Environment                  | Isolated Local QA                     |
+| Django settings              | pizzashop.settings_qa                 |
+| Verification type            | Post-Integration Automated Regression |
+| Overall result               | PASS                                  |
+
+### 13.2. Verification Results
+
+| Verification ID | Verification activity          | Actual result                   | Status |
+| --------------- | ------------------------------ | ------------------------------- | ------ |
+| PIV-001         | Pull Request integration       | Successfully merged into main   | Pass   |
+| PIV-002         | Local main synchronization     | Up to date with origin/main     | Pass   |
+| PIV-003         | Commit history verification    | Both original commits preserved | Pass   |
+| PIV-004         | Working tree verification      | Clean before test execution     | Pass   |
+| PIV-005         | Django system check            | Zero issues identified          | Pass   |
+| PIV-006         | Automated regression execution | 11 of 11 tests passed           | Pass   |
+
+**Verification checklist result:** 6/6 PASS.
+
+### 13.3. Automated Regression Results
+
+Execution commands:
+
+    python manage.py check --settings=pizzashop.settings_qa
+    python manage.py test --settings=pizzashop.settings_qa -v 2
+
+| Metric             | Pre-Integration | Post-Integration |
+| ------------------ | --------------: | ---------------: |
+| Tests executed     |              11 |               11 |
+| Passed             |              11 |               11 |
+| Failed             |               0 |                0 |
+| Errors             |               0 |                0 |
+| Pass rate          |            100% |             100% |
+| Execution duration |         9.279 s |          9.268 s |
+| Overall result     |            PASS |             PASS |
+
+Observed post-integration output:
+
+    Ran 11 tests in 9.268s
+
+    OK
+    Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Django system check output:
+
+    System check identified no issues (0 silenced).
+
+### 13.4. Scope and Limitations
+
+- The existing 11 automated tests were repeated on the integrated main branch.
+- No regressions were detected within the executed automated test scope.
+- The six verification checklist items are not additional automated test cases.
+- Repeated executions must not be counted as additional unique test cases.
+- The nine manual retest scenarios were completed before integration.
+- Manual browser retesting and Stripe Sandbox payment were not repeated after integration.
+- Five newly designed formal regression procedures remain Not Run.
+- A complete 125-case regression cycle has not been performed.
+- No GitHub CI check results were recorded for Pull Request #1.
+- Production validation remains outside the verified scope.
+
+### 13.5. Final Integration Conclusion
+
+BUG-PIZZA-003 was successfully corrected, retested, documented, committed, and integrated into main through Pull Request #1.
+
+Post-integration automated regression and Django system checks passed on merge commit 6d0b094.
+
+**Defect status:** Closed within verified QA scope.
+
+**Integration status:** Completed.
+
+**Post-integration verification status:** PASS within the executed scope.
+
+**Remaining unresolved defects:** BUG-PIZZA-002 and BUG-PIZZA-001.
+
+**Defect closure rate:** 33.33% (1 of 3 reported defects).
+
+**Overall release recommendation:** NO-GO.
+
+The successful integration of BUG-PIZZA-003 does not constitute production release approval.

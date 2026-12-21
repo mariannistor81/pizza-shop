@@ -6,7 +6,7 @@
 | :--------------------- | :-------------------------------------------------------- |
 | Project                | Pizzashop                                                 |
 | Document ID            | RTM-PIZZA-001                                             |
-| Version                | 1.1                                                       |
+| Version                | 1.2                                                       |
 | Author                 | Marian Nistor                                             |
 | Role                   | Software Tester / QA Engineer (Portfolio Project)         |
 | Created                | 2026-12-19                                                |
@@ -27,6 +27,7 @@
 | :------ | :--------- | :------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1.0     | 2026-12-19 | Marian Nistor | Initial requirements traceability matrix covering 22 requirements and 120 designed test cases, including Cycle 01 execution reconciliation.                                                                                |
 | 1.1     | 2026-12-21 | Marian Nistor | Expanded traceability to include five additional regression test cases related to BUG-PIZZA-003, corrected formal execution metrics and added post-cycle retest traceability while preserving historical Cycle 01 results. |
+| 1.2     | 2026-12-21 | Marian Nistor | Updated BUG-PIZZA-003 integration status and post-integration verification results while preserving requirements traceability.                                                                                             |
 
 ## 2. Purpose
 
@@ -221,7 +222,7 @@ Traceability validation does not constitute production release approval.
 - **Retest ID:** RT-PIZZA-003-001
 - **Retest Date:** 2026-12-21
 - **Correction Branch:** `fix/BUG-PIZZA-003`
-- **Defect Status:** Closed within verified local scope; integration pending.
+- **Defect Status:** Closed within verified QA scope; integrated into main and post-integration automated verification passed.
 
 | Requirement | Additional Test Cases                                      | Verification Scope                   |
 | ----------- | ---------------------------------------------------------- | ------------------------------------ |
@@ -240,12 +241,12 @@ Traceability validation does not constitute production release approval.
 
 The original TC-ORD-005 failure is preserved. Confirmation testing passed separately. The five new cases require separately recorded formal execution. Payment authorization checks did not cover all paid/unpaid order and authenticated/anonymous combinations; unauthorized confirmation requests did not include Stripe session identifiers. Guest online payment was not manually retested.
 
-| Defect        | Affected Requirements                         | Original Test Case | Current Status              |
-| ------------- | --------------------------------------------- | ------------------ | --------------------------- |
-| BUG-PIZZA-001 | REQ-005                                       | TC-DISC-005        | New                         |
-| BUG-PIZZA-002 | REQ-013                                       | TC-PWD-001         | New                         |
-| BUG-PIZZA-003 | REQ-015, REQ-022; related regression: REQ-008 | TC-ORD-005         | Closed (local verification) |
+| Defect        | Affected Requirements                         | Original Test Case | Current Status                   |
+| ------------- | --------------------------------------------- | ------------------ | -------------------------------- |
+| BUG-PIZZA-001 | REQ-005                                       | TC-DISC-005        | New                              |
+| BUG-PIZZA-002 | REQ-013                                       | TC-PWD-001         | New                              |
+| BUG-PIZZA-003 | REQ-015, REQ-022; related regression: REQ-008 | TC-ORD-005         | Closed (integrated; QA verified) |
 
-Defect closure rate: 1 / 3 = 33.33%. Release recommendation remains NO-GO because a High-severity defect remains unresolved. Integration and post-integration verification are pending.
+Defect closure rate: 1 / 3 = 33.33%. Release recommendation remains NO-GO because a High-severity defect remains unresolved. Integration completed through Pull Request #1 on 2026-12-21. Post-integration automated regression passed (11/11), and Django system checks reported zero issues.
 
 See [BUG_REPORTS.md](BUG_REPORTS.md) and [TEST_EXECUTION.md](TEST_EXECUTION.md) for detailed evidence and limitations.

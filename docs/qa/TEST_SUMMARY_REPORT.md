@@ -5,7 +5,7 @@
 | Field                          | Details                                             |
 | ------------------------------ | --------------------------------------------------- |
 | Document ID                    | TSR-PIZZA-001                                       |
-| Version                        | 1.1                                                 |
+| Version                        | 1.2                                                 |
 | Project                        | Pizzashop                                           |
 | Test Cycle                     | Cycle 01 + Post-Cycle Retesting                     |
 | Author                         | Marian Nistor                                       |
@@ -23,6 +23,7 @@
 | ------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
 | 1.0     | 2026-12-19 | Original Cycle 01 summary and release assessment.                                                                          |
 | 1.1     | 2026-12-21 | Added BUG-PIZZA-003 corrective verification, expanded test design, traceability validation and updated release assessment. |
+| 1.2     | 2026-12-21 | Updated post-integration verification results, defect status, residual risks and release assessment.                       |
 
 ## 2. Executive Summary
 
@@ -38,7 +39,7 @@ Although the quantitative execution and pass rate targets were achieved, unresol
 
 ### Post-Cycle Executive Update — 2026-12-21
 
-BUG-PIZZA-003 was corrected and closed within the verified local scope on `fix/BUG-PIZZA-003`. All 11 automated tests and nine manual retest scenarios passed, including a successful Stripe Sandbox payment. Integration into the main branch and post-integration verification remain pending.
+BUG-PIZZA-003 was corrected and closed within the verified local scope on `fix/BUG-PIZZA-003`. All 11 automated tests and nine manual retest scenarios passed, including a successful Stripe Sandbox payment. Integration into main was completed through Pull Request #1 on 2026-12-21. Post-integration automated regression passed (11/11) and Django system checks reported zero issues.
 
 The expanded catalog contains 125 formal test cases across 22 suites, with 179 validated associations to 22 requirements. Five additional formal procedures remain Not Run. Historical Cycle 01 results are unchanged.
 
@@ -250,11 +251,11 @@ Structural validation and exact mapping reconciliation passed on 2026-12-21: 179
 
 ### Current Defect Status — 2026-12-21
 
-| Defect        | Severity | Priority | Current status                                   |
-| ------------- | -------- | -------- | ------------------------------------------------ |
-| BUG-PIZZA-001 | Medium   | P3       | New                                              |
-| BUG-PIZZA-002 | High     | P2       | New                                              |
-| BUG-PIZZA-003 | High     | P1       | Closed — local verification; integration pending |
+| Defect        | Severity | Priority | Current status                                        |
+| ------------- | -------- | -------- | ----------------------------------------------------- |
+| BUG-PIZZA-001 | Medium   | P3       | New                                                   |
+| BUG-PIZZA-002 | High     | P2       | New                                                   |
+| BUG-PIZZA-003 | High     | P1       | Closed — integrated and automated regression verified |
 
 Total reported: 3; closed: 1; unresolved: 2 (one High and one Medium). Closure rate = 1 / 3 x 100 = 33.33%. Original severity and priority distributions remain unchanged.
 
@@ -384,7 +385,7 @@ The local correction does not establish a new release baseline. Release remains 
 
 | Risk                                 | Current assessment                                                                                    |
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Unauthorized order disclosure        | Mitigated in verified local scenarios; integration and broader security verification pending          |
+| Unauthorized order disclosure        | Mitigated in verified QA scenarios; integration completed; broader security verification pending      |
 | Guest order access                   | Session-dependent; legacy guest orders without an associated session are not automatically accessible |
 | Password recovery unavailable        | High — unresolved                                                                                     |
 | Discount removal                     | Medium — unresolved; intended behavior requires clarification                                         |
@@ -407,7 +408,7 @@ The local correction does not establish a new release baseline. Release remains 
 
 ### Post-Cycle Limitations
 
-- The correction was verified locally, not on the integrated main branch or in production.
+- The correction was verified locally and the automated regression suite passed on the integrated main branch. Production validation was not performed.
 - The full automated suite discovered the same 11 tests; unrelated regression coverage and code coverage were not established.
 - Guest online payment, Stripe dashboard reconciliation and all formal paid/unpaid and authenticated/anonymous combinations were not retested.
 - Unauthorized confirmation requests did not include Stripe session IDs. Session manipulation, webhook replay, concurrency and idempotency were not comprehensively verified.
@@ -419,7 +420,7 @@ The local correction does not establish a new release baseline. Release remains 
 
 The original Cycle 01 actions to correct BUG-PIZZA-003 and perform targeted confirmation/regression have been completed within the verified local scope. Remaining actions:
 
-1. Review and integrate the BUG-PIZZA-003 correction, then perform post-integration verification.
+1. Completed: BUG-PIZZA-003 integrated into main and post-integration automated verification passed.
 2. Resolve BUG-PIZZA-002 by restoring the required password recovery templates and validating the complete workflow, including the failed case and five blocked cases.
 3. Clarify discount code removal and replacement requirements, resolve BUG-PIZZA-001 and execute TC-DISC-005.
 4. Execute the five new formal regression procedures and outstanding payment verification steps.
@@ -430,7 +431,7 @@ The original Cycle 01 actions to correct BUG-PIZZA-003 and perform targeted conf
 
 **Recommendation: NO-GO for unrestricted production release.**
 
-Cycle 01 originally identified two unresolved High-severity defects. BUG-PIZZA-003 is now closed within the verified local scope, but integration and post-integration verification remain pending. BUG-PIZZA-002 remains an unresolved High-severity defect and BUG-PIZZA-001 remains an unresolved Medium-severity defect.
+Cycle 01 originally identified two unresolved High-severity defects. BUG-PIZZA-003 is now closed within the verified QA scope, with integration and post-integration automated verification completed. BUG-PIZZA-002 remains an unresolved High-severity defect and BUG-PIZZA-001 remains an unresolved Medium-severity defect.
 
 Corrective development, confirmation testing, regression testing and reassessment of exit criteria are required before reconsidering production release readiness. The application may remain available for controlled local development and portfolio demonstration using fictional test data.
 
@@ -454,7 +455,7 @@ Cycle 01 test execution and reporting activities are complete.
 
 The application quality assessment remains subject to unresolved defects and the documented testing limitations.
 
-Expanded test design and structural/exact RTM reconciliation are complete. Formal execution of the five additional procedures, remaining defect resolution, integration verification, comprehensive semantic review and approval remain pending.
+Expanded test design and structural/exact RTM reconciliation are complete. Formal execution of the five additional procedures, remaining defect resolution, comprehensive semantic review and approval remain pending.
 
 ## 21. Final Conclusion
 
