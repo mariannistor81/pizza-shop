@@ -1,12 +1,26 @@
 import stripe
 
 from django.conf import settings
+from django.http import Http404
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 
 from cart.cart import Cart
 from .models import Order, OrderItem
 
+def _get_authorized_order(request, order_id):
+    order = get_object_or_404(Order, id=order_id)
+
+    if order.user_id is not None:
+        if request.user.is_authenticated and order.user_id == request.user.id:
+            return order
+    else:
+        guest_order_ids = request.session.get('guest_order_ids', [])
+
+        if order.id in guest_order_ids:
+            return order
+
+    raise Http404("Comanda nu a fost gasita.")
 
 def order_create(request):
     cart = Cart(request)
@@ -60,6 +74,11 @@ def order_create(request):
                     order_item.toppings.set(item['toppings'])
             cart.clear()
 
+            if not request.user.is_authenticated:
+                guest_order_ids = request.session.get('guest_order_ids', [])
+                guest_order_ids.append(order.id)
+                request.session['guest_order_ids'] = guest_order_ids
+
             if order.payment_method == Order.PaymentMethod.CARD_ONLINE:
                 return redirect('order:pay', order_id=order.id)
             return redirect('order:order_detail', order_id=order.id)
@@ -96,7 +115,7 @@ def order_create(request):
 
 
 def order_detail(request, order_id):
-    order = get_object_or_404(Order, id=order_id)
+    order = _get_authorized_order(request, order_id)
     return render(request, 'order/order_detail.html', {'order': order})
 
 
@@ -106,7 +125,7 @@ def initiate_payment(request, order_id):
     pe pagina de plata gazduita de Stripe. Nicio informatie de card nu trece prin
     serverul nostru - Stripe se ocupa de tot.
     """
-    order = get_object_or_404(Order, id=order_id)
+    order = _get_authorized_order(request, order_id)
 
     if order.paid:
         return redirect('order:order_detail', order_id=order.id)
@@ -150,7 +169,7 @@ def payment_success(request, order_id):
     Stripe, prin session_id, ca plata chiar a fost efectuata, inainte sa marcheze
     comanda ca platita.
     """
-    order = get_object_or_404(Order, id=order_id)
+    order = _get_authorized_order(request, order_id)
     session_id = request.GET.get('session_id')
 
     if not order.paid and session_id and settings.STRIPE_SECRET_KEY:
