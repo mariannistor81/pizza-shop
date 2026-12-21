@@ -6,18 +6,27 @@
 | ------------------------- | ------------------------------------------------- |
 | Project                   | Pizzashop                                         |
 | Document ID               | DR-PIZZA-001                                      |
-| Version                   | 1.0                                               |
+| Version                   | 1.1                                               |
 | Author                    | Marian Nistor                                     |
 | Role                      | Software Tester / QA Engineer (Portfolio Project) |
 | Created                   | 2026-12-19                                        |
-| Status                    | Cycle 01 Reporting Completed — Unresolved Defects |
-| Test Cycle                | Cycle 01                                          |
+| Last Updated              | 2026-12-21                                        |
+| Status                    | Defect Resolution Partially Completed             |
+| Test Cycle                | Cycle 01 + Post-Cycle Retesting                   |
 | Application Baseline      | 1e1faeb                                           |
+| Correction Branch         | fix/BUG-PIZZA-003                                 |
 | Related Test Plan         | [TEST_PLAN.md](TEST_PLAN.md)                      |
 | Related Test Cases        | [TEST_CASES.md](TEST_CASES.md)                    |
 | Test Execution            | [TEST_EXECUTION.md](TEST_EXECUTION.md)            |
 | Test Summary Report       | [TEST_SUMMARY_REPORT.md](TEST_SUMMARY_REPORT.md)  |
 | Reporting Completion Date | 2026-12-19                                        |
+
+### Revision History
+
+| Version | Date       | Author        | Description                                                                                              |
+| ------- | ---------- | ------------- | -------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-12-19 | Marian Nistor | Initial Cycle 01 defect reporting.                                                                       |
+| 1.1     | 2026-12-21 | Marian Nistor | Documented BUG-PIZZA-003 resolution, retest results, supporting evidence, and updated defect statistics. |
 
 ## 2. Purpose
 
@@ -77,8 +86,8 @@ Severity represents the impact of a defect, while priority represents the urgenc
 | High Severity          |     2 |
 | Medium Severity        |     1 |
 | Low Severity           |     0 |
-| Unresolved Defects     |     3 |
-| Closed Defects         |     0 |
+| Unresolved Defects     |     2 |
+| Closed Defects         |     1 |
 
 ### Defect Priority Distribution
 
@@ -94,18 +103,20 @@ Severity represents the impact of a defect, while priority represents the urgenc
 
 | Status      | Count |
 | ----------- | ----: |
-| New         |     3 |
+| New         |     2 |
 | Open        |     0 |
 | In Progress |     0 |
 | Fixed       |     0 |
 | Retest      |     0 |
 | Reopened    |     0 |
-| Closed      |     0 |
+| Closed      |     1 |
 | Deferred    |     0 |
 | Rejected    |     0 |
 | Duplicate   |     0 |
 
-All three reported defects remain unresolved at the end of Cycle 01.
+All three reported defects remained unresolved at the end of Cycle 01 on 2026-12-19.
+
+Following corrective action and successful retesting on 2026-12-21, BUG-PIZZA-003 was closed. Two defects remain unresolved.
 
 ## 8. Defect Register
 
@@ -113,7 +124,7 @@ All three reported defects remain unresolved at the end of Cycle 01.
 | ------------- | -------------------------------------------------------------- | ----------- | -------- | -------- | ------ |
 | BUG-PIZZA-001 | Applied discount code cannot be removed from the shopping cart | TC-DISC-005 | Medium   | P3       | New    |
 | BUG-PIZZA-002 | Password recovery page fails to load                           | TC-PWD-001  | High     | P2       | New    |
-| BUG-PIZZA-003 | Unauthorized access to customer order details                  | TC-ORD-005  | High     | P1       | New    |
+| BUG-PIZZA-003 | Unauthorized access to customer order details                  | TC-ORD-005  | High     | P1       | Closed |
 
 BUG-PIZZA-001 prevented completion of one planned discount code test case.
 
@@ -188,7 +199,7 @@ Record the implemented correction and subsequent verification results.
 
 ## 11. Current Status
 
-Defect identification and reporting activities for Cycle 01 have been completed.
+Defect identification and reporting activities for Cycle 01 were completed on 2026-12-19.
 
 Three defects were documented:
 
@@ -196,11 +207,24 @@ Three defects were documented:
 - One High-severity functional defect.
 - One High-severity security defect.
 
-The reported defects are associated with two failed and six blocked formal test cases.
+The reported defects were originally associated with two failed and six blocked formal test cases.
 
-All three defects remain unresolved.
+Following corrective action and successful retesting on 2026-12-21, the current defect resolution status is:
 
-BUG-PIZZA-003 requires immediate corrective action due to its customer privacy and access control implications.
+| Defect ID     | Severity | Priority | Status |
+| ------------- | -------- | -------- | ------ |
+| BUG-PIZZA-001 | Medium   | P3       | New    |
+| BUG-PIZZA-002 | High     | P2       | New    |
+| BUG-PIZZA-003 | High     | P1       | Closed |
+
+BUG-PIZZA-003 was resolved through server-side order authorization controls and verified through confirmation testing and targeted regression testing in the isolated QA environment.
+
+The verification activities included:
+
+- 11 automated tests passed.
+- 9 manual tests passed.
+- Successful Stripe Sandbox payment verification.
+- Successful payment status persistence verification in the QA database.
 
 BUG-PIZZA-002 requires high-priority corrective action to restore password recovery functionality.
 
@@ -208,11 +232,15 @@ BUG-PIZZA-001 requires clarification of the intended discount code removal and r
 
 **Defect Reporting Status:** Completed — Cycle 01.
 
-**Defect Resolution Status:** Pending.
+**Defect Resolution Status:** Partially Completed — 1 of 3 defects closed.
+
+**Defect Closure Rate:** 33.33%.
+
+**Release Integration Status:** BUG-PIZZA-003 correction pending integration.
 
 **Release Recommendation:** NO-GO for unrestricted production release.
 
-Confirmation testing and targeted regression testing must be performed after corrective changes are implemented.
+Confirmation testing and targeted regression testing must be performed for the remaining defects after corrective changes are implemented.
 
 For the consolidated quality assessment, refer to
 [TEST_SUMMARY_REPORT.md](TEST_SUMMARY_REPORT.md).
@@ -386,11 +414,14 @@ Restore or implement the required password recovery templates, verify the URL co
 | Classification  | CWE-639                                               |
 | Severity        | High                                                  |
 | Priority        | P1                                                    |
-| Status          | New                                                   |
+| Status          | Closed                                                |
 | Reported By     | Marian Nistor                                         |
 | Date Reported   | 2026-12-19                                            |
 | Environment     | Local QA — Django 6.0.7, Python 3.14.5, Google Chrome |
 | Reproducibility | Reproduced                                            |
+| Resolution Date | 2026-12-21                                            |
+| Retest Date     | 2026-12-21                                            |
+| Retest Result   | Passed in verified scenarios                          |
 
 ### Steps to Reproduce — BUG-003
 
@@ -448,6 +479,70 @@ reviewed to confirm the complete root cause.
 
 - `evidence/BUG-PIZZA-003_unauthenticated_access.png`
 
+### Implemented Resolution — BUG-003
+
+**Resolution Date:** 2026-12-21
+
+**Development Branch:** `fix/BUG-PIZZA-003`
+
+The following corrective changes were implemented:
+
+- Introduced a centralized server-side order authorization helper in `order/views.py`.
+- Restricted registered customer order access to the authenticated order owner.
+- Implemented session-based authorization for guest orders.
+- Stored newly created guest order IDs in the originating browser session.
+- Applied authorization checks to the order detail, payment initiation, and payment confirmation endpoints.
+- Returned HTTP 404 for unauthorized order access to avoid disclosing order existence.
+- Added 11 automated tests in `order/tests.py`.
+
+### Implementation Considerations — BUG-003
+
+Session-based authorization was implemented instead of the originally proposed guest tracking tokens.
+
+Guest customers can access their orders only while the authorized session remains available. Guest orders created before the correction are not automatically associated with an authorized session.
+
+No database schema changes or migrations were required.
+
 ### Retest Status — BUG-003
 
-Pending defect resolution.
+**Retest Date:** 2026-12-21
+
+**Environment:** Isolated QA Environment
+
+**Automated Test Results:** 11 passed, 0 failed.
+
+**Manual Test Results:** 9 passed, 0 failed.
+
+| Scenario                                                                 | Result |
+| ------------------------------------------------------------------------ | ------ |
+| Authorized customer accesses own order                                   | PASS   |
+| Authenticated customer attempts to access another customer's order       | PASS   |
+| Unauthenticated visitor attempts to access a registered customer's order | PASS   |
+| Guest customer creates and accesses own order                            | PASS   |
+| Separate browser session attempts to access a guest order                | PASS   |
+| Unauthorized payment initiation attempt                                  | PASS   |
+| Unauthorized payment confirmation attempt                                | PASS   |
+| Authorized Stripe Sandbox payment workflow                               | PASS   |
+| Unauthorized payment confirmation attempt for a paid online order        | PASS   |
+
+The Stripe Sandbox payment workflow was successfully verified for order #9, including payment confirmation and database verification of the paid status.
+
+**Confirmation Testing:** PASSED.
+
+**Targeted Regression Testing:** PASSED.
+
+**Retest Conclusion:** The reported unauthorized order access vulnerability is no longer reproducible in the verified scenarios.
+
+**Final Defect Status:** Closed.
+
+**Closure Date:** 2026-12-21.
+
+**Release Integration:** Pending commit and integration.
+
+### Retest Evidence — BUG-003
+
+- [Unauthorized payment confirmation blocked — HTTP 404](evidence/BUG-PIZZA-003_retest_unauthorized_payment_confirmation_20261221.png)
+
+The additional confirmation test verified that an unauthenticated visitor cannot access the payment confirmation endpoint of a paid online order.
+
+The request did not include a Stripe session ID. Comprehensive Stripe session manipulation testing was outside the scope of this retest.

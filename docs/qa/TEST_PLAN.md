@@ -6,15 +6,29 @@
 | ---------------- | ------------------------------------------------------------------ |
 | Project          | Pizzashop                                                          |
 | Document ID      | TP-PIZZA-001                                                       |
-| Version          | 1.0                                                                |
+| Version          | 1.1                                                                |
 | Author           | Marian Nistor                                                      |
 | Role             | Software Tester / QA Engineer (Portfolio Project)                  |
 | Created          | December 19, 2026                                                  |
-| Status           | Approved                                                           |
+| Status           | Updated — Revision Approval Pending                                |
 | Application Type | E-commerce Web Application                                         |
 | Testing Approach | Risk-Based Testing                                                 |
 | Repository       | [GitHub - Pizzashop](https://github.com/mariannistor81/pizza-shop) |
 | Baseline Commit  | 7f5bbda                                                            |
+
+### Revision History
+
+| Version | Date       | Description                                                                                                 |
+| ------- | ---------- | ----------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-12-19 | Original approved test plan.                                                                                |
+| 1.1     | 2026-12-21 | Updated QA environment, regression strategy, traceability and post-cycle status. Revision approval pending. |
+
+- **Last updated:** 2026-12-21
+- **Test cycle:** Cycle 01 + Post-Cycle Retesting
+- **Cycle 01 application reference baseline:** `1e1faeb`
+- **Correction branch:** `fix/BUG-PIZZA-003`
+
+The original planning baseline `7f5bbda` is retained. The correction branch is not an integrated release baseline.
 
 ## 2. Introduction
 
@@ -70,6 +84,18 @@ The primary objectives are to:
 
 These identifiers represent proposed test requirements derived from the application's known functionality. They will be refined during test analysis.
 
+### Expanded Test Design
+
+| Metric                                | Cycle 01 | Expanded catalog |
+| ------------------------------------- | -------: | ---------------: |
+| Requirements                          |       22 |               22 |
+| Test suites                           |       22 |               22 |
+| Designed test cases                   |      120 |              125 |
+| Requirement-to-test-case associations |      167 |              179 |
+| Requirements design coverage          |     100% |             100% |
+
+Five additional regression procedures were added: TC-ORD-006, TC-ORD-007, TC-ORD-008, TC-PAY-007 and TC-PAY-008. They cover registered and guest order authorization and payment endpoint authorization. No new requirement identifiers were introduced. Structural and exact RTM mapping validation passed on 2026-12-21 (179/179 associations matched); comprehensive semantic review remains pending. Design coverage does not establish execution or requirement acceptance.
+
 ### 4.2 Features Out of Scope
 
 The following activities are excluded from the current testing phase:
@@ -117,11 +143,23 @@ The following techniques will be applied where appropriate:
 
 ### 5.3 Test Execution Approach
 
-Testing will initially be performed manually.
+The original strategy prioritized manual execution. Cycle 01 manual execution and reporting are complete; subsequent changes require confirmation and risk-based regression testing.
 
 Test cases will include preconditions, test data, execution steps, expected results, actual results, execution status, and supporting evidence where applicable.
 
 Stable and repeatable scenarios will subsequently be considered for automated regression testing.
+
+### 5.4 Confirmation and Regression Strategy
+
+For each correction, reproduce or reference the original failure, verify the fix on a dedicated branch, exercise authorized and unauthorized paths, and record actual results, environment, date and evidence. Preserve historical execution records and distinguish targeted retests from full formal procedures. Reopen defects when confirmation fails.
+
+For BUG-PIZZA-003, cover registered owner access, other-user and anonymous denial, guest checkout and session isolation, and authorization of order detail, payment initiation and payment confirmation. Verify authorized payment using Stripe Sandbox only. Execute the five new formal regression procedures before claiming full formal coverage. Repeat relevant checks after integration into main.
+
+### 5.5 Automated Testing Strategy
+
+Use Django TestCase and Test Client with isolated temporary test databases. Mock external Stripe calls for deterministic authorization and payment response tests; verify actual provider integration separately in Sandbox. Run targeted tests and the full discovered suite before integration and repeat after integration.
+
+The current suite in `order/tests.py` contains 11 passing tests for BUG-PIZZA-003. Both targeted and full runs discovered the same 11 tests; this does not establish broad regression or code coverage. Expand automation for password recovery, discount handling and other critical workflows as corrections progress. Continuous integration remains planned.
 
 ## 6. Test Environment
 
@@ -169,6 +207,27 @@ The following information must not be included in public documentation or test e
 
 Stripe testing will use test mode and official test payment data only.
 
+### 6.4 Isolated Local QA Configuration
+
+| Component                | Configuration            |
+| ------------------------ | ------------------------ |
+| Settings module          | `pizzashop.settings_qa`  |
+| QA application URL       | <http://127.0.0.1:8001/> |
+| QA database              | `db_qa.sqlite3`          |
+| QA media                 | `media_qa`               |
+| Email capture            | File-based, `qa_emails`  |
+| Background scheduler     | Disabled                 |
+| Payment integration      | Stripe test mode only    |
+| Session and CSRF cookies | Separate QA cookies      |
+
+Start the isolated QA server with:
+
+```powershell
+python manage.py runserver 127.0.0.1:8001 --settings=pizzashop.settings_qa
+```
+
+The URLs in section 6.1 refer to local development, not the isolated QA server. Before retesting, verify Django checks, applied migrations, isolation, test credentials, scheduler configuration and server availability. Use fictional data and independent browser sessions; incognito windows may share cookies until all are closed. All 13 readiness checks for the BUG-PIZZA-003 retest passed. Do not expose private configuration or payment session identifiers in public evidence.
+
 ## 7. Entry Criteria
 
 Formal test execution may begin when:
@@ -198,18 +257,32 @@ The proposed testing completion criteria are:
 
 Failure to meet these criteria must be documented and reflected in the final quality assessment.
 
+### 8.1 Current Exit Criteria Assessment
+
+The original exit criteria above remain unchanged. Apply the execution-rate formula in section 14.1; blocked cases are not executed and remain in the denominator unless Not Applicable.
+
+| Criterion                                                | Cycle 01                    | Current assessment                                                   |
+| -------------------------------------------------------- | --------------------------- | -------------------------------------------------------------------- |
+| Execution rate at least 95%                              | 95.00%                      | Expanded catalog 91.20% (114/125); below target                      |
+| Pass rate at least 95%                                   | 98.25%                      | Historical target met; no new full-cycle rate                        |
+| Requirements design coverage                             | 100%                        | 22/22 mapped; not acceptance coverage                                |
+| No unresolved Critical or High defects                   | Two High                    | One High remains unresolved; not met                                 |
+| Critical/high-priority execution and relevant regression | Historical results recorded | Five new formal procedures Not Run; integration verification pending |
+
+Release recommendation remains **NO-GO**. Local closure of BUG-PIZZA-003 does not establish production readiness. Refer to [TEST_SUMMARY_REPORT.md](TEST_SUMMARY_REPORT.md) for the full assessment.
+
 ## 9. Test Deliverables
 
-| Deliverable                      | File                                |
-| -------------------------------- | ----------------------------------- |
-| Test Plan                        | TEST_PLAN.md                        |
-| Test Cases                       | TEST_CASES.md                       |
-| Test Execution Results           | TEST_EXECUTION.md                   |
-| Defect Reports                   | BUG_REPORTS.md                      |
-| Requirements Traceability Matrix | REQUIREMENTS_TRACEABILITY_MATRIX.md |
-| Test Summary Report              | TEST_SUMMARY_REPORT.md              |
-| Test Evidence                    | evidence/                           |
-| Automated Test Suite             | To be defined                       |
+| Deliverable                      | File                                        |
+| -------------------------------- | ------------------------------------------- |
+| Test Plan                        | TEST_PLAN.md                                |
+| Test Cases                       | TEST_CASES.md                               |
+| Test Execution Results           | TEST_EXECUTION.md                           |
+| Defect Reports                   | BUG_REPORTS.md                              |
+| Requirements Traceability Matrix | RTM.md                                      |
+| Test Summary Report              | TEST_SUMMARY_REPORT.md                      |
+| Test Evidence                    | evidence/                                   |
+| Automated Test Suite             | `order/tests.py` (initial regression suite) |
 
 ## 10. Roles and Responsibilities
 
@@ -243,11 +316,24 @@ This is an individual portfolio project. Development and testing responsibilitie
 | RISK-010 | External service unavailability     | Medium | Record blocked tests and repeat them when services become available.                    |
 | RISK-011 | Limited independent testing         | Medium | Use explicit expected results, reproducible evidence, and structured regression checks. |
 
+### 11.1 Post-Cycle Risk Update
+
+| Risk                          | Assessment and planned mitigation                                                                                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unauthorized order disclosure | Mitigated in verified local scenarios; integrate and repeat authorization checks.                                                                                                           |
+| Guest order access            | Session-dependent; legacy guest orders without an associated session are not automatically accessible. Assess recovery requirements.                                                        |
+| Password recovery unavailable | High; restore templates and execute failed and blocked cases.                                                                                                                               |
+| Discount removal              | Medium; clarify expected behavior, correct and retest.                                                                                                                                      |
+| Payment processing            | Partial regression coverage; guest online payment, dashboard reconciliation, session manipulation, webhook replay, concurrency and idempotency require further verification as appropriate. |
+| Public evidence               | Both BUG-PIZZA-003 screenshots visually reviewed and sanitized; fictional order data confirmed and PNG metadata removal verified.                                                                                             |
+
+Other original risks remain applicable unless explicitly reassessed. Production, physical devices and comprehensive security testing remain outside the verified local scope.
+
 ## 12. Defect Management
 
 Each confirmed defect will receive a unique identifier using the following format:
 
-`BUG-XXX`
+`BUG-PIZZA-NNN` (project-specific implementation of the original `BUG-XXX` convention)
 
 Defect reports will contain:
 
@@ -292,6 +378,16 @@ Alternative statuses include Reopened, Deferred, Rejected, and Duplicate.
 
 Severity and priority will be evaluated separately.
 
+### 12.4 Defect Resolution and Retest Status
+
+| Defect        | Severity | Priority | Status as of 2026-12-21                                 |
+| ------------- | -------- | -------- | ------------------------------------------------------- |
+| BUG-PIZZA-001 | Medium   | P3       | New                                                     |
+| BUG-PIZZA-002 | High     | P2       | New                                                     |
+| BUG-PIZZA-003 | High     | P1       | Closed within verified local scope; integration pending |
+
+Retest RT-PIZZA-003-001 passed 11 unique automated tests and nine manual scenarios, including Stripe Sandbox order #9. The 12 Stripe checkpoints are part of one manual scenario, not additional tests. Closure rate is 1/3 (33.33%). Preserve original Cycle 01 failures and blocked results; record confirmation separately. See [BUG_REPORTS.md](BUG_REPORTS.md) and [TEST_EXECUTION.md](TEST_EXECUTION.md).
+
 ## 13. Test Execution Status
 
 | Status         | Description                                                                        |
@@ -301,6 +397,8 @@ Severity and priority will be evaluated separately.
 | Fail           | The actual result differs from the expected result.                                |
 | Blocked        | The test cannot be executed because of an external dependency or unresolved issue. |
 | Not Applicable | The test does not apply to the selected configuration or scope.                    |
+
+Formal status changes require execution of the documented procedure or an explicitly approved equivalent. Targeted retest results are recorded separately. TC-ORD-005 retains its historical Fail result; the five additional formal cases remain Not Run despite equivalent or partial targeted coverage.
 
 ## 14. Test Metrics
 
@@ -335,20 +433,24 @@ Requirements Coverage (%) = (Requirements with Test Cases / Total In-Scope Requi
 
 Metrics with a zero denominator will be reported as not applicable.
 
+### 14.2 Reporting and Reconciliation
+
+Report Cycle 01 separately from post-cycle retesting. Historical results: 120 planned, 112 Pass, two Fail, six Blocked, 114 executed. Expanded catalog: 125 designed, the same historical results and five Not Run. Do not combine smoke checks, repeated automated runs, manual retests or Stripe checkpoints with formal execution totals. Track defect closure rate as closed defects divided by total reported defects. Distinguish requirements design coverage from execution and code coverage.
+
 ## 15. Test Schedule
 
-| Phase    | Activity                              | Status      |
-| -------- | ------------------------------------- | ----------- |
-| Phase 1  | Test planning                         | In Progress |
-| Phase 2  | Test analysis and design              | Planned     |
-| Phase 3  | Test environment and data preparation | Planned     |
-| Phase 4  | Manual test execution                 | Planned     |
-| Phase 5  | Defect investigation and reporting    | Planned     |
-| Phase 6  | Retesting and regression testing      | Planned     |
-| Phase 7  | Requirements traceability             | Planned     |
-| Phase 8  | Test summary and quality assessment   | Planned     |
-| Phase 9  | Automated testing                     | Planned     |
-| Phase 10 | Continuous integration                | Planned     |
+| Phase    | Activity                              | Current status                                               |
+| -------- | ------------------------------------- | ------------------------------------------------------------ |
+| Phase 1  | Test planning                         | Cycle 01 complete; revision approval pending                 |
+| Phase 2  | Test analysis and design              | 125 cases documented; structural validation passed           |
+| Phase 3  | Test environment and data preparation | Cycle 01 and BUG-PIZZA-003 readiness complete                |
+| Phase 4  | Manual test execution                 | Cycle 01 complete; five new formal cases Not Run             |
+| Phase 5  | Defect investigation and reporting    | Cycle 01 complete; two defects unresolved                    |
+| Phase 6  | Retesting and regression testing      | BUG-PIZZA-003 local retest complete; further work pending    |
+| Phase 7  | Requirements traceability             | Structural and exact mapping passed; semantic review pending |
+| Phase 8  | Test summary and quality assessment   | Updated; NO-GO; formal approval pending                      |
+| Phase 9  | Automated testing                     | Initial 11-test suite implemented; expansion pending         |
+| Phase 10 | Continuous integration                | Planned                                                      |
 
 The schedule is activity-based and may be adjusted according to testing progress, defect resolution, and external service availability.
 
@@ -382,16 +484,22 @@ The following areas require further validation:
 
 Potential user interface and content issues observed during preliminary exploration require investigation before being classified as confirmed defects.
 
+### 16.1 Current Validation and Remaining Work
+
+The preliminary observations above are historical. Cycle 01 formal testing is documented in [TEST_EXECUTION.md](TEST_EXECUTION.md). Stripe Sandbox payment and targeted order authorization regression were subsequently verified locally. This does not imply comprehensive payment, browser, device or security coverage.
+
+Remaining work includes integration and post-integration verification of BUG-PIZZA-003, correction and retesting of BUG-PIZZA-002 and BUG-PIZZA-001, execution of the five new formal cases, broader regression as appropriate, semantic RTM review. No complete 125-case regression cycle or production validation has been performed.
+
 ## 17. Approval and Completion
 
-The test plan will be reviewed before formal test execution.
+Version 1.0 was approved before formal test execution. Version 1.1 requires review and approval; the historical approval does not automatically apply to this revision.
 
 The final quality assessment will be based on documented test results, defect status, requirements coverage, known limitations, and the defined exit criteria.
 
-| Role           | Name          | Status   |
-| -------------- | ------------- | -------- |
-| Project Owner  | Marian Nistor | Approved |
-| QA Responsible | Marian Nistor | Approved |
+| Role           | Name          | Status         |
+| -------------- | ------------- | -------------- |
+| Project Owner  | Marian Nistor | Pending Review |
+| QA Responsible | Marian Nistor | Pending Review |
 
 ## 18. References
 

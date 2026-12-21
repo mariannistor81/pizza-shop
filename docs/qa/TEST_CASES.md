@@ -6,13 +6,23 @@
 | ----------------- | ------------------------------------------------- |
 | Project           | Pizzashop                                         |
 | Document ID       | TC-PIZZA-001                                      |
-| Version           | 1.0                                               |
+| Version           | 1.1                                               |
 | Author            | Marian Nistor                                     |
 | Role              | Software Tester / QA Engineer (Portfolio Project) |
 | Created           | December 19, 2026                                 |
-| Status            | Reviewed - Ready for Test Execution               |
+| Last Updated      | December 21, 2026                                 |
+| Status            | Updated - Structural Validation Passed            |
+| Test Cycle        | Cycle 01 + Post-Cycle Retesting                   |
 | Related Test Plan | [TP-PIZZA-001](TEST_PLAN.md)                      |
 | Baseline Commit   | 7f5bbda                                           |
+| Correction Branch | fix/BUG-PIZZA-003                                 |
+
+### Revision History
+
+| Version | Date       | Author        | Description                                                                                                                                                                                          |
+| ------- | ---------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.0     | 2026-12-19 | Marian Nistor | Initial test case design covering 120 test cases across 22 functional modules and testing areas.                                                                                                     |
+| 1.1     | 2026-12-21 | Marian Nistor | Added five order authorization and payment security regression test cases following the resolution of BUG-PIZZA-003. Updated test design statistics, module distribution, and priority distribution. |
 
 ## 2. Purpose
 
@@ -29,11 +39,42 @@ Unless otherwise specified, the following preconditions apply:
 - The application server is running.
 - Required dependencies are installed.
 - Database migrations have been applied.
-- The application is accessible at <http://127.0.0.1:8000/>.
+- The application is accessible using the base URL of the selected test environment.
 - The database contains suitable test products and categories.
 - Google Chrome is available.
 - Test data does not contain real customer personal information.
 - The browser is initialized in the state required by each test case.
+
+### Test Environment Configuration
+
+| Configuration   | Local Development        | Isolated Local QA        |
+| --------------- | ------------------------ | ------------------------ |
+| Base URL        | <http://127.0.0.1:8000/> | <http://127.0.0.1:8001/> |
+| Django settings | pizzashop.settings       | pizzashop.settings_qa    |
+
+### Isolated QA Environment
+
+The following configuration applies to post-cycle defect retesting and regression testing in the isolated QA environment:
+
+- Dedicated SQLite database: `db_qa.sqlite3`.
+- Dedicated media directory: `media_qa`.
+- File-based email backend with output stored in `qa_emails`.
+- Background scheduler disabled.
+- Stripe test mode enabled for online payment testing.
+- Dedicated QA session and CSRF cookies.
+- Fictional customer information and dedicated test accounts.
+
+The isolated QA environment is started using:
+
+```powershell
+python manage.py runserver 127.0.0.1:8001 --settings=pizzashop.settings_qa
+```
+
+Test case URLs must be interpreted relative to the base URL of the selected test environment.
+
+Independent browser sessions must be used when verifying authorization boundaries between registered customers, guest customers, and unauthenticated visitors.
+
+The actual environment used for each test execution must be recorded in TEST_EXECUTION.md.
 
 ## 4. Homepage and Navigation
 
@@ -1059,6 +1100,54 @@ No real payment credentials or live financial transactions may be used.
 
 This test covers repeated confirmation-page access. Full payment idempotency and webhook replay testing require separate integration analysis.
 
+### TC-PAY-007 — Verify unauthorized payment initiation prevention
+
+| Field          | Details                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------ |
+| Test Case ID   | TC-PAY-007                                                                                             |
+| Requirement ID | REQ-008, REQ-015, REQ-022                                                                              |
+| Module         | Stripe Payments                                                                                        |
+| Priority       | Critical                                                                                               |
+| Test Type      | Negative, Security, Regression                                                                         |
+| Test Technique | Equivalence Partitioning                                                                               |
+| Preconditions  | Stripe test mode is configured. An unpaid online order belonging to a registered test customer exists. |
+| Test Data      | Existing online order reference; Unauthenticated browser session; Separate authenticated test customer |
+
+| Step | Action                                                                     | Expected Result                                                                    |
+| ---- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| 1    | Identify an unpaid online order belonging to Customer A.                   | The order reference is available.                                                  |
+| 2    | Open an independent unauthenticated browser session.                       | Customer A's authorization is not available.                                       |
+| 3    | Navigate directly to the payment initiation URL for Customer A's order.    | The application returns HTTP 404.                                                  |
+| 4    | Inspect the application response.                                          | No private order information is disclosed and no Stripe Checkout redirect occurs.  |
+| 5    | Repeat the request using an authenticated session belonging to Customer B. | The application returns HTTP 404 and unauthorized payment initiation is prevented. |
+
+Perform this test exclusively in the isolated QA environment using Stripe test mode.
+
+### TC-PAY-008 — Verify unauthorized payment confirmation access prevention
+
+| Field          | Details                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------- |
+| Test Case ID   | TC-PAY-008                                                                                                    |
+| Requirement ID | REQ-008, REQ-015, REQ-022                                                                                     |
+| Module         | Stripe Payments                                                                                               |
+| Priority       | Critical                                                                                                      |
+| Test Type      | Negative, Security, Regression                                                                                |
+| Test Technique | Equivalence Partitioning                                                                                      |
+| Preconditions  | Dedicated unpaid and paid online test orders belonging to Customer A are available.                           |
+| Test Data      | Unpaid online order; Paid online order; Unauthenticated browser session; Separate authenticated test customer |
+
+| Step | Action                                                                                        | Expected Result                                           |
+| ---- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 1    | Record the payment status of the dedicated test orders.                                       | The original payment states are available for comparison. |
+| 2    | Open an independent unauthenticated browser session.                                          | Customer A's authorization is not available.              |
+| 3    | Navigate directly to the unpaid order's payment confirmation URL without a Stripe session ID. | The application returns HTTP 404.                         |
+| 4    | Repeat the request for the paid online order.                                                 | The application returns HTTP 404.                         |
+| 5    | Repeat the unauthorized requests using an authenticated session belonging to Customer B.      | Unauthorized access is prevented with HTTP 404.           |
+| 6    | Inspect the application responses.                                                            | No private customer or order information is disclosed.    |
+| 7    | Verify the stored payment status of both orders.                                              | The original payment states remain unchanged.             |
+
+This test covers payment confirmation endpoint authorization. Comprehensive Stripe session manipulation, webhook replay, and payment idempotency testing require separate test cases.
+
 ## 12. User Registration
 
 Requirement: REQ-009
@@ -1865,6 +1954,72 @@ Requirement: REQ-015
 If guest tracking uses a secure bearer link, possession of that valid link must be distinguished from unauthorized access using a predictable order identifier.
 
 Perform this test exclusively against the local application and fictional customer records.
+
+### TC-ORD-006 — Verify unauthenticated access prevention to registered customer orders
+
+| Field          | Details                                                                                                    |
+| -------------- | ---------------------------------------------------------------------------------------------------------- |
+| Test Case ID   | TC-ORD-006                                                                                                 |
+| Requirement ID | REQ-015, REQ-022                                                                                           |
+| Module         | Order Tracking                                                                                             |
+| Priority       | Critical                                                                                                   |
+| Test Type      | Negative, Security, Regression                                                                             |
+| Test Technique | Equivalence Partitioning                                                                                   |
+| Preconditions  | A registered customer has an existing test order. A separate unauthenticated browser session is available. |
+| Test Data      | Registered customer order reference; Unauthenticated browser session                                       |
+
+| Step | Action                                                              | Expected Result                                        |
+| ---- | ------------------------------------------------------------------- | ------------------------------------------------------ |
+| 1    | Identify an existing order belonging to a registered test customer. | The order reference is available.                      |
+| 2    | Open a separate browser session without authentication.             | No authenticated customer session is available.        |
+| 3    | Navigate directly to the registered customer's order tracking URL.  | The application returns HTTP 404.                      |
+| 4    | Inspect the application response.                                   | No private customer or order information is disclosed. |
+
+### TC-ORD-007 — Verify authorized guest order access
+
+| Field          | Details                                                                            |
+| -------------- | ---------------------------------------------------------------------------------- |
+| Test Case ID   | TC-ORD-007                                                                         |
+| Requirement ID | REQ-015, REQ-022                                                                   |
+| Module         | Order Tracking                                                                     |
+| Priority       | High                                                                               |
+| Test Type      | Functional, Integration, Regression                                                |
+| Preconditions  | Guest checkout is available and the browser has no authenticated customer session. |
+| Test Data      | Valid product; Fictional customer information; Cash on delivery                    |
+
+| Step | Action                                                                       | Expected Result                                                                       |
+| ---- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 1    | Open a new unauthenticated browser session.                                  | Guest access to the application is available.                                         |
+| 2    | Add a valid product to the shopping cart.                                    | The selected product is added successfully.                                           |
+| 3    | Complete checkout using fictional customer information and cash on delivery. | The guest order is created successfully.                                              |
+| 4    | Inspect the resulting order confirmation page.                               | The authorized guest can access the order details with HTTP 200.                      |
+| 5    | Record the order reference.                                                  | The guest order can be identified for subsequent verification.                        |
+| 6    | Refresh the order tracking page within the same browser session.             | Authorized access remains available and the order information is displayed correctly. |
+
+Guest order authorization depends on the originating browser session remaining available.
+
+### TC-ORD-008 — Verify unauthorized guest order access prevention
+
+| Field          | Details                                                                      |
+| -------------- | ---------------------------------------------------------------------------- |
+| Test Case ID   | TC-ORD-008                                                                   |
+| Requirement ID | REQ-015, REQ-022                                                             |
+| Module         | Order Tracking                                                               |
+| Priority       | Critical                                                                     |
+| Test Type      | Negative, Security, Regression                                               |
+| Test Technique | Equivalence Partitioning                                                     |
+| Preconditions  | A guest order exists and is associated with its originating browser session. |
+| Test Data      | Existing guest order reference; Independent unauthenticated browser session  |
+
+| Step | Action                                                                    | Expected Result                                                 |
+| ---- | ------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| 1    | Identify a guest order created in an authorized browser session.          | The guest order reference is available.                         |
+| 2    | Verify access using the originating browser session.                      | The authorized guest can access the order details.              |
+| 3    | Open an independent browser session without the original session cookies. | The new session does not possess the guest order authorization. |
+| 4    | Navigate directly to the existing guest order tracking URL.               | The application returns HTTP 404.                               |
+| 5    | Inspect the application response.                                         | No private customer or order information is disclosed.          |
+
+Separate incognito windows may share the same browser session. Ensure that the negative test uses an independent session without the original authorization cookies.
 
 ## 19. Order Status Management
 
@@ -2693,14 +2848,18 @@ Each formal execution result should include the test case identifier, execution 
 
 ## 27. Test Design Summary
 
-| Metric                               | Value                    |
-| ------------------------------------ | ------------------------ |
-| Total designed test cases            | 120                      |
-| Functional modules and testing areas | 22                       |
-| Formal execution status              | Not Started              |
-| Testing approach                     | Risk-Based Testing       |
-| Requirements traceability            | Pending RTM verification |
-| Defect reporting                     | Pending formal execution |
+| Metric                                | Value                                              |
+| ------------------------------------- | -------------------------------------------------- |
+| Original Cycle 01 designed test cases | 120                                                |
+| Post-Cycle 01 additional test cases   | 5                                                  |
+| Total designed test cases             | 125                                                |
+| Functional modules and testing areas  | 22                                                 |
+| Formal execution status               | Cycle 01 Completed — Post-Cycle Retesting          |
+| Testing approach                      | Risk-Based Testing                                 |
+| Requirements traceability             | 100% design coverage - RTM synchronization completed |
+| Structural validation                 | Passed - December 21, 2026                         |
+| Defect reporting                      | Completed — Cycle 01                               |
+| Defect resolution                     | Partially Completed — 1 of 3 defects closed        |
 
 The test suite includes positive, negative, functional, integration, regression, usability, accessibility, compatibility, security, and end-to-end testing scenarios.
 
@@ -2731,14 +2890,14 @@ Where:
 | TC-DISC   | Discount Codes                  |          5 |
 | TC-CHK    | Checkout                        |          6 |
 | TC-COD    | Cash on Delivery                |          4 |
-| TC-PAY    | Stripe Payments                 |          6 |
+| TC-PAY    | Stripe Payments                 |          8 |
 | TC-REG    | User Registration               |          6 |
 | TC-AUTH   | Traditional Login and Logout    |          6 |
 | TC-GOOG   | Google Authentication           |          4 |
 | TC-FB     | Facebook Authentication         |          4 |
 | TC-PWD    | Password Recovery               |          6 |
 | TC-FAV    | Favorites Management            |          6 |
-| TC-ORD    | Order Tracking                  |          5 |
+| TC-ORD    | Order Tracking                  |          8 |
 | TC-STS    | Order Status Management         |          5 |
 | TC-EMAIL  | Email Notifications             |          5 |
 | TC-ACR    | Abandoned Cart Reminders        |          5 |
@@ -2746,7 +2905,7 @@ Where:
 | TC-ADM    | Administration Dashboard        |          6 |
 | TC-UI     | Responsive Design and Usability |          5 |
 | TC-SEC    | Security Testing                |          6 |
-| **Total** | **22 modules**                  |    **120** |
+| **Total** | **22 modules**                  |    **125** |
 
 ### Identifier Maintenance Rules
 
@@ -2757,9 +2916,40 @@ Where:
 - Each test case must reference at least one valid requirement.
 - Test case identifiers must remain consistent across the test case document, requirements traceability matrix, execution records, defect reports, and supporting evidence.
 
-The current identifier convention has been validated programmatically using PowerShell.
+The original Cycle 01 test suite of 120 test cases was validated programmatically using PowerShell.
 
-All 120 test case identifiers are unique, and all test cases reference documented requirements.
+Five additional test cases were introduced following the resolution of BUG-PIZZA-003, bringing the total to 125 designed test cases.
+
+The expanded test suite was validated programmatically using PowerShell on December 21, 2026.
+
+### Identifier and Requirement Reference Validation Results
+
+| Validation Check                                | Result  |
+| ----------------------------------------------- | ------- |
+| Total test case identifiers                     | 125     |
+| Unique test case identifiers                    | 125     |
+| Duplicate identifiers                           | 0       |
+| Functional modules and testing areas            | 22      |
+| Modules with valid identifier sequences         | 22      |
+| Modules with invalid identifier sequences       | 0       |
+| Defined requirements                            | 22      |
+| Validly mapped test cases                       | 125     |
+| Missing requirement references                  | 0       |
+| Invalid requirement references                  | 0       |
+| Multiple requirement fields                     | 0       |
+| Covered requirements                            | 22      |
+| Uncovered requirements                          | 0       |
+| Test case mapping completeness                  | 100.00% |
+| Requirements design coverage                    | 100.00% |
+| Identifier and requirement reference validation | Passed  |
+
+All 125 test case identifiers are unique, and all 22 modules contain consecutive identifier sequences.
+
+All 125 test cases reference documented requirements, and all 22 requirements are associated with at least one designed test case.
+
+These results confirm structural identifier integrity and requirements design coverage. They do not represent test execution coverage or functional test results.
+
+Synchronization with the Requirements Traceability Matrix (RTM) was completed on 2026-12-21. All 179 requirement-to-test-case associations matched across 125 designed test cases and 22 requirements. Comprehensive semantic traceability review remains pending.
 
 For requirement-to-test-case relationships, refer to the [Requirements Traceability Matrix](RTM.md).
 
@@ -2769,11 +2959,11 @@ Test cases are prioritized according to business impact, functional importance, 
 
 | Priority  | Test Cases | Percentage  |
 | --------- | ---------- | ----------- |
-| Critical  | 28         | 23.33%      |
-| High      | 69         | 57.50%      |
-| Medium    | 23         | 19.17%      |
+| Critical  | 32         | 25.60%      |
+| High      | 70         | 56.00%      |
+| Medium    | 23         | 18.40%      |
 | Low       | 0          | 0.00%       |
-| **Total** | **120**    | **100.00%** |
+| **Total** | **125**    | **100.00%** |
 
 ### Priority Classification
 
@@ -2788,14 +2978,28 @@ Test case execution priority is distinct from defect severity and defect resolut
 
 ### Priority Validation Results
 
-| Validation Check                      | Result |
-| ------------------------------------- | ------ |
-| Total priority records                | 120    |
-| Invalid priority values               | 0      |
-| Missing priority values               | 0      |
-| Critical and High priority cases      | 97     |
-| Critical and High priority percentage | 80.83% |
-| Structural priority validation        | Passed |
+| Validation Check                      | Result     |
+| ------------------------------------- | ---------- |
+| Total test cases                      | 125        |
+| Valid priority records                | 125        |
+| Invalid priority values               | 0          |
+| Missing priority values               | 0          |
+| Multiple priority records             | 0          |
+| Critical and High priority cases      | 102        |
+| Critical and High priority percentage | 81.60%     |
+| Structural priority validation        | Passed     |
+| Validation date                       | 2026-12-21 |
+| Validation method                     | PowerShell |
+
+The expanded test suite was validated programmatically using PowerShell.
+
+All 125 test cases contain exactly one valid priority value. No missing, invalid, or multiple priority records were identified.
+
+The validated priority distribution matches the documented test design statistics.
+
+Critical and High priority test cases represent 81.60% of the designed test suite, supporting the risk-based testing approach.
+
+These results confirm structural priority integrity and do not represent test execution results.
 
 ### Execution Strategy
 
