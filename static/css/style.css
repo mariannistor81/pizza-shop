@@ -1501,3 +1501,24 @@ html.a11y-contrast .a11y-toggle-btn {
     font-size: 0.6rem;
   }
 }
+
+/* Login page controls */
+.auth-form .btn.auth-login-submit {
+    display: block;
+    width: 100%;
+    margin-top: 0.6rem;
+    font-size: 1.05rem;
+    padding: 0.8rem 1.1rem;
+    color: #fff;
+}
+
+.auth-box .auth-login-recovery {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+}
+
+.auth-box .auth-login-register {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--ash);
+}
