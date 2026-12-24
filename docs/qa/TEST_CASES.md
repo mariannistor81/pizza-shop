@@ -2,20 +2,20 @@
 
 ## 1. Document Information
 
-| Field             | Details                                           |
-| ----------------- | ------------------------------------------------- |
-| Project           | Pizzashop                                         |
-| Document ID       | TC-PIZZA-001                                      |
-| Version           | 1.1                                               |
-| Author            | Marian Nistor                                     |
-| Role              | Software Tester / QA Engineer (Portfolio Project) |
-| Created           | December 19, 2026                                 |
-| Last Updated      | December 21, 2026                                 |
-| Status            | Updated - Structural Validation Passed            |
-| Test Cycle        | Cycle 01 + Post-Cycle Retesting                   |
-| Related Test Plan | [TP-PIZZA-001](TEST_PLAN.md)                      |
-| Baseline Commit   | 7f5bbda                                           |
-| Correction Branch | fix/BUG-PIZZA-003                                 |
+| Field             | Details                                                         |
+| ----------------- | --------------------------------------------------------------- |
+| Project           | Pizzashop                                                       |
+| Document ID       | TC-PIZZA-001                                                    |
+| Version           | 1.2                                                             |
+| Author            | Marian Nistor                                                   |
+| Role              | Software Tester / QA Engineer (Portfolio Project)               |
+| Created           | December 19, 2026                                               |
+| Last Updated      | December 23, 2026                                               |
+| Status            | Updated - Structural Validation Passed; Revision Review Pending |
+| Test Cycle        | Cycle 01 + Post-Cycle Retesting                                 |
+| Related Test Plan | [TP-PIZZA-001](TEST_PLAN.md)                                    |
+| Baseline Commit   | 7f5bbda                                                         |
+| Correction Branch | fix/BUG-PIZZA-002                                               |
 
 ### Revision History
 
@@ -23,6 +23,7 @@
 | ------- | ---------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1.0     | 2026-12-19 | Marian Nistor | Initial test case design covering 120 test cases across 22 functional modules and testing areas.                                                                                                     |
 | 1.1     | 2026-12-21 | Marian Nistor | Added five order authorization and payment security regression test cases following the resolution of BUG-PIZZA-003. Updated test design statistics, module distribution, and priority distribution. |
+| 1.2     | 2026-12-23 | Marian Nistor | Documented password recovery QA adaptations, five supplementary scenarios and 26 automated regression references while preserving all 125 formal test cases and their traceability.                  |
 
 ## 2. Purpose
 
@@ -31,6 +32,8 @@ This document defines reusable manual test cases for validating the functional a
 Test cases are organized by functional module and mapped to the requirements identified in the Software Test Plan.
 
 Actual results, execution dates, execution statuses, and defect references will be recorded separately in TEST_EXECUTION.md.
+
+The supplementary scenarios and automated regression inventory in Sections 30 and 31 complement the formal manual catalog. They are maintained separately and do not increase the formal test case count.
 
 ## 3. General Preconditions
 
@@ -75,6 +78,10 @@ Test case URLs must be interpreted relative to the base URL of the selected test
 Independent browser sessions must be used when verifying authorization boundaries between registered customers, guest customers, and unauthenticated visitors.
 
 The actual environment used for each test execution must be recorded in TEST_EXECUTION.md.
+
+### Password Recovery QA Preconditions
+
+Use an active dedicated fictional account with a usable password, an isolated browser session, and the QA file-based email backend. Inspect generated messages in `qa_emails` without exposing reset tokens or credentials. Verify the QA origin and reset route. Automated tests use an isolated test database and the in-memory email backend; CSRF tests explicitly enforce CSRF checks. Controlled token timestamps may be used for expiration testing without changing the configured timeout.
 
 ## 4. Homepage and Navigation
 
@@ -1593,6 +1600,8 @@ If the Facebook application configuration or provider authorization prevents exe
 
 Requirement: REQ-013
 
+Local QA adaptation: TC-PWD-001 and TC-PWD-002 use file-based email output instead of an SMTP inbox. This verifies local message generation and the recovery response, not real SMTP delivery. The original formal procedures and preconditions below remain unchanged.
+
 ### TC-PWD-001 — Verify password reset request
 
 | Field          | Details                                                                                                 |
@@ -2846,26 +2855,30 @@ Previously performed informal smoke checks must not automatically be recorded as
 
 Each formal execution result should include the test case identifier, execution date, tested application version, environment, actual result, execution status, and supporting evidence or defect reference where applicable.
 
+Record supplementary scenarios and automated runs separately from formal execution records. Equivalent or partial automated coverage does not automatically change formal case status. Preserve historical Cycle 01 results and the five additional formal cases recorded as Not Run.
+
 ## 27. Test Design Summary
 
-| Metric                                | Value                                                |
-| ------------------------------------- | ---------------------------------------------------- |
-| Original Cycle 01 designed test cases | 120                                                  |
-| Post-Cycle 01 additional test cases   | 5                                                    |
-| Total designed test cases             | 125                                                  |
-| Functional modules and testing areas  | 22                                                   |
-| Formal execution status               | Cycle 01 Completed — Post-Cycle Retesting            |
-| Testing approach                      | Risk-Based Testing                                   |
-| Requirements traceability             | 100% design coverage - RTM synchronization completed |
-| Structural validation                 | Passed - December 21, 2026                           |
-| Defect reporting                      | Completed — Cycle 01                                 |
-| Defect resolution                     | Partially Completed — 1 of 3 defects closed          |
+| Metric                                | Value                                                                                         |
+| ------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Original Cycle 01 designed test cases | 120                                                                                           |
+| Post-Cycle 01 additional test cases   | 5                                                                                             |
+| Total designed test cases             | 125                                                                                           |
+| Functional modules and testing areas  | 22                                                                                            |
+| Formal execution status               | Cycle 01 Completed — Post-Cycle Retesting                                                     |
+| Testing approach                      | Risk-Based Testing                                                                            |
+| Requirements traceability             | 100% design coverage - RTM synchronization completed                                          |
+| Structural validation                 | Passed - December 21, 2026                                                                    |
+| Defect reporting                      | Completed — Cycle 01                                                                          |
+| Defect resolution                     | Partially Completed — 1 of 3 defects closed; BUG-PIZZA-002 retest passed, pending integration |
 
 The test suite includes positive, negative, functional, integration, regression, usability, accessibility, compatibility, security, and end-to-end testing scenarios.
 
 Test design techniques include Equivalence Partitioning, Boundary Value Analysis, Decision Table Testing, and State Transition Testing.
 
 The test suite is intended for the local Pizzashop portfolio project. It does not represent a certification of production readiness, complete security coverage, or regulatory compliance.
+
+Supplementary inventory: 5 password recovery scenarios. Automated inventory: 15 password recovery and 11 order authorization tests (26 distinct tests). These inventories are separate from the 125 formal cases and 179 formal associations.
 
 ## 28. Test Case Identification Convention
 
@@ -2878,6 +2891,8 @@ Where:
 - TC identifies a test case.
 - MODULE identifies the primary functional module or testing area.
 - NNN represents a three-digit sequential number within the module.
+
+Supplementary identifiers use `ST-PWD-NNN`. Automated references use `AT-PWD-NNN` and `AT-ORD-NNN`; order identifiers are external QA references to existing method names. These identifiers do not consume formal TC sequences.
 
 ### Module Prefixes
 
@@ -3010,3 +3025,105 @@ Critical and High priority test cases should generally be executed first, subjec
 Medium and Low priority test cases should be executed according to the agreed testing scope and available resources.
 
 The priority distribution represents planned testing activities and does not indicate successful test execution.
+
+## 30. Supplementary Password Recovery Test Scenarios
+
+These scenarios complement the formal password recovery cases. Use the QA preconditions in Section 3 and record actual results in TEST_EXECUTION.md.
+
+### ST-PWD-001 — Empty email rejection
+
+**Requirements:** REQ-013
+
+**Preconditions:** Section 3 password recovery QA preconditions; valid unused reset link for confirmation scenarios where applicable.
+
+**Procedure:** Submit the recovery form with an empty email field. Compare the QA email inventory before and after submission.
+
+**Expected result:** Required-field feedback is displayed; no confirmation redirect or new email occurs.
+
+### ST-PWD-002 — Invalid email format rejection
+
+**Requirements:** REQ-013
+
+**Preconditions:** Section 3 password recovery QA preconditions; valid unused reset link for confirmation scenarios where applicable.
+
+**Procedure:** Submit a malformed email address and compare the email inventory.
+
+**Expected result:** Invalid-format feedback is displayed; no confirmation redirect or new email occurs.
+
+### ST-PWD-003 — Weak password rejection
+
+**Requirements:** REQ-013, REQ-022
+
+**Preconditions:** Section 3 password recovery QA preconditions; valid unused reset link for confirmation scenarios where applicable.
+
+**Procedure:** Open a valid unused reset link and submit matching weak numeric passwords (for example, 12345). Verify account integrity.
+
+**Expected result:** Minimum length, common-password and numeric-password validation reject the candidate. Existing password remains valid; the unused token remains valid. Similarity validation is not independently covered.
+
+### ST-PWD-004 — Expired reset token rejection
+
+**Requirements:** REQ-013, REQ-022
+
+**Preconditions:** Section 3 password recovery QA preconditions; valid unused reset link for confirmation scenarios where applicable.
+
+**Procedure:** Generate tokens at controlled timestamps around the configured timeout (259200 seconds in QA). Open an expired link and verify account integrity.
+
+**Expected result:** Tokens at or below the timeout remain valid under controlled conditions; older tokens are rejected. Expired link shows invalid-link feedback without password fields; existing password remains valid.
+
+### ST-PWD-005 — CSRF protection verification
+
+**Requirements:** REQ-013, REQ-022
+
+**Preconditions:** Section 3 password recovery QA preconditions; valid unused reset link for confirmation scenarios where applicable.
+
+**Procedure:** Use a CSRF-enforcing client with a valid cookie. Submit recovery and valid confirmation forms with missing and mismatched POST tokens (four scenarios). Use controlled rollback for QA database checks.
+
+**Expected result:** Each POST returns HTTP 403; no reset email is generated and account credentials and last login remain unchanged. Valid reset tokens remain valid after rejected confirmation submissions.
+
+## 31. Automated Regression Test Inventory
+
+### 31.1 Password Recovery
+
+Source: `accounts/tests.py`. The first 11 methods belong to `PasswordResetTests`; the remaining four belong to `PasswordResetCSRFTests`.
+
+| Reference  | Test method                                          | Related scenario | Requirements     |
+| ---------- | ---------------------------------------------------- | ---------------- | ---------------- |
+| AT-PWD-001 | `test_at_pwd_001_recovery_form_accessibility`        | TC-PWD-001       | REQ-013          |
+| AT-PWD-002 | `test_at_pwd_002_registered_email_reset_request`     | TC-PWD-001       | REQ-013, REQ-017 |
+| AT-PWD-003 | `test_at_pwd_003_unknown_email_reset_request`        | TC-PWD-002       | REQ-013, REQ-022 |
+| AT-PWD-004 | `test_at_pwd_004_successful_password_reset`          | TC-PWD-003       | REQ-013, REQ-010 |
+| AT-PWD-005 | `test_at_pwd_005_invalid_reset_token_rejection`      | TC-PWD-004       | REQ-013, REQ-022 |
+| AT-PWD-006 | `test_at_pwd_006_previously_used_token_rejection`    | TC-PWD-005       | REQ-013, REQ-022 |
+| AT-PWD-007 | `test_at_pwd_007_mismatched_password_rejection`      | TC-PWD-006       | REQ-013          |
+| AT-PWD-008 | `test_at_pwd_008_empty_email_rejection`              | ST-PWD-001       | REQ-013          |
+| AT-PWD-009 | `test_at_pwd_009_invalid_email_format_rejection`     | ST-PWD-002       | REQ-013          |
+| AT-PWD-010 | `test_at_pwd_010_weak_password_rejection`            | ST-PWD-003       | REQ-013, REQ-022 |
+| AT-PWD-011 | `test_at_pwd_011_expired_reset_token_rejection`      | ST-PWD-004       | REQ-013, REQ-022 |
+| AT-PWD-012 | `test_at_pwd_012_recovery_missing_csrf_token`        | ST-PWD-005       | REQ-013, REQ-022 |
+| AT-PWD-013 | `test_at_pwd_013_recovery_mismatched_csrf_token`     | ST-PWD-005       | REQ-013, REQ-022 |
+| AT-PWD-014 | `test_at_pwd_014_confirmation_missing_csrf_token`    | ST-PWD-005       | REQ-013, REQ-022 |
+| AT-PWD-015 | `test_at_pwd_015_confirmation_mismatched_csrf_token` | ST-PWD-005       | REQ-013, REQ-022 |
+
+### 31.2 Order Authorization
+
+Source: `order/tests.py`, class `OrderAuthorizationTests`. References retain the existing QA mapping.
+
+| Reference  | Test method                                                |
+| ---------- | ---------------------------------------------------------- |
+| AT-ORD-001 | `test_user_can_access_own_order`                           |
+| AT-ORD-002 | `test_user_cannot_access_other_users_order`                |
+| AT-ORD-003 | `test_anonymous_user_cannot_access_registered_users_order` |
+| AT-ORD-004 | `test_user_cannot_access_nonexistent_order`                |
+| AT-ORD-005 | `test_guest_can_access_own_order`                          |
+| AT-ORD-006 | `test_guest_cannot_access_other_guests_order`              |
+| AT-ORD-007 | `test_user_cannot_initiate_payment_for_other_users_order`  |
+| AT-ORD-008 | `test_user_cannot_access_other_users_payment_success`      |
+| AT-ORD-009 | `test_user_can_initiate_payment_for_own_order`             |
+| AT-ORD-010 | `test_user_can_confirm_payment_for_own_order`              |
+| AT-ORD-011 | `test_guest_checkout_assigns_order_to_session`             |
+
+### 31.3 Execution Scope and Limitations
+
+Run the targeted password recovery suite with `python manage.py test accounts.tests --settings=pizzashop.settings_qa --verbosity=2 --noinput` and the full discovered suite with `python manage.py test --settings=pizzashop.settings_qa --verbosity=2 --noinput`.
+
+The inventory contains 26 distinct automated tests. Repeated runs are execution records, not additional tests. Local file-based and in-memory email checks do not establish SMTP delivery. Mocked Stripe checks do not establish a new Sandbox transaction. These tests do not establish exhaustive security, timing-side-channel, or production readiness coverage. Supplementary and automated requirement references are separate from the 179 formal associations. See [Test Execution](TEST_EXECUTION.md) and [RTM](RTM.md) for results and traceability.

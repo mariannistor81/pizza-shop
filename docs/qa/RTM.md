@@ -2,24 +2,24 @@
 
 ## 1. Document Information
 
-| Field                  | Details                                                   |
-| :--------------------- | :-------------------------------------------------------- |
-| Project                | Pizzashop                                                 |
-| Document ID            | RTM-PIZZA-001                                             |
-| Version                | 1.2                                                       |
-| Author                 | Marian Nistor                                             |
-| Role                   | Software Tester / QA Engineer (Portfolio Project)         |
-| Created                | 2026-12-19                                                |
-| Last Updated           | 2026-12-21                                                |
-| Status                 | Reviewed — Structural and Exact Mapping Validation Passed |
-| Test Cycle             | Cycle 01 + Post-Cycle Retesting                           |
-| Application Baseline   | 7f5bbda                                                   |
-| Correction Branch      | fix/BUG-PIZZA-003                                         |
-| Related Test Plan      | [TEST_PLAN.md](TEST_PLAN.md)                              |
-| Related Test Cases     | [TEST_CASES.md](TEST_CASES.md)                            |
-| Related Test Execution | [TEST_EXECUTION.md](TEST_EXECUTION.md)                    |
-| Related Defect Reports | [BUG_REPORTS.md](BUG_REPORTS.md)                          |
-| Related Test Summary   | [TEST_SUMMARY_REPORT.md](TEST_SUMMARY_REPORT.md)          |
+| Field                  | Details                                           |
+| :--------------------- | :------------------------------------------------ |
+| Project                | Pizzashop                                         |
+| Document ID            | RTM-PIZZA-001                                     |
+| Version                | 1.3                                               |
+| Author                 | Marian Nistor                                     |
+| Role                   | Software Tester / QA Engineer (Portfolio Project) |
+| Created                | 2026-12-19                                        |
+| Last Updated           | 2026-12-23                                        |
+| Status                 | Updated — Pending Validation                      |
+| Test Cycle             | Cycle 01 + Post-Cycle Retesting                   |
+| Application Baseline   | 7f5bbda                                           |
+| Correction Branch      | fix/BUG-PIZZA-002                                 |
+| Related Test Plan      | [TEST_PLAN.md](TEST_PLAN.md)                      |
+| Related Test Cases     | [TEST_CASES.md](TEST_CASES.md)                    |
+| Related Test Execution | [TEST_EXECUTION.md](TEST_EXECUTION.md)            |
+| Related Defect Reports | [BUG_REPORTS.md](BUG_REPORTS.md)                  |
+| Related Test Summary   | [TEST_SUMMARY_REPORT.md](TEST_SUMMARY_REPORT.md)  |
 
 ### Revision History
 
@@ -28,6 +28,7 @@
 | 1.0     | 2026-12-19 | Marian Nistor | Initial requirements traceability matrix covering 22 requirements and 120 designed test cases, including Cycle 01 execution reconciliation.                                                                                |
 | 1.1     | 2026-12-21 | Marian Nistor | Expanded traceability to include five additional regression test cases related to BUG-PIZZA-003, corrected formal execution metrics and added post-cycle retest traceability while preserving historical Cycle 01 results. |
 | 1.2     | 2026-12-21 | Marian Nistor | Updated BUG-PIZZA-003 integration status and post-integration verification results while preserving requirements traceability.                                                                                             |
+| 1.3     | 2026-12-23 | Marian Nistor | Added BUG-PIZZA-002 formal retest, supplementary and automated traceability, evidence reconciliation and updated defect status; corrected DOC-OBS-001 while preserving formal mappings and historical execution metrics.   |
 
 ## 2. Purpose
 
@@ -49,12 +50,12 @@ Its objectives are to:
 
 The traceability matrix distinguishes between the following testing stages:
 
-| Testing Stage             | Scope                                                                  |
-| :------------------------ | :--------------------------------------------------------------------- |
-| Initial Test Design       | 22 requirements and 120 designed formal test cases                     |
-| Cycle 01 Formal Execution | 120 recorded test case outcomes                                        |
-| Post-Cycle Retesting      | Confirmation testing and targeted regression testing for BUG-PIZZA-003 |
-| Expanded Test Design      | 22 requirements and 125 designed formal test cases                     |
+| Testing Stage             | Scope                                                                           |
+| :------------------------ | :------------------------------------------------------------------------------ |
+| Initial Test Design       | 22 requirements and 120 designed formal test cases                              |
+| Cycle 01 Formal Execution | 120 recorded test case outcomes                                                 |
+| Post-Cycle Retesting      | Confirmation testing and regression testing for BUG-PIZZA-003 and BUG-PIZZA-002 |
+| Expanded Test Design      | 22 requirements and 125 designed formal test cases                              |
 
 The five additional regression test cases were introduced to strengthen order authorization, guest session access control and payment endpoint authorization coverage.
 
@@ -126,7 +127,7 @@ The five additional regression cases introduce 12 associations. Structural valid
 
 The expanded catalog column carries forward historical results; it is not a new execution cycle or a measurement of the corrected build. The five additional formal procedures remain Not Run. The lower execution rate reflects the larger catalog.
 
-### Post-Cycle Retesting Summary
+### Post-Cycle Retesting Summary — BUG-PIZZA-003
 
 | Verification Area                           | Total | Passed | Failed |
 | ------------------------------------------- | ----: | -----: | -----: |
@@ -135,6 +136,20 @@ The expanded catalog column carries forward historical results; it is not a new 
 | Stripe integration verification checkpoints |    12 |     12 |      0 |
 
 The Stripe checkpoints are part of MT-008, not additional independent tests. Retest results remain separate from historical formal execution metrics. See [TEST_EXECUTION.md](TEST_EXECUTION.md).
+
+### Post-Cycle Retesting Summary — BUG-PIZZA-002
+
+| Verification Area                                       | Total | Passed |
+| ------------------------------------------------------- | ----: | -----: |
+| Formal local retests (including two adapted procedures) |     6 |      6 |
+| Supplementary scenarios                                 |     5 |      5 |
+| Supplementary checkpoints                               |    40 |     40 |
+| Additional CSRF technical checks                        |   126 |    126 |
+| Distinct password recovery automated tests              |    15 |     15 |
+| Distinct order authorization regression tests           |    11 |     11 |
+| Automated individual executions across four runs        |    82 |     82 |
+
+These results are separate from historical formal execution coverage. See Section 11 and [TEST_EXECUTION.md](TEST_EXECUTION.md).
 
 ## 5. Coverage Calculation
 
@@ -156,12 +171,14 @@ A requirement is covered at design level when at least one designed test case re
 | Expanded matrix row counts and duplicate associations         | Pass                                                |
 | Reconciliation against current TEST_PLAN.md and TEST_CASES.md | Pass                                                |
 | Semantic review of original mappings                          | Initial Review Completed                            |
-| Comprehensive semantic review                                 | Pass                                                |
+| Comprehensive semantic review                                 | Pending                                             |
 | Formal test execution                                         | Completed — Cycle 01; five additional cases Not Run |
 
 The original matrix was generated programmatically using PowerShell. Cycle 01 reconciliation confirmed 120 unique execution records: 112 Pass, 2 Fail and 6 Blocked, with no missing, unexpected or duplicate identifiers. These historical results are preserved.
 
 The expanded matrix retains the original associations and adds the five regression cases. Structural validation and exact mapping reconciliation against the current repository files passed on 2026-12-21. All 179 associations matched, with no missing, unexpected or duplicate associations. Comprehensive semantic review remains pending.
+
+DOC-OBS-001: The inconsistent comprehensive semantic review status has been corrected to Pending. Structural validation does not establish semantic completeness. Validation of the updated revision and consolidated documentation remains pending.
 
 Detailed results are available in [TEST_EXECUTION.md](TEST_EXECUTION.md). The consolidated quality assessment is maintained in [TEST_SUMMARY_REPORT.md](TEST_SUMMARY_REPORT.md).
 
@@ -184,6 +201,8 @@ Formal test execution provided additional verification of application behavior w
 However, comprehensive semantic validation of all secondary requirement mappings was not independently performed.
 
 The 100% requirements design coverage does not represent a test pass rate or guarantee complete functional coverage.
+
+Password recovery verification was performed in local QA; real SMTP delivery, comprehensive security and timing-side-channel testing, code coverage, production validation and new Stripe Sandbox execution were not established. BUG-PIZZA-002 integration and post-integration verification remain pending.
 
 Failed and blocked test cases are documented in [TEST_EXECUTION.md](TEST_EXECUTION.md).
 
@@ -213,7 +232,7 @@ Cycle 01 formal execution records have been reconciled against the original 120 
 
 All 22 documented requirements remain associated with at least one designed test case.
 
-Final approval remains subject to manual review of the requirement-to-test-case relationships.
+Final approval remains subject to manual review of the requirement-to-test-case relationships and consolidated validation of the updated QA documents.
 
 Traceability validation does not constitute production release approval.
 
@@ -241,12 +260,76 @@ Traceability validation does not constitute production release approval.
 
 The original TC-ORD-005 failure is preserved. Confirmation testing passed separately. The five new cases require separately recorded formal execution. Payment authorization checks did not cover all paid/unpaid order and authenticated/anonymous combinations; unauthorized confirmation requests did not include Stripe session identifiers. Guest online payment was not manually retested.
 
-| Defect        | Affected Requirements                         | Original Test Case | Current Status                   |
-| ------------- | --------------------------------------------- | ------------------ | -------------------------------- |
-| BUG-PIZZA-001 | REQ-005                                       | TC-DISC-005        | New                              |
-| BUG-PIZZA-002 | REQ-013                                       | TC-PWD-001         | New                              |
-| BUG-PIZZA-003 | REQ-015, REQ-022; related regression: REQ-008 | TC-ORD-005         | Closed (integrated; QA verified) |
+| Defect        | Affected Requirements                                    | Original Test Case | Current Status                      |
+| ------------- | -------------------------------------------------------- | ------------------ | ----------------------------------- |
+| BUG-PIZZA-001 | REQ-005                                                  | TC-DISC-005        | New                                 |
+| BUG-PIZZA-002 | REQ-013; related verification: REQ-010, REQ-017, REQ-022 | TC-PWD-001         | Retest Passed – Pending Integration |
+| BUG-PIZZA-003 | REQ-015, REQ-022; related regression: REQ-008            | TC-ORD-005         | Closed (integrated; QA verified)    |
 
-Defect closure rate: 1 / 3 = 33.33%. Release recommendation remains NO-GO because a High-severity defect remains unresolved. Integration completed through Pull Request #1 on 2026-12-21. Post-integration automated regression passed (11/11), and Django system checks reported zero issues.
+Defect closure rate: 1 / 3 = 33.33%. Verified corrective progress: 2 / 3 = 66.67%. Release recommendation remains NO-GO: BUG-PIZZA-002 is an unclosed High-severity defect and expanded formal execution coverage (91.20%) is below the 95.00% threshold. BUG-PIZZA-003 integration completed through Pull Request #1 on 2026-12-21. Post-integration automated regression passed (11/11), and Django system checks reported zero issues.
 
 See [BUG_REPORTS.md](BUG_REPORTS.md) and [TEST_EXECUTION.md](TEST_EXECUTION.md) for detailed evidence and limitations.
+
+## 11. Post-Cycle Retest Traceability — BUG-PIZZA-002
+
+- **Retest ID:** RT-PIZZA-002-001
+- **Retest Date:** 2026-12-23
+- **Correction Branch:** `fix/BUG-PIZZA-002`
+- **Defect Status:** Retest Passed – Pending Integration
+
+### 11.1. Formal Retest Traceability
+
+| Formal Test Case | Requirements     | Cycle 01 | Local Retest   | Automated References   | Evidence               |
+| ---------------- | ---------------- | -------- | -------------- | ---------------------- | ---------------------- |
+| TC-PWD-001       | REQ-013, REQ-017 | Fail     | Pass (adapted) | AT-PWD-001, AT-PWD-002 | EV-002-002, EV-002-003 |
+| TC-PWD-002       | REQ-013, REQ-022 | Blocked  | Pass (adapted) | AT-PWD-003             | EV-002-003             |
+| TC-PWD-003       | REQ-013, REQ-010 | Blocked  | Pass           | AT-PWD-004             | EV-002-004             |
+| TC-PWD-004       | REQ-013, REQ-022 | Blocked  | Pass           | AT-PWD-005             | EV-002-005             |
+| TC-PWD-005       | REQ-013, REQ-022 | Blocked  | Pass           | AT-PWD-006             | EV-002-006             |
+| TC-PWD-006       | REQ-013          | Blocked  | Pass           | AT-PWD-007             | EV-002-007             |
+
+Six local retests passed; TC-PWD-001 and TC-PWD-002 used file-based email verification instead of real SMTP delivery. The 11 formal associations already exist in Section 3 and are not counted again. Historical outcomes remain unchanged.
+
+### 11.2. Supplementary Scenario Traceability
+
+| Scenario   | Scope                          | Requirements     | Checkpoints | Result | Automated References                           | Evidence                |
+| ---------- | ------------------------------ | ---------------- | ----------: | ------ | ---------------------------------------------- | ----------------------- |
+| ST-PWD-001 | Empty email rejection          | REQ-013          |         7/7 | Pass   | AT-PWD-008                                     | No dedicated screenshot |
+| ST-PWD-002 | Invalid email format rejection | REQ-013          |         7/7 | Pass   | AT-PWD-009                                     | No dedicated screenshot |
+| ST-PWD-003 | Weak password rejection        | REQ-013, REQ-022 |       11/11 | Pass   | AT-PWD-010                                     | EV-002-008              |
+| ST-PWD-004 | Expired token rejection        | REQ-013, REQ-022 |         8/8 | Pass   | AT-PWD-011                                     | EV-002-009              |
+| ST-PWD-005 | CSRF protection                | REQ-013, REQ-022 |         7/7 | Pass   | AT-PWD-012, AT-PWD-013, AT-PWD-014, AT-PWD-015 | EV-002-010              |
+
+Five scenarios, eight supplementary requirement associations and 40/40 checkpoints passed. EV-002-011 and EV-002-012 provide automated evidence for the supplementary scope. The additional 126/126 CSRF technical checks extend ST-PWD-005; they are not distinct formal cases.
+
+### 11.3. Automated Password Recovery Traceability
+
+| Automated ID | Scope                              | Requirements     | Result |
+| ------------ | ---------------------------------- | ---------------- | ------ |
+| AT-PWD-001   | Recovery form accessibility        | REQ-013          | Pass   |
+| AT-PWD-002   | Registered email reset request     | REQ-013, REQ-017 | Pass   |
+| AT-PWD-003   | Unknown email reset request        | REQ-013, REQ-022 | Pass   |
+| AT-PWD-004   | Successful password reset          | REQ-013, REQ-010 | Pass   |
+| AT-PWD-005   | Invalid reset token rejection      | REQ-013, REQ-022 | Pass   |
+| AT-PWD-006   | Previously used token rejection    | REQ-013, REQ-022 | Pass   |
+| AT-PWD-007   | Mismatched password rejection      | REQ-013          | Pass   |
+| AT-PWD-008   | Empty email rejection              | REQ-013          | Pass   |
+| AT-PWD-009   | Invalid email format rejection     | REQ-013          | Pass   |
+| AT-PWD-010   | Weak password rejection            | REQ-013, REQ-022 | Pass   |
+| AT-PWD-011   | Expired reset token rejection      | REQ-013, REQ-022 | Pass   |
+| AT-PWD-012   | Recovery missing CSRF token        | REQ-013, REQ-022 | Pass   |
+| AT-PWD-013   | Recovery mismatched CSRF token     | REQ-013, REQ-022 | Pass   |
+| AT-PWD-014   | Confirmation missing CSRF token    | REQ-013, REQ-022 | Pass   |
+| AT-PWD-015   | Confirmation mismatched CSRF token | REQ-013, REQ-022 | Pass   |
+
+The 15 password recovery automated tests have 26 requirement associations: REQ-013 (15), REQ-022 (9), REQ-010 (1), REQ-017 (1). These associations are separate from formal and supplementary mappings. See [TEST_CASES.md](TEST_CASES.md) for method references and [TEST_EXECUTION.md](TEST_EXECUTION.md) for execution results.
+
+### 11.4. Order Authorization Regression Traceability
+
+The existing AT-ORD-001–011 references remain applicable to the order authorization regression scope (REQ-008, REQ-015 and REQ-022). The full local suite passed all 26 distinct tests (15 password recovery and 11 order authorization). Four runs recorded 82/82 individual executions in 61.466 seconds. Stripe interactions were mocked; no new Stripe Sandbox run was performed. TC-ORD-006–008 and TC-PAY-007–008 remain formally Not Run.
+
+### 11.5. Evidence and Coverage Reconciliation
+
+The evidence register in [TEST_EXECUTION.md](TEST_EXECUTION.md) contains 12 references, of which 11 are available and previously verified (8 PNG and 3 Markdown files; 656995 bytes). EV-002-001, the original defect screenshot, is unavailable. EV-002-010 documents additional CSRF checks; EV-002-011 and EV-002-012 document targeted and full regression. Evidence availability is 91.67%; available-file verification is 11/11. Screenshots do not independently establish every procedural checkpoint.
+
+Formal design coverage remains 22 requirements, 125 unique formal cases and 179 associations (100% requirements design coverage). The eight supplementary and 26 password recovery automated associations are separate measurements. Historical execution and pass rates remain unchanged. No new confirmed application defects were identified in the documented local retest scope. Integration, post-integration verification, comprehensive semantic review and final approval remain pending. Overall release recommendation: NO-GO.
