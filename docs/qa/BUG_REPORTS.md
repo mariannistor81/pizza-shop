@@ -6,15 +6,15 @@
 | ------------------------- | ------------------------------------------------- |
 | Project                   | Pizzashop                                         |
 | Document ID               | DR-PIZZA-001                                      |
-| Version                   | 1.2                                               |
+| Version                   | 1.3                                               |
 | Author                    | Marian Nistor                                     |
 | Role                      | Software Tester / QA Engineer (Portfolio Project) |
 | Created                   | 2026-12-19                                        |
-| Last Updated              | 2026-12-21                                        |
+| Last Updated              | 2026-12-23                                        |
 | Status                    | Defect Resolution Partially Completed             |
 | Test Cycle                | Cycle 01 + Post-Cycle Retesting                   |
 | Application Baseline      | 1e1faeb                                           |
-| Correction Branch         | fix/BUG-PIZZA-003                                 |
+| Correction Branch         | fix/BUG-PIZZA-002                                 |
 | Related Test Plan         | [TEST_PLAN.md](TEST_PLAN.md)                      |
 | Related Test Cases        | [TEST_CASES.md](TEST_CASES.md)                    |
 | Test Execution            | [TEST_EXECUTION.md](TEST_EXECUTION.md)            |
@@ -23,11 +23,12 @@
 
 ### Revision History
 
-| Version | Date       | Author        | Description                                                                                              |
-| ------- | ---------- | ------------- | -------------------------------------------------------------------------------------------------------- |
-| 1.0     | 2026-12-19 | Marian Nistor | Initial Cycle 01 defect reporting.                                                                       |
-| 1.1     | 2026-12-21 | Marian Nistor | Documented BUG-PIZZA-003 resolution, retest results, supporting evidence, and updated defect statistics. |
-| 1.2     | 2026-12-21 | Marian Nistor | Recorded BUG-PIZZA-003 integration into main and successful post-integration automated verification.     |
+| Version | Date       | Author        | Description                                                                                                                          |
+| ------- | ---------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 1.0     | 2026-12-19 | Marian Nistor | Initial Cycle 01 defect reporting.                                                                                                   |
+| 1.1     | 2026-12-21 | Marian Nistor | Documented BUG-PIZZA-003 resolution, retest results, supporting evidence, and updated defect statistics.                             |
+| 1.2     | 2026-12-21 | Marian Nistor | Recorded BUG-PIZZA-003 integration into main and successful post-integration automated verification.                                 |
+| 1.3     | 2026-12-23 | Marian Nistor | Documented BUG-PIZZA-002 corrective implementation, local QA retesting, regression results, evidence and pending integration status. |
 
 ## 2. Purpose
 
@@ -65,18 +66,19 @@ Severity represents the impact of a defect, while priority represents the urgenc
 
 ## 6. Defect Lifecycle
 
-| Status      | Description                                 |
-| ----------- | ------------------------------------------- |
-| New         | Defect reported                             |
-| Open        | Defect accepted for investigation           |
-| In Progress | Resolution work has started                 |
-| Fixed       | A correction has been implemented           |
-| Retest      | Correction is ready for verification        |
-| Reopened    | Defect remains reproducible after retesting |
-| Closed      | Correction verified successfully            |
-| Deferred    | Resolution postponed                        |
-| Rejected    | Report not accepted as a valid defect       |
-| Duplicate   | Defect already reported                     |
+| Status                              | Description                                                                      |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| New                                 | Defect reported                                                                  |
+| Open                                | Defect accepted for investigation                                                |
+| In Progress                         | Resolution work has started                                                      |
+| Fixed                               | A correction has been implemented                                                |
+| Retest                              | Correction is ready for verification                                             |
+| Reopened                            | Defect remains reproducible after retesting                                      |
+| Retest Passed – Pending Integration | Local verification passed; integration and post-integration verification pending |
+| Closed                              | Correction integrated and verified successfully within the defined QA scope      |
+| Deferred                            | Resolution postponed                                                             |
+| Rejected                            | Report not accepted as a valid defect                                            |
+| Duplicate                           | Defect already reported                                                          |
 
 ## 7. Defect Summary
 
@@ -102,30 +104,31 @@ Severity represents the impact of a defect, while priority represents the urgenc
 
 ### Defect Lifecycle Summary
 
-| Status      | Count |
-| ----------- | ----: |
-| New         |     2 |
-| Open        |     0 |
-| In Progress |     0 |
-| Fixed       |     0 |
-| Retest      |     0 |
-| Reopened    |     0 |
-| Closed      |     1 |
-| Deferred    |     0 |
-| Rejected    |     0 |
-| Duplicate   |     0 |
+| Status                              | Count |
+| ----------------------------------- | ----: |
+| New                                 |     1 |
+| Retest Passed – Pending Integration |     1 |
+| Open                                |     0 |
+| In Progress                         |     0 |
+| Fixed                               |     0 |
+| Retest                              |     0 |
+| Reopened                            |     0 |
+| Closed                              |     1 |
+| Deferred                            |     0 |
+| Rejected                            |     0 |
+| Duplicate                           |     0 |
 
 All three reported defects remained unresolved at the end of Cycle 01 on 2026-12-19.
 
-Following corrective action and successful retesting on 2026-12-21, BUG-PIZZA-003 was closed. Two defects remain unresolved.
+Following corrective action and successful retesting on 2026-12-21, BUG-PIZZA-003 was closed. On 2026-12-23, BUG-PIZZA-002 passed local QA retesting and remains pending integration. Two defects remain not closed, including one with a verified local correction.
 
 ## 8. Defect Register
 
-| Defect ID     | Title                                                          | Test Case   | Severity | Priority | Status |
-| ------------- | -------------------------------------------------------------- | ----------- | -------- | -------- | ------ |
-| BUG-PIZZA-001 | Applied discount code cannot be removed from the shopping cart | TC-DISC-005 | Medium   | P3       | New    |
-| BUG-PIZZA-002 | Password recovery page fails to load                           | TC-PWD-001  | High     | P2       | New    |
-| BUG-PIZZA-003 | Unauthorized access to customer order details                  | TC-ORD-005  | High     | P1       | Closed |
+| Defect ID     | Title                                                          | Test Case   | Severity | Priority | Status                              |
+| ------------- | -------------------------------------------------------------- | ----------- | -------- | -------- | ----------------------------------- |
+| BUG-PIZZA-001 | Applied discount code cannot be removed from the shopping cart | TC-DISC-005 | Medium   | P3       | New                                 |
+| BUG-PIZZA-002 | Password recovery page fails to load                           | TC-PWD-001  | High     | P2       | Retest Passed – Pending Integration |
+| BUG-PIZZA-003 | Unauthorized access to customer order details                  | TC-ORD-005  | High     | P1       | Closed                              |
 
 BUG-PIZZA-001 prevented completion of one planned discount code test case.
 
@@ -210,13 +213,13 @@ Three defects were documented:
 
 The reported defects were originally associated with two failed and six blocked formal test cases.
 
-Following corrective action and successful retesting on 2026-12-21, the current defect resolution status is:
+Following the corrective activities on 2026-12-21 and 2026-12-23, the current defect resolution status is:
 
-| Defect ID     | Severity | Priority | Status |
-| ------------- | -------- | -------- | ------ |
-| BUG-PIZZA-001 | Medium   | P3       | New    |
-| BUG-PIZZA-002 | High     | P2       | New    |
-| BUG-PIZZA-003 | High     | P1       | Closed |
+| Defect ID     | Severity | Priority | Status                              |
+| ------------- | -------- | -------- | ----------------------------------- |
+| BUG-PIZZA-001 | Medium   | P3       | New                                 |
+| BUG-PIZZA-002 | High     | P2       | Retest Passed – Pending Integration |
+| BUG-PIZZA-003 | High     | P1       | Closed                              |
 
 BUG-PIZZA-003 was resolved through server-side order authorization controls and verified through confirmation testing and targeted regression testing in the isolated QA environment.
 
@@ -227,7 +230,7 @@ The verification activities included:
 - Successful Stripe Sandbox payment verification.
 - Successful payment status persistence verification in the QA database.
 
-BUG-PIZZA-002 requires high-priority corrective action to restore password recovery functionality.
+BUG-PIZZA-002 was corrected locally and passed six password recovery retests (two adapted for file-based email), five supplementary scenarios and the 26-test automated regression suite. Integration and post-integration verification remain pending.
 
 BUG-PIZZA-001 requires clarification of the intended discount code removal and replacement behavior.
 
@@ -235,13 +238,15 @@ BUG-PIZZA-001 requires clarification of the intended discount code removal and r
 
 **Defect Resolution Status:** Partially Completed — 1 of 3 defects closed.
 
-**Defect Closure Rate:** 33.33%.
+**Defect Closure Rate:** 33.33% (1 of 3).
+
+**Defects with Verified Corrections:** 66.67% (2 of 3, including the closed defect).
 
 **Release Integration Status:** BUG-PIZZA-003 correction integrated into main through Pull Request #1 on 2026-12-21. Post-integration automated regression and Django system checks passed.
 
 **Release Recommendation:** NO-GO for unrestricted production release.
 
-Confirmation testing and targeted regression testing must be performed for the remaining defects after corrective changes are implemented.
+BUG-PIZZA-002 requires documentation validation, integration and post-integration verification before closure. BUG-PIZZA-001 requires requirement clarification, corrective implementation, confirmation and regression testing. The expanded formal catalog execution rate remains 91.20% (114/125); the historical Cycle 01 results remain unchanged.
 
 For the consolidated quality assessment, refer to
 [TEST_SUMMARY_REPORT.md](TEST_SUMMARY_REPORT.md).
@@ -340,11 +345,13 @@ No application changes have been made during this investigation.
 | Category        | Functional                                                   |
 | Severity        | High                                                         |
 | Priority        | P2                                                           |
-| Status          | New                                                          |
+| Status          | Retest Passed – Pending Integration                          |
 | Reported By     | Marian Nistor                                                |
 | Date Reported   | 2026-12-19                                                   |
 | Environment     | Local QA — Django 6.0.7, Python 3.14.5, Google Chrome        |
-| Reproducibility | Observed; repeat verification pending                        |
+| Reproducibility | Reproduced on 2026-12-23 before correction                   |
+| Retest Date     | 2026-12-23                                                   |
+| Retest Result   | Passed within verified local QA scope                        |
 
 ### Steps to Reproduce — BUG-002
 
@@ -396,11 +403,99 @@ The investigation confirmed that the required templates are absent from the expe
 
 `docs/qa/evidence/BUG-PIZZA-002_password_reset_template_missing_20261219.png`
 
-Evidence file storage pending confirmation.
+EV-002-001: Original defect screenshot unavailable; the filename above is a historical reference, not a verified file. Before correction, the local QA reproduction returned HTTP 500 for GET `/cont/parola-uitata/` on 2026-12-23. The exception was `TemplateDoesNotExist: accounts/password_reset_form.html`. This observation is recorded from the reproduction session; no original screenshot is reconstructed.
 
 ### Proposed Resolution
 
 Restore or implement the required password recovery templates, verify the URL configuration, and perform confirmation and regression testing.
+
+### Implemented Resolution — BUG-002
+
+**Correction Date:** 2026-12-23
+
+**Development Branch:** `fix/BUG-PIZZA-002`
+
+**Branch Baseline:** `c2dc25b`
+
+Implemented the six missing templates under `templates/accounts/`, covering the recovery form, email body and subject, generic request confirmation, new password form and completion page. Existing Django password reset views and URL configuration were retained. The templates provide CSRF-protected forms, validation feedback, generic confirmation for eligible or unknown accounts, and an invalid/expired/used-link response. Added 15 automated tests in `accounts/tests.py`. No database schema changes were required.
+
+### Confirmation Testing — BUG-002
+
+Testing used `pizzashop.settings_qa`, Django 6.0.7, Python 3.14.5, local SQLite and file-based email capture. Automated tests used an isolated in-memory test database and in-memory email backend.
+
+| Formal case | Cycle 01 | Local QA retest | Scope                                                          |
+| ----------- | -------- | --------------- | -------------------------------------------------------------- |
+| TC-PWD-001  | Fail     | PASS (adapted)  | Recovery form and captured reset email                         |
+| TC-PWD-002  | Blocked  | PASS (adapted)  | Unknown email, generic confirmation, no generated reset email  |
+| TC-PWD-003  | Blocked  | PASS            | Successful reset, old password rejected, new password accepted |
+| TC-PWD-004  | Blocked  | PASS            | Invalid token rejected                                         |
+| TC-PWD-005  | Blocked  | PASS            | Previously used token rejected                                 |
+| TC-PWD-006  | Blocked  | PASS            | Mismatched passwords rejected                                  |
+
+All six retests passed within local QA scope. TC-PWD-001 and TC-PWD-002 used file-based capture instead of real SMTP delivery. Historical Cycle 01 outcomes are preserved.
+
+### Supplementary Testing — BUG-002
+
+| Scenario                          | Result | Automated references |
+| --------------------------------- | ------ | -------------------- |
+| ST-PWD-001 — Empty email          | PASS   | AT-PWD-008           |
+| ST-PWD-002 — Invalid email format | PASS   | AT-PWD-009           |
+| ST-PWD-003 — Weak password        | PASS   | AT-PWD-010           |
+| ST-PWD-004 — Expired token        | PASS   | AT-PWD-011           |
+| ST-PWD-005 — CSRF protection      | PASS   | AT-PWD-012–015       |
+
+Five supplementary scenarios passed (40/40 checkpoints). Additional CSRF evidence verification passed 126/126 technical checks, including four rejected POST scenarios with HTTP 403 and account integrity checks. Expiry was tested using controlled token timestamps; the configured timeout was 259200 seconds. These scenarios and checkpoints are separate from the formal case inventory.
+
+### Automated Regression — BUG-002
+
+| Execution         | Passed | Duration (seconds) |
+| ----------------- | -----: | -----------------: |
+| Initial targeted  |  15/15 |              9.801 |
+| Initial full      |  26/26 |             19.023 |
+| Evidence targeted |  15/15 |             10.492 |
+| Evidence full     |  26/26 |             22.150 |
+
+All four executions passed with no failures or errors. There were 26 distinct automated tests (15 password recovery and 11 order authorization) and 82 successful individual executions. Repeated executions and technical checkpoints are not additional distinct tests. No new application defects were confirmed in the verified scope. The five additional formal order/payment cases remain Not Run; mocked Stripe regression does not constitute a new Sandbox payment execution.
+
+### Retest Evidence Register — BUG-002
+
+| Evidence ID | Evidence                                                                                 | Test references                |
+| ----------- | ---------------------------------------------------------------------------------------- | ------------------------------ |
+| EV-002-001  | Original screenshot unavailable                                                          | TC-PWD-001                     |
+| EV-002-002  | [Recovery form](evidence/BUG-PIZZA-002_retest_recovery_form_20261223.png)                | TC-PWD-001; AT-PWD-001         |
+| EV-002-003  | [Generic confirmation](evidence/BUG-PIZZA-002_retest_generic_confirmation_20261223.png)  | TC-PWD-001–002; AT-PWD-002–003 |
+| EV-002-004  | [Successful reset](evidence/BUG-PIZZA-002_retest_successful_password_reset_20261223.png) | TC-PWD-003; AT-PWD-004         |
+| EV-002-005  | [Invalid token](evidence/BUG-PIZZA-002_retest_invalid_token_20261223.png)                | TC-PWD-004; AT-PWD-005         |
+| EV-002-006  | [Used token](evidence/BUG-PIZZA-002_retest_used_token_20261223.png)                      | TC-PWD-005; AT-PWD-006         |
+| EV-002-007  | [Mismatched passwords](evidence/BUG-PIZZA-002_retest_mismatched_passwords_20261223.png)  | TC-PWD-006; AT-PWD-007         |
+| EV-002-008  | [Weak password (sanitized)](evidence/BUG-PIZZA-002_retest_weak_password_20261223.png)    | ST-PWD-003; AT-PWD-010         |
+| EV-002-009  | [Expired token](evidence/BUG-PIZZA-002_retest_expired_token_20261223.png)                | ST-PWD-004; AT-PWD-011         |
+| EV-002-010  | [CSRF verification](evidence/BUG-PIZZA-002_retest_csrf_verification_20261223.md)         | ST-PWD-005; AT-PWD-012–015     |
+| EV-002-011  | [Targeted regression](evidence/BUG-PIZZA-002_retest_targeted_regression_20261223.md)     | AT-PWD-001–015                 |
+| EV-002-012  | [Full regression](evidence/BUG-PIZZA-002_retest_full_regression_20261223.md)             | AT-PWD-001–015; AT-ORD-001–011 |
+
+Eleven of twelve registered references are available (91.67%). All eleven available files passed local SHA256 verification and format review; total verified size was 656995 bytes. Evidence screenshots were collected during supplemental verification and are not represented as original Cycle 01 captures. ST-PWD-001 and ST-PWD-002 have no dedicated screenshots; automated evidence is available. Screenshots alone do not establish every associated test assertion.
+
+### Limitations and Final Retest Assessment — BUG-002
+
+- Real SMTP delivery, production behavior, comprehensive security testing and code coverage were not verified.
+- Weak password testing exercised minimum length, common-password and numeric validators; comprehensive similarity validation was not established.
+- Generic confirmation was verified for visible behavior, not timing-based account enumeration resistance.
+- The original defect screenshot remains unavailable. Two historical sanitized screenshots are deferred separately.
+- Comprehensive RTM semantic review remains pending. Supplementary and automated mappings do not change the 125 formal cases or 179 formal associations.
+- Integration, post-integration QA verification and final closure remain pending.
+
+**Confirmation Testing:** PASSED within local QA scope.
+
+**Targeted and Full Automated Regression:** PASSED.
+
+**Retest Conclusion:** The original password recovery failure is no longer reproducible in the verified scenarios.
+
+**Current Defect Status:** Retest Passed – Pending Integration.
+
+**Closure Date:** Pending.
+
+**Release Recommendation:** NO-GO.
 
 ## BUG-PIZZA-003 — Unauthorized access to customer order details
 
