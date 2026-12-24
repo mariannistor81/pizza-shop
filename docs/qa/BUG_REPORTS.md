@@ -6,15 +6,15 @@
 | ------------------------- | ------------------------------------------------- |
 | Project                   | Pizzashop                                         |
 | Document ID               | DR-PIZZA-001                                      |
-| Version                   | 1.3                                               |
+| Version                   | 1.4                                               |
 | Author                    | Marian Nistor                                     |
 | Role                      | Software Tester / QA Engineer (Portfolio Project) |
 | Created                   | 2026-12-19                                        |
-| Last Updated              | 2026-12-23                                        |
+| Last Updated              | 2026-12-24                                        |
 | Status                    | Defect Resolution Partially Completed             |
 | Test Cycle                | Cycle 01 + Post-Cycle Retesting                   |
 | Application Baseline      | 1e1faeb                                           |
-| Correction Branch         | fix/BUG-PIZZA-002                                 |
+| Correction Branch         | docs/BUG-PIZZA-002-integration                                 |
 | Related Test Plan         | [TEST_PLAN.md](TEST_PLAN.md)                      |
 | Related Test Cases        | [TEST_CASES.md](TEST_CASES.md)                    |
 | Test Execution            | [TEST_EXECUTION.md](TEST_EXECUTION.md)            |
@@ -29,6 +29,7 @@
 | 1.1     | 2026-12-21 | Marian Nistor | Documented BUG-PIZZA-003 resolution, retest results, supporting evidence, and updated defect statistics.                             |
 | 1.2     | 2026-12-21 | Marian Nistor | Recorded BUG-PIZZA-003 integration into main and successful post-integration automated verification.                                 |
 | 1.3     | 2026-12-23 | Marian Nistor | Documented BUG-PIZZA-002 corrective implementation, local QA retesting, regression results, evidence and pending integration status. |
+| 1.4 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-002 integration, post-integration regression and closure; preserved historical formal results. |
 
 ## 2. Purpose
 
@@ -89,8 +90,8 @@ Severity represents the impact of a defect, while priority represents the urgenc
 | High Severity          |     2 |
 | Medium Severity        |     1 |
 | Low Severity           |     0 |
-| Unresolved Defects     |     2 |
-| Closed Defects         |     1 |
+| Unresolved Defects | 1 |
+| Closed Defects | 2 |
 
 ### Defect Priority Distribution
 
@@ -107,27 +108,27 @@ Severity represents the impact of a defect, while priority represents the urgenc
 | Status                              | Count |
 | ----------------------------------- | ----: |
 | New                                 |     1 |
-| Retest Passed – Pending Integration |     1 |
+| Retest Passed – Pending Integration | 0 |
 | Open                                |     0 |
 | In Progress                         |     0 |
 | Fixed                               |     0 |
 | Retest                              |     0 |
 | Reopened                            |     0 |
-| Closed                              |     1 |
+| Closed | 2 |
 | Deferred                            |     0 |
 | Rejected                            |     0 |
 | Duplicate                           |     0 |
 
 All three reported defects remained unresolved at the end of Cycle 01 on 2026-12-19.
 
-Following corrective action and successful retesting on 2026-12-21, BUG-PIZZA-003 was closed. On 2026-12-23, BUG-PIZZA-002 passed local QA retesting and remains pending integration. Two defects remain not closed, including one with a verified local correction.
+BUG-PIZZA-003 was closed on 2026-12-21. BUG-PIZZA-002 passed local retesting on 2026-12-23 and post-integration verification on 2026-12-24. Only BUG-PIZZA-001 remains open (New).
 
 ## 8. Defect Register
 
 | Defect ID     | Title                                                          | Test Case   | Severity | Priority | Status                              |
 | ------------- | -------------------------------------------------------------- | ----------- | -------- | -------- | ----------------------------------- |
 | BUG-PIZZA-001 | Applied discount code cannot be removed from the shopping cart | TC-DISC-005 | Medium   | P3       | New                                 |
-| BUG-PIZZA-002 | Password recovery page fails to load                           | TC-PWD-001  | High     | P2       | Retest Passed – Pending Integration |
+| BUG-PIZZA-002 | Password recovery page fails to load                           | TC-PWD-001  | High     | P2       | Closed |
 | BUG-PIZZA-003 | Unauthorized access to customer order details                  | TC-ORD-005  | High     | P1       | Closed                              |
 
 BUG-PIZZA-001 prevented completion of one planned discount code test case.
@@ -218,7 +219,7 @@ Following the corrective activities on 2026-12-21 and 2026-12-23, the current de
 | Defect ID     | Severity | Priority | Status                              |
 | ------------- | -------- | -------- | ----------------------------------- |
 | BUG-PIZZA-001 | Medium   | P3       | New                                 |
-| BUG-PIZZA-002 | High     | P2       | Retest Passed – Pending Integration |
+| BUG-PIZZA-002 | High     | P2       | Closed |
 | BUG-PIZZA-003 | High     | P1       | Closed                              |
 
 BUG-PIZZA-003 was resolved through server-side order authorization controls and verified through confirmation testing and targeted regression testing in the isolated QA environment.
@@ -230,23 +231,23 @@ The verification activities included:
 - Successful Stripe Sandbox payment verification.
 - Successful payment status persistence verification in the QA database.
 
-BUG-PIZZA-002 was corrected locally and passed six password recovery retests (two adapted for file-based email), five supplementary scenarios and the 26-test automated regression suite. Integration and post-integration verification remain pending.
+BUG-PIZZA-002 passed local confirmation and regression on 2026-12-23 and post-integration regression on 2026-12-24.
 
 BUG-PIZZA-001 requires clarification of the intended discount code removal and replacement behavior.
 
 **Defect Reporting Status:** Completed — Cycle 01.
 
-**Defect Resolution Status:** Partially Completed — 1 of 3 defects closed.
+**Defect Resolution Status:** Partially Completed — 2 of 3 defects closed.
 
-**Defect Closure Rate:** 33.33% (1 of 3).
+**Defect Closure Rate:** 66.67% (2 of 3).
 
-**Defects with Verified Corrections:** 66.67% (2 of 3, including the closed defect).
+**Defects with Verified Corrections:** 66.67% (2 of 3, both closed).
 
-**Release Integration Status:** BUG-PIZZA-003 correction integrated into main through Pull Request #1 on 2026-12-21. Post-integration automated regression and Django system checks passed.
+**Release Integration Status:** BUG-PIZZA-003 integrated via PR #1; BUG-PIZZA-002 integrated via PR #3. Both passed post-integration QA verification.
 
 **Release Recommendation:** NO-GO for unrestricted production release.
 
-BUG-PIZZA-002 requires documentation validation, integration and post-integration verification before closure. BUG-PIZZA-001 requires requirement clarification, corrective implementation, confirmation and regression testing. The expanded formal catalog execution rate remains 91.20% (114/125); the historical Cycle 01 results remain unchanged.
+BUG-PIZZA-001 requires requirement clarification, corrective implementation, confirmation and regression testing. Expanded formal execution remains 91.20% (114/125); historical Cycle 01 results remain unchanged.
 
 For the consolidated quality assessment, refer to
 [TEST_SUMMARY_REPORT.md](TEST_SUMMARY_REPORT.md).
@@ -345,7 +346,7 @@ No application changes have been made during this investigation.
 | Category        | Functional                                                   |
 | Severity        | High                                                         |
 | Priority        | P2                                                           |
-| Status          | Retest Passed – Pending Integration                          |
+| Status          | Closed                          |
 | Reported By     | Marian Nistor                                                |
 | Date Reported   | 2026-12-19                                                   |
 | Environment     | Local QA — Django 6.0.7, Python 3.14.5, Google Chrome        |
@@ -483,7 +484,7 @@ Eleven of twelve registered references are available (91.67%). All eleven availa
 - Generic confirmation was verified for visible behavior, not timing-based account enumeration resistance.
 - The original defect screenshot remains unavailable. Two historical sanitized screenshots are deferred separately.
 - Comprehensive RTM semantic review remains pending. Supplementary and automated mappings do not change the 125 formal cases or 179 formal associations.
-- Integration, post-integration QA verification and final closure remain pending.
+- Integration and post-integration QA verification completed on 2026-12-24; independent review and CI verification were not established.
 
 **Confirmation Testing:** PASSED within local QA scope.
 
@@ -491,9 +492,9 @@ Eleven of twelve registered references are available (91.67%). All eleven availa
 
 **Retest Conclusion:** The original password recovery failure is no longer reproducible in the verified scenarios.
 
-**Current Defect Status:** Retest Passed – Pending Integration.
+**Current Defect Status:** Closed.
 
-**Closure Date:** Pending.
+**Closure Date:** 2026-12-24.
 
 **Release Recommendation:** NO-GO.
 
@@ -642,3 +643,23 @@ The Stripe Sandbox payment workflow was successfully verified for order #9, incl
 The additional confirmation test verified that an unauthenticated visitor cannot access the payment confirmation endpoint of a paid online order.
 
 The request did not include a Stripe session ID. Comprehensive Stripe session manipulation testing was outside the scope of this retest.
+
+## BUG-PIZZA-002 — Post-integration verification and closure (2026-12-24)
+
+| Item | Result |
+| --- | --- |
+| Corrective commit | `4a1019b3ddeb34db3b5d7811ed7b39dcfd7c2199` |
+| Implementation pull request | [PR #3](https://github.com/mariannistor81/pizza-shop/pull/3), merged into main |
+| Integrated application commit | `e623f53b5ab7c8834c7aaa1706f3c4178e9e6a7b` |
+| Documentation branch | `docs/BUG-PIZZA-002-integration` |
+| QA system check | PASS, zero issues |
+| Pre-commit full regression | 26/26 PASS, exit code 0 |
+| Post-integration full regression | 26/26 PASS, exit code 0, 19.016 seconds |
+| Post-integration repository | Clean; local main matched origin/main |
+| Defect disposition | Closed within verified local QA scope, 2026-12-24 |
+
+The four historical BUG-PIZZA-002 automated runs remain 82/82 executions in 61.466 seconds. Including the two additional full runs, cumulative results are 134/134 executions across six runs and 26 distinct tests (15 password recovery, including four CSRF tests, and 11 order authorization). The pre-commit duration is not recorded here; no cumulative six-run duration is asserted. Historical formal execution remains 114/125 (91.20%), with 112 Pass, two Fail, six Blocked and five Not Run; historical pass rate is 98.25%. The 125 formal cases, 22 requirements and 179 formal associations are unchanged.
+
+BUG-PIZZA-001 remains New (Medium); BUG-PIZZA-002 and BUG-PIZZA-003 are Closed (High). Closure and verified correction rates are both 2/3 (66.67%). The reported register contains no unresolved Critical or High defect; this does not establish absence of undiscovered defects. Release remains **NO-GO**, including because expanded formal execution is below 95% and outstanding verification remains.
+
+Consolidated physical integrity passed 56/56; automated documentation checks initially passed 116/119, with three extraction failures reconciled by 9/9 corrective checks (the document ID TC-PIZZA-001 was not a formal case). Prior reviews were reused; no independent comprehensive semantic audit or CI approval is claimed. Real SMTP, production, comprehensive security and code coverage remain unverified; Stripe automated interactions were mocked. Three pre-existing djLint H021 findings in login.html remain outside scope. Historical evidence inventory remains 11 available of 12 references; no new evidence file is claimed for the two additional runs. This revision records the closure decision; its own publication and formal approval are separate activities.

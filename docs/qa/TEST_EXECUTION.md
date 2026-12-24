@@ -6,15 +6,15 @@
 | ------------------------- | --------------------------------------------------- |
 | Project                   | Pizzashop                                           |
 | Document ID               | TE-PIZZA-001                                        |
-| Version                   | 1.3                                                 |
+| Version                   | 1.4                                                 |
 | Author                    | Marian Nistor                                       |
 | Role                      | Software Tester / QA Engineer (Portfolio Project)   |
 | Created                   | 2026-12-19                                          |
-| Last Updated              | 2026-12-23                                          |
+| Last Updated              | 2026-12-24                                          |
 | Status                    | Partial Defect Resolution — Release Not Recommended |
 | Test Cycle                | Cycle 01 + Post-Cycle Retesting                     |
 | Application Baseline      | 1e1faeb                                             |
-| Correction Branch         | fix/BUG-PIZZA-002                                   |
+| Correction Branch         | docs/BUG-PIZZA-002-integration                                   |
 | Related Test Plan         | [TEST_PLAN.md](TEST_PLAN.md)                        |
 | Related Test Cases        | [TEST_CASES.md](TEST_CASES.md)                      |
 | Related RTM               | [RTM.md](RTM.md)                                    |
@@ -32,6 +32,7 @@
 | 1.1     | 2026-12-21 | Marian Nistor | Added post-cycle confirmation testing and targeted regression testing results for BUG-PIZZA-003, including automated tests, manual verification and Stripe test-mode payment validation. Preserved original Cycle 01 execution results.         |
 | 1.2     | 2026-12-21 | Marian Nistor | Added post-integration verification record PIV-PIZZA-003-001, automated regression results, commit traceability and testing limitations.                                                                                                        |
 | 1.3     | 2026-12-23 | Marian Nistor | Added post-cycle retest record RT-PIZZA-002-001, formal local retests, supplementary scenarios, CSRF verification, automated regression results, evidence, traceability and updated release assessment. Preserved historical execution results. |
+| 1.4 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-002 integration, post-integration regression and closure; preserved historical formal results. |
 
 ## 2. Purpose
 
@@ -58,7 +59,7 @@ This document distinguishes between historical formal execution and subsequent v
 - Post-Cycle Retesting — Confirmation testing and targeted regression testing performed on December 21, 2026, following the resolution of BUG-PIZZA-003.
 
 - Post-Integration Verification — BUG-PIZZA-003, December 21, 2026.
-- Post-Cycle Retesting — BUG-PIZZA-002, December 23, 2026 (local correction branch; integration pending).
+- Post-Cycle Retesting — BUG-PIZZA-002, December 23, 2026 (local correction branch; integration was pending at that time).
 
 The original Cycle 01 execution results remain unchanged to preserve historical accuracy and defect traceability.
 
@@ -1948,7 +1949,7 @@ The successful integration of BUG-PIZZA-003 does not constitute production relea
 | Branch starting baseline | c2dc25b |
 | Environment | Local QA |
 | Result | Pass within executed scope |
-| Defect status | Retest Passed – Pending Integration |
+| Defect status at local retest | Retest Passed – Pending Integration |
 
 ### 14.2. Retest Objectives
 
@@ -1956,7 +1957,7 @@ Confirm restoration of the password recovery workflow, generic responses for unk
 
 ### 14.3. Implemented Correction
 
-The original recovery GET returned HTTP 500 with TemplateDoesNotExist for `accounts/password_reset_form.html`. Six missing templates were supplied under `templates/accounts/`: `password_reset_form.html`, `password_reset_done.html`, `password_reset_confirm.html`, `password_reset_complete.html`, `password_reset_email.txt` and `password_reset_subject.txt`. Existing Django password reset routes were retained. The QA reset email link was verified against the local origin after correction. Fifteen automated password recovery tests were added in `accounts/tests.py`. No integration commit or merge is claimed at this stage.
+The original recovery GET returned HTTP 500 with TemplateDoesNotExist for `accounts/password_reset_form.html`. Six missing templates were supplied under `templates/accounts/`: `password_reset_form.html`, `password_reset_done.html`, `password_reset_confirm.html`, `password_reset_complete.html`, `password_reset_email.txt` and `password_reset_subject.txt`. Existing Django password reset routes were retained. The QA reset email link was verified against the local origin after correction. Fifteen automated password recovery tests were added in `accounts/tests.py`. At the local retest stage, integration had not yet occurred.
 
 ### 14.4. Formal Test Case Retesting
 
@@ -2060,15 +2061,15 @@ Eleven of twelve registered references were available (91.67%): eight PNG screen
 - Some manual evidence runs required correction of clipboard input, password entry or username-versus-email login input. Subsequent controlled verification passed; these observations did not establish new application defects.
 - Reset tokens exposed during evidence collection were invalidated where applicable through successful login; clipboard cleanup was performed. No claim is made that historical logs or clipboard history were erased.
 - Password validation messages included English text in the Romanian interface; this was recorded as an observation, not a confirmed new defect.
-- Supplemental screenshots and technical checks support the retest but do not replace the historical formal execution records. No independent review, CI verification or post-integration verification of BUG-PIZZA-002 has been completed.
+- Supplemental screenshots and technical checks support the retest but do not replace historical formal execution records. No independent review or CI verification was established; subsequent post-integration verification is recorded below.
 
 ### 14.11. Retest Conclusion
 
 Six formal local retests and five supplementary scenarios passed. All 40 supplementary checkpoints and 126 additional CSRF checks passed. Four automated runs completed with 82/82 individual executions across 26 distinct tests. No new confirmed defect was identified within the executed scope.
 
-**Defect status:** Retest Passed – Pending Integration.
+**Defect status at local retest:** Retest Passed – Pending Integration.
 
-Closure requires documentation validation, pre-commit verification, commit and push, pull request review, merge, post-integration verification and closure recording. Local retest success is not closure or release approval.
+Local retest success alone was not closure or release approval. Subsequent integration and closure verification are recorded in the final section.
 
 ### 14.12. Updated Execution and Release Readiness Assessment
 
@@ -2088,11 +2089,31 @@ The six local password recovery retests are reported separately and do not revis
 | Defect | Severity | Current status |
 | --- | --- | --- |
 | BUG-PIZZA-001 | Medium | New |
-| BUG-PIZZA-002 | High | Retest Passed – Pending Integration |
+| BUG-PIZZA-002 | High | Closed |
 | BUG-PIZZA-003 | High | Closed |
 
-Defect closure rate: 1/3 (33.33%). Verified corrective progress: 2/3 (66.67%), including one correction pending integration. Two defects remain unresolved. The High-severity defect is not yet closed and the historical execution rate against the expanded catalog is below the 95% threshold.
+Defect closure rate: 2/3 (66.67%). Verified corrective progress: 2/3 (66.67%). Only BUG-PIZZA-001 (Medium) remains unresolved. Expanded historical execution remains below the 95% threshold.
 
 **Overall release recommendation: NO-GO.**
 
-Complete BUG-PIZZA-002 integration and verification, address BUG-PIZZA-001, execute outstanding formal cases and reassess release exit criteria before recommending release.
+Address BUG-PIZZA-001, execute outstanding formal cases and reassess release exit criteria before recommending release.
+
+## BUG-PIZZA-002 — Post-integration verification and closure (2026-12-24)
+
+| Item | Result |
+| --- | --- |
+| Corrective commit | `4a1019b3ddeb34db3b5d7811ed7b39dcfd7c2199` |
+| Implementation pull request | [PR #3](https://github.com/mariannistor81/pizza-shop/pull/3), merged into main |
+| Integrated application commit | `e623f53b5ab7c8834c7aaa1706f3c4178e9e6a7b` |
+| Documentation branch | `docs/BUG-PIZZA-002-integration` |
+| QA system check | PASS, zero issues |
+| Pre-commit full regression | 26/26 PASS, exit code 0 |
+| Post-integration full regression | 26/26 PASS, exit code 0, 19.016 seconds |
+| Post-integration repository | Clean; local main matched origin/main |
+| Defect disposition | Closed within verified local QA scope, 2026-12-24 |
+
+The four historical BUG-PIZZA-002 automated runs remain 82/82 executions in 61.466 seconds. Including the two additional full runs, cumulative results are 134/134 executions across six runs and 26 distinct tests (15 password recovery, including four CSRF tests, and 11 order authorization). The pre-commit duration is not recorded here; no cumulative six-run duration is asserted. Historical formal execution remains 114/125 (91.20%), with 112 Pass, two Fail, six Blocked and five Not Run; historical pass rate is 98.25%. The 125 formal cases, 22 requirements and 179 formal associations are unchanged.
+
+BUG-PIZZA-001 remains New (Medium); BUG-PIZZA-002 and BUG-PIZZA-003 are Closed (High). Closure and verified correction rates are both 2/3 (66.67%). The reported register contains no unresolved Critical or High defect; this does not establish absence of undiscovered defects. Release remains **NO-GO**, including because expanded formal execution is below 95% and outstanding verification remains.
+
+Consolidated physical integrity passed 56/56; automated documentation checks initially passed 116/119, with three extraction failures reconciled by 9/9 corrective checks (the document ID TC-PIZZA-001 was not a formal case). Prior reviews were reused; no independent comprehensive semantic audit or CI approval is claimed. Real SMTP, production, comprehensive security and code coverage remain unverified; Stripe automated interactions were mocked. Three pre-existing djLint H021 findings in login.html remain outside scope. Historical evidence inventory remains 11 available of 12 references; no new evidence file is claimed for the two additional runs. This revision records the closure decision; its own publication and formal approval are separate activities.
