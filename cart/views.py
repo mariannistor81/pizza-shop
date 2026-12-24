@@ -61,6 +61,7 @@ def cart_update(request, item_key):
             'removed': removed,
             'subtotal': f"{subtotal:.2f}" if subtotal is not None else None,
             'total': f"{cart.get_final_total():.2f}",
+            'discount_amount': f"{cart.get_discount()[1]:.2f}",
             'count': len(cart),
         })
     return redirect('cart:cart_detail')
@@ -101,6 +102,14 @@ def cart_apply_discount(request):
 
 
 @require_POST
+def cart_remove_discount(request):
+    cart = Cart(request)
+    cart.remove_discount_code()
+    messages.success(request, 'Codul de reducere a fost eliminat.')
+    return redirect('cart:cart_detail')
+
+
+@require_POST
 def cart_remove(request, item_key):
     cart = Cart(request)
     cart.remove(item_key)
@@ -108,6 +117,7 @@ def cart_remove(request, item_key):
     if _is_ajax(request):
         return JsonResponse({
             'total': f"{cart.get_final_total():.2f}",
+            'discount_amount': f"{cart.get_discount()[1]:.2f}",
             'count': len(cart),
         })
     return redirect('cart:cart_detail')

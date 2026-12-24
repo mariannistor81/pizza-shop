@@ -6,7 +6,7 @@
 | ----------------- | --------------------------------------------------------------- |
 | Project           | Pizzashop                                                       |
 | Document ID       | TC-PIZZA-001                                                    |
-| Version           | 1.3                                                             |
+| Version           | 1.4                                                             |
 | Author            | Marian Nistor                                                   |
 | Role              | Software Tester / QA Engineer (Portfolio Project)               |
 | Created           | December 19, 2026                                               |
@@ -15,7 +15,7 @@
 | Test Cycle        | Cycle 01 + Post-Cycle Retesting                                 |
 | Related Test Plan | [TP-PIZZA-001](TEST_PLAN.md)                                    |
 | Baseline Commit   | 7f5bbda                                                         |
-| Correction Branch | docs/BUG-PIZZA-002-integration                                               |
+| Correction Branch | `fix/BUG-PIZZA-001`                                               |
 
 ### Revision History
 
@@ -25,6 +25,9 @@
 | 1.1     | 2026-12-21 | Marian Nistor | Added five order authorization and payment security regression test cases following the resolution of BUG-PIZZA-003. Updated test design statistics, module distribution, and priority distribution. |
 | 1.2     | 2026-12-23 | Marian Nistor | Documented password recovery QA adaptations, five supplementary scenarios and 26 automated regression references while preserving all 125 formal test cases and their traceability.                  |
 | 1.3 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-002 integration, post-integration regression and closure; preserved historical formal results. |
+| 1.4 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-001 local corrective verification, evidence and pending integration. |
+
+**Current revision notice:** BUG-PIZZA-001 local retest passed; integration pending. Earlier status and action statements are historical where superseded by the final corrective verification section.
 
 ## 2. Purpose
 
@@ -3148,3 +3151,88 @@ The four historical BUG-PIZZA-002 automated runs remain 82/82 executions in 61.4
 BUG-PIZZA-001 remains New (Medium); BUG-PIZZA-002 and BUG-PIZZA-003 are Closed (High). Closure and verified correction rates are both 2/3 (66.67%). The reported register contains no unresolved Critical or High defect; this does not establish absence of undiscovered defects. Release remains **NO-GO**, including because expanded formal execution is below 95% and outstanding verification remains.
 
 Consolidated physical integrity passed 56/56; automated documentation checks initially passed 116/119, with three extraction failures reconciled by 9/9 corrective checks (the document ID TC-PIZZA-001 was not a formal case). Prior reviews were reused; no independent comprehensive semantic audit or CI approval is claimed. Real SMTP, production, comprehensive security and code coverage remain unverified; Stripe automated interactions were mocked. Three pre-existing djLint H021 findings in login.html remain outside scope. Historical evidence inventory remains 11 available of 12 references; no new evidence file is claimed for the two additional runs. This revision records the closure decision; its own publication and formal approval are separate activities.
+
+## BUG-PIZZA-001 — Local corrective verification (2026-12-24)
+
+**Current status: Retest Passed – Pending Integration.** This section supersedes earlier point-in-time BUG-PIZZA-001 status and outstanding-action statements; historical records are retained. BUG-PIZZA-002 and BUG-PIZZA-003 remain Closed. Verified corrective progress is 3/3 (100%); formal closure remains 2/3 (66.67%). No corrective commit, merge or post-integration verification is claimed.
+
+| Item | Result |
+| --- | --- |
+| Correction branch | `fix/BUG-PIZZA-001` |
+| Branch baseline | `1099bdd` |
+| Local QA | Django QA settings; SQLite; browser at 127.0.0.1:8001 |
+| Targeted automated run | 24/24 PASS, 0.287 s, exit 0 |
+| Full automated run | 50/50 PASS, 20.795 s, exit 0; zero system-check issues |
+| Cumulative automated | 74/74 executions, 21.082 s, 50 distinct tests |
+| Manual confirmation | 9/9 PASS, tester-reported |
+| Approved acceptance criteria | 8/8 verified within executed scope |
+| Supplementary screenshots | 4/4 visually verified |
+| New confirmed defects | None reported |
+
+Historical Cycle 01 metrics remain 114 executed, 112 Pass, two Fail, six Blocked, five Not Run; expanded execution 114/125 (91.20%), historical pass rate 98.25%. The 125 formal cases, 22 requirements and 179 formal associations remain unchanged. **Release: NO-GO** (expanded formal execution below 95%; outstanding verification and integration). No full formal regression, production validation, live SMTP or new live Stripe verification is claimed. Automated Stripe interactions are mocked. No code coverage or independent comprehensive semantic audit is claimed.
+
+### Supplementary manual scenarios
+
+Preconditions: isolated QA, valid QADISC10 (10%), QADISC20 (20%), QAFIX80 (80 RON); INVALIDQA999 verified absent. Use independent sessions for isolation and fictitious data for cash checkout.
+
+| ID | Scenario | Procedure and expected result | AT-DISC suffixes | Screenshot references | Reported result |
+| --- | --- | --- | --- | --- | --- |
+| ST-DISC-001 | Explicit removal | Apply 10%; remove code; retain items and restore subtotal. | 001, 004, 005, 017 | EV-002, EV-003 | PASS |
+| ST-DISC-002 | Valid replacement | Replace 10% with 20%; no stacking. | 006, 017 | EV-004 | PASS |
+| ST-DISC-003 | Invalid replacement | Submit unknown code; retain valid code and total. | 007–010, 024 | EV-005 | PASS |
+| ST-DISC-004 | Repeated application | Reapply same code; no compounding. | 003 | None | PASS |
+| ST-DISC-005 | Partial removal | Remove one of two distinct items; retain discount. | 013 | None | PASS |
+| ST-DISC-006 | Fixed discount AJAX | Reduce subtotal from above 80 RON to below 80; discount equals subtotal and total zero without manual refresh. | 018, 019 | None | PASS |
+| ST-DISC-007 | Empty cart reset | Remove all items and add a new item; old code absent. | 011, 012, 014 | None | PASS |
+| ST-DISC-008 | Session isolation | Use independent browser profiles; no discount transfer. | 015 | None | PASS |
+| ST-DISC-009 | Checkout and order persistence | Remove discount, check checkout, submit QA cash order; no removed discount in order details. | 020 (checkout GET only) | None | PASS |
+
+Manual results were reported without individual observed amounts or order ID. Screenshots were collected subsequently, not during the initial run. ST-DISC-004–009 have no dedicated screenshots.
+
+### Automated inventory — cart/tests.py
+
+| ID | Test method | Class | Full run |
+| --- | --- | --- | --- |
+| AT-DISC-001 | `test_at_disc_001_valid_percentage_discount` | CartDiscountTests | PASS |
+| AT-DISC-002 | `test_at_disc_002_valid_fixed_discount` | CartDiscountTests | PASS |
+| AT-DISC-003 | `test_at_disc_003_repeated_application` | CartDiscountTests | PASS |
+| AT-DISC-004 | `test_at_disc_004_explicit_removal` | CartDiscountTests | PASS |
+| AT-DISC-005 | `test_at_disc_005_removal_preserves_cart_and_note` | CartDiscountTests | PASS |
+| AT-DISC-006 | `test_at_disc_006_valid_replacement` | CartDiscountTests | PASS |
+| AT-DISC-007 | `test_at_disc_007_unknown_replacement` | CartDiscountTests | PASS |
+| AT-DISC-008 | `test_at_disc_008_inactive_replacement` | CartDiscountTests | PASS |
+| AT-DISC-009 | `test_at_disc_009_expired_replacement` | CartDiscountTests | PASS |
+| AT-DISC-010 | `test_at_disc_010_empty_replacement` | CartDiscountTests | PASS |
+| AT-DISC-011 | `test_at_disc_011_last_product_removal` | CartDiscountTests | PASS |
+| AT-DISC-012 | `test_at_disc_012_quantity_updated_to_zero` | CartDiscountTests | PASS |
+| AT-DISC-013 | `test_at_disc_013_partial_product_removal` | CartDiscountTests | PASS |
+| AT-DISC-014 | `test_at_disc_014_empty_cart_application` | CartDiscountTests | PASS |
+| AT-DISC-015 | `test_at_disc_015_session_isolation` | CartDiscountTests | PASS |
+| AT-DISC-016 | `test_at_disc_016_get_removal_rejected` | CartDiscountTests | PASS |
+| AT-DISC-017 | `test_at_disc_017_discount_controls_visible` | CartDiscountTests | PASS |
+| AT-DISC-018 | `test_at_disc_018_ajax_quantity_recalculation` | CartDiscountTests | PASS |
+| AT-DISC-019 | `test_at_disc_019_ajax_removal_recalculation` | CartDiscountTests | PASS |
+| AT-DISC-020 | `test_at_disc_020_checkout_after_removal` | CartDiscountTests | PASS |
+| AT-DISC-021 | `test_at_disc_021_missing_removal_csrf_token` | CartDiscountCSRFTests | PASS |
+| AT-DISC-022 | `test_at_disc_022_mismatched_removal_csrf_token` | CartDiscountCSRFTests | PASS |
+| AT-DISC-023 | `test_at_disc_023_valid_removal_csrf_token` | CartDiscountCSRFTests | PASS |
+| AT-DISC-024 | `test_at_disc_024_missing_replacement_csrf_token` | CartDiscountCSRFTests | PASS |
+
+The full suite also includes 15 password recovery and 11 order authorization tests. Cart fixtures use Beverage and seeded sessions; checkout AT-DISC-020 verifies GET context, not persisted order creation. Browser and cash order results are tester-reported.
+
+### Approved acceptance criteria and corrective traceability
+
+| ID | Criterion | AT-DISC suffixes | ST-DISC suffixes | Result |
+| --- | --- | --- | --- | --- |
+| AC-001 | Explicit removal | 004, 005, 017 | 001 | PASS |
+| AC-002 | Valid replacement | 006, 017 | 002 | PASS |
+| AC-003 | Invalid replacement preserves valid code | 007–010, 024 | 003 | PASS |
+| AC-004 | Immediate recalculation | 004, 006, 018–020 | 001, 002, 005, 006, 009 | PASS |
+| AC-005 | Empty cart reset | 011, 012, 014 | 007 | PASS |
+| AC-006 | Partial removal preserves discount | 013 | 005 | PASS |
+| AC-007 | Session isolation | 015 | 008 | PASS |
+| AC-008 | POST and CSRF protection | 016, 021–024 | Not required | PASS |
+
+### Remaining controls
+
+Validate documentation and evidence installation, review exact Git scope and whitespace, perform pre-commit verification as appropriate, commit and integrate through the review workflow, then verify the integrated main baseline and record closure separately. Revision approval remains pending. Historical five Not Run formal cases and broader release verification remain outstanding.
