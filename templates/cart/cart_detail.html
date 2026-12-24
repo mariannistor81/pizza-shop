@@ -55,7 +55,6 @@
     </div>
 
     {% with discount=cart.get_discount %}
-    {% if not discount.0 %}
       <div class="discount-box">
         <form action="{% url 'cart:cart_apply_discount' %}" method="post" class="discount-form">
           {% csrf_token %}
@@ -63,20 +62,23 @@
             <label for="discount-code">Cod reducere</label>
             <div class="discount-input-row">
               <input type="text" name="code" id="discount-code" placeholder="ex: PIZZA10">
-              <button type="submit" class="btn btn-outline" style="font-size:0.9rem; padding:0.6rem 1rem;">Aplica</button>
+              <button type="submit" class="btn btn-outline" style="font-size:0.9rem; padding:0.6rem 1rem;">{% if discount.0 %}Schimba codul{% else %}Aplica{% endif %}</button>
             </div>
           </div>
         </form>
       </div>
-    {% endif %}
 
     {% if discount.0 %}
       <div class="cart-total-bar cart-discount-row">
         <span class="eyebrow">Cod {{ discount.0.code }}</span>
         <span class="total-amount discount-amount">
-          {% if discount.0.discount_type == 'procent' %}&minus;{{ discount.0.amount|floatformat:"-2" }}%{% else %}&minus;{{ discount.1 }} lei{% endif %}
+          {% if discount.0.discount_type == 'procent' %}&minus;{{ discount.0.amount|floatformat:"-2" }}%{% else %}&minus;<span id="cart-discount-amount">{{ discount.1 }}</span> lei{% endif %}
         </span>
       </div>
+      <form action="{% url 'cart:cart_remove_discount' %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline">Elimina codul</button>
+      </form>
     {% endif %}
     <div class="cart-total-bar">
       <span class="eyebrow">Total comanda</span>
@@ -107,6 +109,10 @@
     function updateCartUI(data) {
       const totalEl = document.getElementById('cart-total');
       if (totalEl) totalEl.textContent = data.total;
+      const discountEl = document.getElementById('cart-discount-amount');
+      if (discountEl && data.discount_amount !== undefined) {
+        discountEl.textContent = data.discount_amount;
+      }
       if (data.count === 0) {
         location.reload();
       }

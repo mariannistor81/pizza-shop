@@ -142,6 +142,8 @@ class Cart:
     def remove(self, key):
         if key in self.cart:
             del self.cart[key]
+            if not self.cart:
+                self.session[CART_DISCOUNT_SESSION_ID] = ''
             self.save()
 
     def clear(self):
@@ -161,8 +163,16 @@ class Cart:
     def get_discount_code(self):
         return self.session.get(CART_DISCOUNT_SESSION_ID, '')
 
+    def remove_discount_code(self):
+        """Remove the discount without changing cart items or notes."""
+        self.session[CART_DISCOUNT_SESSION_ID] = ''
+        self.save()
+
     def apply_discount_code(self, code):
         from order.models import DiscountCode
+
+        if not self.cart:
+            return False, 'Cosul este gol.'
 
         code = (code or '').strip().upper()
         if not code:

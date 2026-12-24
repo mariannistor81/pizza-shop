@@ -6,7 +6,7 @@
 | ------------------------- | ------------------------------------------------- |
 | Project                   | Pizzashop                                         |
 | Document ID               | DR-PIZZA-001                                      |
-| Version                   | 1.4                                               |
+| Version                   | 1.5                                               |
 | Author                    | Marian Nistor                                     |
 | Role                      | Software Tester / QA Engineer (Portfolio Project) |
 | Created                   | 2026-12-19                                        |
@@ -14,7 +14,7 @@
 | Status                    | Defect Resolution Partially Completed             |
 | Test Cycle                | Cycle 01 + Post-Cycle Retesting                   |
 | Application Baseline      | 1e1faeb                                           |
-| Correction Branch         | docs/BUG-PIZZA-002-integration                                 |
+| Correction Branch         | `fix/BUG-PIZZA-001`                                 |
 | Related Test Plan         | [TEST_PLAN.md](TEST_PLAN.md)                      |
 | Related Test Cases        | [TEST_CASES.md](TEST_CASES.md)                    |
 | Test Execution            | [TEST_EXECUTION.md](TEST_EXECUTION.md)            |
@@ -30,6 +30,9 @@
 | 1.2     | 2026-12-21 | Marian Nistor | Recorded BUG-PIZZA-003 integration into main and successful post-integration automated verification.                                 |
 | 1.3     | 2026-12-23 | Marian Nistor | Documented BUG-PIZZA-002 corrective implementation, local QA retesting, regression results, evidence and pending integration status. |
 | 1.4 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-002 integration, post-integration regression and closure; preserved historical formal results. |
+| 1.5 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-001 local corrective verification, evidence and pending integration. |
+
+**Current revision notice:** BUG-PIZZA-001 local retest passed; integration pending. Earlier status and action statements are historical where superseded by the final corrective verification section.
 
 ## 2. Purpose
 
@@ -663,3 +666,67 @@ The four historical BUG-PIZZA-002 automated runs remain 82/82 executions in 61.4
 BUG-PIZZA-001 remains New (Medium); BUG-PIZZA-002 and BUG-PIZZA-003 are Closed (High). Closure and verified correction rates are both 2/3 (66.67%). The reported register contains no unresolved Critical or High defect; this does not establish absence of undiscovered defects. Release remains **NO-GO**, including because expanded formal execution is below 95% and outstanding verification remains.
 
 Consolidated physical integrity passed 56/56; automated documentation checks initially passed 116/119, with three extraction failures reconciled by 9/9 corrective checks (the document ID TC-PIZZA-001 was not a formal case). Prior reviews were reused; no independent comprehensive semantic audit or CI approval is claimed. Real SMTP, production, comprehensive security and code coverage remain unverified; Stripe automated interactions were mocked. Three pre-existing djLint H021 findings in login.html remain outside scope. Historical evidence inventory remains 11 available of 12 references; no new evidence file is claimed for the two additional runs. This revision records the closure decision; its own publication and formal approval are separate activities.
+
+## BUG-PIZZA-001 — Local corrective verification (2026-12-24)
+
+**Current status: Retest Passed – Pending Integration.** This section supersedes earlier point-in-time BUG-PIZZA-001 status and outstanding-action statements; historical records are retained. BUG-PIZZA-002 and BUG-PIZZA-003 remain Closed. Verified corrective progress is 3/3 (100%); formal closure remains 2/3 (66.67%). No corrective commit, merge or post-integration verification is claimed.
+
+| Item | Result |
+| --- | --- |
+| Correction branch | `fix/BUG-PIZZA-001` |
+| Branch baseline | `1099bdd` |
+| Local QA | Django QA settings; SQLite; browser at 127.0.0.1:8001 |
+| Targeted automated run | 24/24 PASS, 0.287 s, exit 0 |
+| Full automated run | 50/50 PASS, 20.795 s, exit 0; zero system-check issues |
+| Cumulative automated | 74/74 executions, 21.082 s, 50 distinct tests |
+| Manual confirmation | 9/9 PASS, tester-reported |
+| Approved acceptance criteria | 8/8 verified within executed scope |
+| Supplementary screenshots | 4/4 visually verified |
+| New confirmed defects | None reported |
+
+Historical Cycle 01 metrics remain 114 executed, 112 Pass, two Fail, six Blocked, five Not Run; expanded execution 114/125 (91.20%), historical pass rate 98.25%. The 125 formal cases, 22 requirements and 179 formal associations remain unchanged. **Release: NO-GO** (expanded formal execution below 95%; outstanding verification and integration). No full formal regression, production validation, live SMTP or new live Stripe verification is claimed. Automated Stripe interactions are mocked. No code coverage or independent comprehensive semantic audit is claimed.
+
+### Reproduction and correction
+
+EXP-DISC-001 was reproduced before correction: missing removal endpoint, hidden replacement control, and discount retained after last item removal. Four baseline checks passed (valid application, repeated application, invalid replacement preservation, partial removal preservation); three expected defect manifestations reproduced, zero unexpected outcomes. Transaction rollback was verified. REP-OBS-001: template rendering without request context produced a CSRF warning; this was a harness limitation, not an application defect.
+
+Business requirements AC-001–008 were approved on 2026-12-24. `cart/cart.py` now clears the discount on last-item removal, exposes explicit removal, and rejects application to an empty cart. `cart/views.py` and `cart/urls.py` provide a POST removal endpoint; the template supplies CSRF protection and replacement/removal controls. AJAX quantity/removal responses and the template update the fixed discount amount. RCA-OBS-001 is a preventive display correction, not a separately reproduced defect. No schema migration or order module change was required. Static implementation checks passed (11/11); Django check and migration check passed. Five modified files including `cart/tests.py` were reported (449 insertions, 7 deletions).
+
+TRACE-OBS-001: the historical BUG-PIZZA-001 association with TC-DISC-005 is contextual; that formal case tests repeated application, not explicit removal. EXP-DISC-001 and ST-DISC-001 provide removal confirmation; ST-DISC-004 and AT-DISC-003 support repeated-application regression. ST-DISC-004 used QADISC20 rather than the formal QA10 fixture; no exact formal TC-DISC-005 rerun is claimed. Formal case definitions and historical outcomes are retained.
+
+### Approved acceptance criteria and corrective traceability
+
+| ID | Criterion | AT-DISC suffixes | ST-DISC suffixes | Result |
+| --- | --- | --- | --- | --- |
+| AC-001 | Explicit removal | 004, 005, 017 | 001 | PASS |
+| AC-002 | Valid replacement | 006, 017 | 002 | PASS |
+| AC-003 | Invalid replacement preserves valid code | 007–010, 024 | 003 | PASS |
+| AC-004 | Immediate recalculation | 004, 006, 018–020 | 001, 002, 005, 006, 009 | PASS |
+| AC-005 | Empty cart reset | 011, 012, 014 | 007 | PASS |
+| AC-006 | Partial removal preserves discount | 013 | 005 | PASS |
+| AC-007 | Session isolation | 015 | 008 | PASS |
+| AC-008 | POST and CSRF protection | 016, 021–024 | Not required | PASS |
+
+### Evidence inventory
+
+EV-001: historical original capture referenced as EXP-DISC-001_discount_persistence_20261219.png; availability not independently confirmed.
+
+| ID | File | Subtotal RON | Calculated discount RON | Displayed total RON | Resolution |
+| --- | --- | ---: | ---: | ---: | --- |
+| EV-002 | [BUG-PIZZA-001_retest_discount_applied_20261224.png](evidence/BUG-PIZZA-001_retest_discount_applied_20261224.png) | 75.00 | 7.50 | 67.50 | 1920 × 1032 |
+| EV-003 | [BUG-PIZZA-001_retest_discount_removed_20261224.png](evidence/BUG-PIZZA-001_retest_discount_removed_20261224.png) | 75.00 | 0.00 | 75.00 | 1920 × 1032 |
+| EV-004 | [BUG-PIZZA-001_retest_valid_replacement_20261224.png](evidence/BUG-PIZZA-001_retest_valid_replacement_20261224.png) | 75.00 | 15.00 | 60.00 | 1920 × 1032 |
+| EV-005 | [BUG-PIZZA-001_retest_invalid_replacement_20261224.png](evidence/BUG-PIZZA-001_retest_invalid_replacement_20261224.png) | 75.00 | 15.00 | 60.00 | 1920 × 1032 |
+
+EV-002–005 show the same Platou Festin Romanesc, quantity one, and local QA URL. EV-003 shows removal success and restored total; EV-004 shows QADISC20; EV-005 shows unknown-code error and preserved QADISC20. No sensitive personal data was identified in visible content. The invalid input itself is not visible.
+
+EV-006–012: dedicated screenshots not captured; IDs reserved, no files claimed.
+
+- EV-013: [targeted execution summary](evidence/BUG-PIZZA-001_retest_targeted_regression_20261224.md) (aggregate only).
+- EV-014: [full regression log](evidence/BUG-PIZZA-001_full_regression_20261224.txt) (50 individual passing tests).
+
+Six files available in this package; original evidence availability remains unconfirmed. QA codes were verified as EXISTING after an initial interactive-shell indentation error; do not delete them automatically.
+
+### Remaining controls
+
+Validate documentation and evidence installation, review exact Git scope and whitespace, perform pre-commit verification as appropriate, commit and integrate through the review workflow, then verify the integrated main baseline and record closure separately. Revision approval remains pending. Historical five Not Run formal cases and broader release verification remain outstanding.
