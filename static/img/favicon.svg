@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>PizzaShop favicon</title>
+  <rect width="64" height="64" rx="13" fill="#171410"/>
+  <path d="M9 15 Q32 1 55 15 L32 57 Z" fill="#e7b45b"/>
+  <path d="M13 21 Q32 9 51 21 L32 53 Z" fill="#f7d778"/>
+  <circle cx="25" cy="24" r="5" fill="#b94332"/>
+  <circle cx="39" cy="23" r="5" fill="#b94332"/>
+  <circle cx="32" cy="38" r="5" fill="#b94332"/>
+  <path d="M29 15 Q39 9 42 17 Q34 24 29 15" fill="#8eac60"/>
+</svg>
