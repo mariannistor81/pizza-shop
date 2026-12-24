@@ -6,12 +6,12 @@
 | ------------------------- | ------------------------------------------------- |
 | Project                   | Pizzashop                                         |
 | Document ID               | DR-PIZZA-001                                      |
-| Version                   | 1.5                                               |
+| Version                   | 1.6                                               |
 | Author                    | Marian Nistor                                     |
 | Role                      | Software Tester / QA Engineer (Portfolio Project) |
 | Created                   | 2026-12-19                                        |
 | Last Updated              | 2026-12-24                                        |
-| Status                    | Defect Resolution Partially Completed             |
+| Status                    | Corrective Verification Complete — Closure Publication Pending             |
 | Test Cycle                | Cycle 01 + Post-Cycle Retesting                   |
 | Application Baseline      | 1e1faeb                                           |
 | Correction Branch         | `fix/BUG-PIZZA-001`                                 |
@@ -31,6 +31,7 @@
 | 1.3     | 2026-12-23 | Marian Nistor | Documented BUG-PIZZA-002 corrective implementation, local QA retesting, regression results, evidence and pending integration status. |
 | 1.4 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-002 integration, post-integration regression and closure; preserved historical formal results. |
 | 1.5 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-001 local corrective verification, evidence and pending integration. |
+| 1.6 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-001 integration, post-integration regression and closure disposition; preserved historical formal results. |
 
 **Current revision notice:** BUG-PIZZA-001 local retest passed; integration pending. Earlier status and action statements are historical where superseded by the final corrective verification section.
 
@@ -730,3 +731,35 @@ Six files available in this package; original evidence availability remains unco
 ### Remaining controls
 
 Validate documentation and evidence installation, review exact Git scope and whitespace, perform pre-commit verification as appropriate, commit and integrate through the review workflow, then verify the integrated main baseline and record closure separately. Revision approval remains pending. Historical five Not Run formal cases and broader release verification remain outstanding.
+
+## BUG-PIZZA-001 — Integration and closure record (2026-12-24)
+
+**Defect disposition: Closed — post-integration verification passed.** This record supersedes all earlier point-in-time defect statuses, counts and pending integration actions. Publication and approval of this documentation revision remain pending; formal closure is effective upon its approved integration. BUG-PIZZA-002 and BUG-PIZZA-003 remain Closed.
+
+| Verification | Result |
+| --- | --- |
+| Corrective commit | `141014c39a5210de89942e9c883847176348c872` |
+| Integration PR | [#5](https://github.com/mariannistor81/pizza-shop/pull/5) |
+| Merge commit | `5966a3d953820954df81300062f9fc9c1a167fb4` |
+| Integration date | 2026-12-24 16:10:18 EET |
+| Main synchronization, ancestry and tree equality | PASS |
+| Integrated scope | 17/17 files; +1065 / -19 |
+| Documentation and evidence integrity | 12/12 PASS (11 exact, one LF-normalized) |
+| Pre-commit validation | 102/102 reconciled (101 initial passes plus corrected D05) |
+| Post-integration regression | 50/50 PASS, 20.980 s, exit 0 |
+| Django system check | Zero issues |
+| Working tree | Clean |
+| BUG-PIZZA-001 cumulative automated executions | 124/124 PASS, 42.062 s across three runs |
+| Project cumulative automated executions | 280/280 PASS (22 + 134 + 124) |
+| Distinct automated tests | 50 (24 cart, 15 password recovery, 11 order authorization) |
+| Corrective solutions integrated and verified | 3/3 (100%) |
+| Defect closure after publication of this revision | 3/3 (100%); zero open defects in the identified register |
+| Release recommendation | NO-GO |
+
+DOC-OBS-003 was resolved before commit: AT-DISC-002 was added to the RTM AC-004 and ST-DISC-006 mappings; all 24 automated references were verified. AT-DISC-002 supports fixed-discount calculation, while AT-DISC-018/019 verify AJAX recalculation. GIT-OBS-001 was resolved by byte comparison: the full regression log differs from the original archive only by CRLF-to-LF normalization. Repository log SHA-256: `4E9E608B584D1D3800D24A788132B358D768E89A1C8281DE6A3205D75B2D3771`.
+
+The post-integration log `BUG-PIZZA-001_post_integration_20261224.txt` was reviewed in full and retained externally; no additional repository evidence file is claimed in this six-document revision. All 50 individual tests passed using an in-memory SQLite test database. No GitHub CI checks or independent reviews were reported. Manual confirmation remains 9/9 tester-reported, and acceptance criteria remain 8/8 verified within scope. No new manual or live Stripe execution is claimed.
+
+Historical Cycle 01 results remain unchanged: 125 formal cases, 22 requirements, 179 associations, 114 executed (112 Pass, 2 Fail), 6 Blocked and 5 Not Run. Expanded formal execution remains 91.20%, below the 95% threshold; historical pass rate remains 98.25%. Corrective executions are not substituted for formal execution metrics. No exact formal TC-DISC-005 rerun, comprehensive code coverage, production validation, live SMTP or independent semantic audit is claimed. Release remains **NO-GO** pending outstanding formal execution and release verification. Absence of open identified defects does not establish absence of undiscovered defects.
+
+Remaining actions: validate and publish this documentation-only revision, synchronize main and safely remove temporary branches. No further automated regression is planned for an exclusively documentation-only integration with unchanged application tree.
