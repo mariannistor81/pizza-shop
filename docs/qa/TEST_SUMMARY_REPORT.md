@@ -5,7 +5,7 @@
 | Field                          | Details                                             |
 | ------------------------------ | --------------------------------------------------- |
 | Document ID                    | TSR-PIZZA-001                                       |
-| Version                        | 1.3                                                 |
+| Version                        | 1.4                                                 |
 | Project                        | Pizzashop                                           |
 | Test Cycle                     | Cycle 01 + Post-Cycle Retesting                     |
 | Author                         | Marian Nistor                                       |
@@ -14,8 +14,8 @@
 | Environment                    | Local QA                                            |
 | Application Reference Baseline | 1e1faeb                                             |
 | Document Status                | Partial Defect Resolution — Release Not Recommended |
-| Last Updated                   | 2026-12-23                                          |
-| Correction Branch              | `fix/BUG-PIZZA-002`                                 |
+| Last Updated                   | 2026-12-24                                          |
+| Correction Branch              | `docs/BUG-PIZZA-002-integration`                                 |
 
 ### Revision History
 
@@ -25,6 +25,7 @@
 | 1.1     | 2026-12-21 | Added BUG-PIZZA-003 corrective verification, expanded test design, traceability validation and updated release assessment.                                                                                                                                           |
 | 1.2     | 2026-12-21 | Updated post-integration verification results, defect status, residual risks and release assessment.                                                                                                                                                                 |
 | 1.3     | 2026-12-23 | Added BUG-PIZZA-002 corrective verification, formal and supplementary retest results, automated regression and evidence reconciliation; updated defect lifecycle, residual risks, exit criteria and release assessment while preserving historical Cycle 01 results. |
+| 1.4 | 2026-12-24 | Recorded BUG-PIZZA-002 integration, post-integration regression and closure; preserved historical formal results. |
 
 ## 2. Executive Summary
 
@@ -36,7 +37,7 @@ A total of 120 formal test cases were documented across 22 test suites and mappe
 
 All planned test cases received a recorded status. Of these, 112 passed, two failed and six were blocked.
 
-Although the quantitative execution and pass rate targets were achieved, unresolved high-severity defects prevent an unrestricted production release recommendation.
+At the end of Cycle 01, unresolved High-severity defects prevented an unrestricted production release recommendation despite meeting historical quantitative targets.
 
 ### Post-Cycle Executive Update — 2026-12-21
 
@@ -44,13 +45,13 @@ BUG-PIZZA-003 was corrected and closed within the verified local scope on `fix/B
 
 The expanded catalog contains 125 formal test cases across 22 suites, with 179 validated associations to 22 requirements. Five additional formal procedures remain Not Run. Historical Cycle 01 results are unchanged.
 
-One of three reported defects is closed (33.33%). BUG-PIZZA-002 (High) and BUG-PIZZA-001 (Medium) remain unresolved. The current recommendation remains NO-GO.
+As of 2026-12-21, one of three defects was closed (33.33%); BUG-PIZZA-002 and BUG-PIZZA-001 remained unresolved. The recommendation was NO-GO.
 
 ### Post-Cycle Executive Update — 2026-12-23
 
-BUG-PIZZA-002 was corrected locally by restoring six missing password recovery templates. All six formal retests and five supplementary scenarios passed within the local QA scope. Four automated runs passed 82/82 executions across 26 distinct tests. Integration and post-integration verification remain pending.
+BUG-PIZZA-002 was corrected locally by restoring six missing password recovery templates. Six formal retests and five supplementary scenarios passed. Four historical automated runs passed 82/82 executions across 26 distinct tests; two subsequent full runs passed 26/26 each.
 
-One of three defects is closed (33.33%); two of three have verified corrections (66.67%). BUG-PIZZA-002 is Retest Passed – Pending Integration; BUG-PIZZA-001 remains New. The historical Cycle 01 results and expanded formal catalog metrics remain unchanged. Release remains NO-GO.
+As of 2026-12-24, two of three defects are closed (66.67%) and two have verified corrections (66.67%). BUG-PIZZA-001 remains New. Historical formal metrics remain unchanged. Release remains NO-GO.
 
 ## 3. Testing Objectives
 
@@ -248,7 +249,7 @@ Structural validation and exact mapping reconciliation passed on 2026-12-21: 179
 | Automated execution pass rate      | 82 / 82     |   100% |
 | Evidence availability              | 11 / 12     | 91.67% |
 | Available evidence verification    | 11 / 11     |   100% |
-| Defect closure rate                | 1 / 3       | 33.33% |
+| Defect closure rate | 2 / 3 | 66.67% |
 | Verified corrective progress       | 2 / 3       | 66.67% |
 
 These indicators describe targeted corrective verification, not a new full-cycle pass rate or code coverage. Checkpoints, repeated executions and formal cases are separate counting units. The 22 requirements, 125 formal cases and 179 associations remain unchanged; comprehensive semantic review remains pending.
@@ -290,15 +291,15 @@ These indicators describe targeted corrective verification, not a new full-cycle
 
 Total reported: 3; closed: 1; unresolved: 2 (one High and one Medium). Closure rate = 1 / 3 x 100 = 33.33%. Original severity and priority distributions remain unchanged.
 
-### Current Defect Status — 2026-12-23
+### Current Defect Status — 2026-12-24
 
 | Defect        | Severity | Priority | Current status                                        |
 | ------------- | -------- | -------- | ----------------------------------------------------- |
 | BUG-PIZZA-001 | Medium   | P3       | New                                                   |
-| BUG-PIZZA-002 | High     | P2       | Retest Passed – Pending Integration                   |
+| BUG-PIZZA-002 | High     | P2       | Closed                   |
 | BUG-PIZZA-003 | High     | P1       | Closed — integrated and automated regression verified |
 
-Total reported: 3; closed: 1; unresolved: 2 (one High pending integration and one Medium). Verified corrections: 2. Closure rate: 33.33%; verified corrective progress: 66.67%. Severity and priority distributions remain unchanged. No new confirmed application defects were identified during the BUG-PIZZA-002 retest.
+Total reported: 3; closed: 2; unresolved: 1 (Medium). Verified corrections: 2. Closure and verified corrective progress: 66.67%. Original severity and priority distributions remain unchanged.
 
 ## 12. Cycle 01 — Failed and Blocked Test Cases
 
@@ -454,7 +455,7 @@ Further monitoring and regression testing are recommended.
 
 The quantitative test execution and pass rate targets were achieved.
 
-However, the unresolved high-severity defects prevent unconditional release approval.
+At Cycle 01 completion, unresolved High-severity defects prevented unconditional release approval.
 
 ### Current Exit Criteria Assessment
 
@@ -463,9 +464,9 @@ However, the unresolved high-severity defects prevent unconditional release appr
 | Execution rate >= 95%                    | Historical 95.00%; expanded catalog 91.20% | Historical target met; expanded catalog below target |
 | Pass rate >= 95%                         | Historical 98.25%                          | Historical target met; no new full-cycle rate        |
 | Requirements design coverage 100%        | 22/22                                      | Met                                                  |
-| Zero unresolved Critical or High defects | One High pending integration               | Not Met                                              |
+| Zero unresolved Critical or High defects | Zero within the reported defect register | Met |
 
-The local corrections do not establish a new release baseline. BUG-PIZZA-002 passed local retesting but remains pending integration and closure. The expanded formal execution rate of 91.20% remains below 95%. Release remains NO-GO.
+Both High defects are integrated and verified within local QA scope. Expanded formal execution of 91.20% remains below 95%. Release remains NO-GO.
 
 ## 16. Cycle 01 — Residual Risks
 
@@ -485,7 +486,7 @@ The local corrections do not establish a new release baseline. BUG-PIZZA-002 pas
 | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
 | Unauthorized order disclosure        | Mitigated in verified QA scenarios; integration completed; broader security verification pending                                    |
 | Guest order access                   | Session-dependent; legacy guest orders without an associated session are not automatically accessible                               |
-| Password recovery unavailable        | Mitigated in verified local QA scenarios; High defect pending integration and post-integration verification; real SMTP not verified |
+| Password recovery unavailable | Closed within verified QA scope; real SMTP not verified |
 | Discount removal                     | Medium — unresolved; intended behavior requires clarification                                                                       |
 | Payment authorization and processing | Partial regression coverage; broader payment security and concurrency not assessed                                                  |
 | Other Cycle 01 risks                 | Unchanged unless explicitly retested                                                                                                |
@@ -516,19 +517,19 @@ The local corrections do not establish a new release baseline. BUG-PIZZA-002 pas
 
 ### BUG-PIZZA-002 Retest Limitations
 
-- Local confirmation and regression passed; integration, post-integration verification and formal closure remain pending.
+- Local confirmation, integration and post-integration regression passed; closure is recorded in this revision.
 - Real SMTP delivery, comprehensive security testing (including timing-based enumeration), production deployment and code coverage were not established.
 - Expiry and CSRF checks cover selected controlled scenarios, not exhaustive security behavior.
 - The 26 distinct automated tests do not represent a complete 125-case regression cycle. Five additional formal order/payment procedures remain Not Run; Stripe calls were mocked and no new Sandbox payment was performed.
 - EV-002-001 is unavailable; two supplementary scenarios have no dedicated screenshots. Evidence verification does not imply complete independent reproduction of every checkpoint.
-- Comprehensive semantic traceability review and consolidated documentation validation and approval remain pending.
+- Comprehensive semantic traceability review and formal approval remain pending.
 
 ## 18. Recommended Corrective Actions
 
 The original Cycle 01 actions to correct BUG-PIZZA-003 and perform targeted confirmation/regression have been completed within the verified local scope. Remaining actions:
 
 1. Completed: BUG-PIZZA-003 integrated into main and post-integration automated verification passed.
-2. BUG-PIZZA-002: local correction and targeted confirmation/regression completed. Complete documentation validation, pre-commit checks, commit and push, pull request review and integration, post-integration verification and formal closure.
+2. Completed: BUG-PIZZA-002 integrated via PR #3 and post-integration regression passed; closure recorded in this revision.
 3. Clarify discount code removal and replacement requirements, resolve BUG-PIZZA-001 and execute TC-DISC-005.
 4. Execute the five new formal regression procedures and outstanding payment verification steps.
 5. Perform targeted regression testing of affected modules and assess the need for a broader cycle.
@@ -538,7 +539,7 @@ The original Cycle 01 actions to correct BUG-PIZZA-003 and perform targeted conf
 
 **Recommendation: NO-GO for unrestricted production release.**
 
-Cycle 01 originally identified two unresolved High-severity defects. BUG-PIZZA-003 is now closed within the verified QA scope, with integration and post-integration automated verification completed. BUG-PIZZA-002 remains an unresolved High-severity defect pending integration despite successful local retesting, and BUG-PIZZA-001 remains an unresolved Medium-severity defect. The expanded formal execution rate is 91.20%, below the 95% target; no new full-cycle pass rate is established.
+Cycle 01 originally identified two unresolved High-severity defects. Both are now closed within verified QA scope. BUG-PIZZA-001 remains an unresolved Medium-severity defect. Expanded formal execution is 91.20%, below 95%; no new full-cycle pass rate is established.
 
 Corrective development, confirmation testing, regression testing and reassessment of exit criteria are required before reconsidering production release readiness. The application may remain available for controlled local development and portfolio demonstration using fictional test data.
 
@@ -555,8 +556,8 @@ Corrective development, confirmation testing, regression testing and reassessmen
 | Duplicate Test Case Verification      | Completed                                                                                     |
 | Quality Metrics Calculation           | Completed                                                                                     |
 | Release Recommendation                | Completed                                                                                     |
-| Defect Resolution                     | Partial — 1 of 3 closed; 2 of 3 corrections verified                                          |
-| Confirmation and Regression Testing   | BUG-PIZZA-003 integrated and verified; BUG-PIZZA-002 local retest passed, integration pending |
+| Defect Resolution | Partial — 2 of 3 closed; 2 of 3 corrections verified |
+| Confirmation and Regression Testing | BUG-PIZZA-003 and BUG-PIZZA-002 integrated and verified |
 
 Cycle 01 test execution and reporting activities are complete.
 
@@ -564,7 +565,7 @@ The application quality assessment remains subject to unresolved defects and the
 
 Expanded test design and structural/exact RTM reconciliation are complete. Formal execution of the five additional procedures, remaining defect resolution, comprehensive semantic review and approval remain pending.
 
-BUG-PIZZA-002 local confirmation and regression are complete within the documented scope. Consolidated documentation validation, integration, post-integration verification and closure remain pending. The overall test closure assessment remains partial.
+BUG-PIZZA-002 local confirmation, integration and post-integration regression are complete. Overall test closure remains partial because BUG-PIZZA-001 and outstanding formal procedures remain.
 
 ## 21. Final Conclusion
 
@@ -580,13 +581,13 @@ The test cycle provides a documented foundation for subsequent defect resolution
 
 ### Updated Conclusion — 2026-12-21
 
-BUG-PIZZA-003 corrective verification passed 11 automated tests and nine manual scenarios, including Stripe Sandbox verification. One of three defects is closed. The expanded design includes 125 cases and 179 validated associations. Historical Cycle 01 metrics remain unchanged. The remaining High-severity password recovery defect prevents a GO recommendation.
+BUG-PIZZA-003 corrective verification passed 11 automated tests and nine manual scenarios, including Stripe Sandbox verification. At that stage one of three defects was closed. Expanded design included 125 cases and 179 associations; historical Cycle 01 metrics remained unchanged.
 
 ### Updated Conclusion — 2026-12-23
 
 BUG-PIZZA-002 local corrective verification passed six formal retests, five supplementary scenarios (40/40 checkpoints), 126/126 additional CSRF checks and 82/82 automated executions across 26 distinct tests. Eleven of 12 evidence references are available and all available files were verified. Historical Cycle 01 results and the 125-case, 179-association formal design remain unchanged.
 
-One of three defects is closed; two corrections have been verified. BUG-PIZZA-002 remains Retest Passed – Pending Integration. The unresolved High defect and expanded formal execution rate of 91.20% prevent a GO recommendation. No production readiness or comprehensive security claim is made.
+Two of three defects are closed; two corrections have been verified. BUG-PIZZA-001 remains New. Expanded formal execution of 91.20% prevents a GO recommendation. No production readiness or comprehensive security claim is made.
 
 ## 22. Report Approval
 
@@ -596,3 +597,23 @@ One of three defects is closed; two corrections have been verified. BUG-PIZZA-00
 | Project Owner  | Marian Nistor | Pending Review |
 
 **Final QA Recommendation:** NO-GO for unrestricted production release.
+
+## BUG-PIZZA-002 — Post-integration verification and closure (2026-12-24)
+
+| Item | Result |
+| --- | --- |
+| Corrective commit | `4a1019b3ddeb34db3b5d7811ed7b39dcfd7c2199` |
+| Implementation pull request | [PR #3](https://github.com/mariannistor81/pizza-shop/pull/3), merged into main |
+| Integrated application commit | `e623f53b5ab7c8834c7aaa1706f3c4178e9e6a7b` |
+| Documentation branch | `docs/BUG-PIZZA-002-integration` |
+| QA system check | PASS, zero issues |
+| Pre-commit full regression | 26/26 PASS, exit code 0 |
+| Post-integration full regression | 26/26 PASS, exit code 0, 19.016 seconds |
+| Post-integration repository | Clean; local main matched origin/main |
+| Defect disposition | Closed within verified local QA scope, 2026-12-24 |
+
+The four historical BUG-PIZZA-002 automated runs remain 82/82 executions in 61.466 seconds. Including the two additional full runs, cumulative results are 134/134 executions across six runs and 26 distinct tests (15 password recovery, including four CSRF tests, and 11 order authorization). The pre-commit duration is not recorded here; no cumulative six-run duration is asserted. Historical formal execution remains 114/125 (91.20%), with 112 Pass, two Fail, six Blocked and five Not Run; historical pass rate is 98.25%. The 125 formal cases, 22 requirements and 179 formal associations are unchanged.
+
+BUG-PIZZA-001 remains New (Medium); BUG-PIZZA-002 and BUG-PIZZA-003 are Closed (High). Closure and verified correction rates are both 2/3 (66.67%). The reported register contains no unresolved Critical or High defect; this does not establish absence of undiscovered defects. Release remains **NO-GO**, including because expanded formal execution is below 95% and outstanding verification remains.
+
+Consolidated physical integrity passed 56/56; automated documentation checks initially passed 116/119, with three extraction failures reconciled by 9/9 corrective checks (the document ID TC-PIZZA-001 was not a formal case). Prior reviews were reused; no independent comprehensive semantic audit or CI approval is claimed. Real SMTP, production, comprehensive security and code coverage remain unverified; Stripe automated interactions were mocked. Three pre-existing djLint H021 findings in login.html remain outside scope. Historical evidence inventory remains 11 available of 12 references; no new evidence file is claimed for the two additional runs. This revision records the closure decision; its own publication and formal approval are separate activities.
