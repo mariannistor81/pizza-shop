@@ -6,13 +6,13 @@
 | ------------------------- | --------------------------------------------------- |
 | Project                   | Pizzashop                                           |
 | Document ID               | TE-PIZZA-001                                        |
-| Version                   | 1.6                                                 |
+| Version | 1.7 |
 | Author                    | Marian Nistor                                       |
 | Role                      | Software Tester / QA Engineer (Portfolio Project)   |
 | Created                   | 2026-12-19                                          |
-| Last Updated              | 2026-12-24                                          |
-| Status                    | Corrective Verification Complete — Release Not Recommended |
-| Test Cycle                | Cycle 01 + Post-Cycle Retesting                     |
+| Last Updated | 2026-12-26 |
+| Status | Final QA reconciliation approved for Local QA — documentation integration pending |
+| Test Cycle | Cycle 01 + Post-Cycle Retesting + Final QA (Local QA approval recorded) |
 | Application Baseline      | 1e1faeb                                             |
 | Correction Branch         | `fix/BUG-PIZZA-001`                                   |
 | Related Test Plan         | [TEST_PLAN.md](TEST_PLAN.md)                        |
@@ -35,8 +35,9 @@
 | 1.4 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-002 integration, post-integration regression and closure; preserved historical formal results. |
 | 1.5 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-001 local corrective verification, evidence and pending integration. |
 | 1.6 | 2026-12-24 | Marian Nistor | Recorded BUG-PIZZA-001 integration, post-integration regression and closure disposition; preserved historical formal results. |
+| 1.7 | 2026-12-26 | QA review | Recorded owner-approved Local QA reconciliation and release decision, scope limitations and preserved historical results. |
 
-**Current revision notice:** BUG-PIZZA-001 local retest passed; integration pending. Earlier status and action statements are historical where superseded by the final corrective verification section.
+**Current revision notice:** Owner-approved Final QA reconciliation for application baseline `5b47099bf48be57b872f841ab6020a4f4d389748` (main). Refer to the final QA section for approved Local QA dispositions, evidence limitations and release decision. Earlier baseline, defect, status and metric statements remain historical where superseded. Documentation-only pull request review and integration remain pending.
 
 ## 2. Purpose
 
@@ -2253,3 +2254,66 @@ The post-integration log `BUG-PIZZA-001_post_integration_20261224.txt` was revie
 Historical Cycle 01 results remain unchanged: 125 formal cases, 22 requirements, 179 associations, 114 executed (112 Pass, 2 Fail), 6 Blocked and 5 Not Run. Expanded formal execution remains 91.20%, below the 95% threshold; historical pass rate remains 98.25%. Corrective executions are not substituted for formal execution metrics. No exact formal TC-DISC-005 rerun, comprehensive code coverage, production validation, live SMTP or independent semantic audit is claimed. Release remains **NO-GO** pending outstanding formal execution and release verification. Absence of open identified defects does not establish absence of undiscovered defects.
 
 Remaining actions: validate and publish this documentation-only revision, synchronize main and safely remove temporary branches. No further automated regression is planned for an exclusively documentation-only integration with unchanged application tree.
+
+## Final QA Validation and Release Readiness Assessment — 2026-12-26
+
+**Application baseline evaluated:** `5b47099bf48be57b872f841ab6020a4f4d389748` (main), clean before and after the reported runs. **Date:** 2026-12-26. **Scope:** local portfolio QA. **Approval status:** Marian Nistor explicitly approved the Local QA reconciliation, technical adaptations, historical carry-forward and documented limitations on 2026-12-26. Documentation-only PR review and integration remain pending.
+
+### Environment and evidence
+
+QA-FINAL-01/01A/02 confirmed the exact SHA, clean working tree, origin/main agreement, Git object integrity, Python 3.14.5, Django 6.0.7, dependency consistency and 50 versioned test methods. QA-FINAL-03A confirmed ancestry of corrective merges 6d0b094, e623f53 and 5966a3d; 19/19 referenced evidence files tracked and non-empty; QA database, media, email, cookies and scheduler isolation; configured Stripe test mode. QA-FINAL-04A reported zero Django system-check issues and no pending migrations. Neither test runs nor this documentation-only revision alter the evaluated application code.
+
+### Reported automated runs
+
+| Run | Executed | Passed | Failed / errors / skipped | Duration (s) |
+| --- | ---: | ---: | --- | ---: |
+| QA-FINAL-04B — existing order authorization | 11 | 11 | 0 / 0 / 0 | 9.310 |
+| QA-FINAL-04C — temporary supplemental authorization | 6 | 6 | 0 / 0 / 0 | 5.286 |
+| QA-FINAL-05 — full versioned regression | 50 | 50 | 0 / 0 / 0 | 20.203 |
+| QA-FINAL-05A — temporary targeted verification | 6 | 6 | 0 / 0 / 0 | 3.107 |
+| **Current session** | **73** | **73** | **0 / 0 / 0** | **37.906** |
+
+50 distinct automated tests are versioned in the evaluated application baseline (24 cart, 15 accounts, 11 order). The supplemental scripts were executed inline and are not versioned application tests. Repeated runs and wrapper invocations are not new distinct tests. Earlier documents record 280/280 cumulative executions; a separately reported 380/380 is not reconciled against original run logs. Do not combine 380 with 73 or present an unverified lifetime total.
+
+### Per-case reconciliation
+
+| Formal case | Expanded historical status | Approved Local QA disposition | Final QA evidence |
+| --- | --- | --- | --- |
+| TC-DISC-005 | Blocked | PASS (technical) | QA-FINAL-05A: fresh cart 100 RON; QA10 twice; discount 10 RON and total 90 RON after each application. |
+| TC-PWD-001 | Fail | PASS (adapted Local QA) | AT-PWD-001/002, QA-FINAL-05A: login recovery link, one captured file email, recipient and valid link; real SMTP not tested. |
+| TC-PWD-002 | Blocked | PASS (adapted Local QA) | AT-PWD-003, QA-FINAL-05A: generic confirmation for known/unknown; no email file for unknown. Real SMTP not tested. |
+| TC-PWD-003 | Blocked | PASS (technical) | AT-PWD-004: reset form, matching password, old login rejected and new login accepted. |
+| TC-PWD-004 | Blocked | PASS (technical) | AT-PWD-005: mutated token rejected, password unchanged. |
+| TC-PWD-005 | Blocked | PASS (technical) | AT-PWD-006, QA-FINAL-05A: used token rejected, updated password authenticates. |
+| TC-PWD-006 | Blocked | PASS (technical) | AT-PWD-007, QA-FINAL-05A: mismatch rejected, original password authenticates. |
+| TC-ORD-005 | Fail | PASS (technical) | QA-FINAL-04C: separate fictional orders and authenticated sessions; cross-owner 404, no fixture private values, own orders 200. |
+| TC-ORD-006 | Not Run | PASS (technical) | QA-FINAL-04C: existing registered order; independent anonymous session 404, no fixture private values. |
+| TC-ORD-007 | Not Run | PASS (technical) | QA-FINAL-04C: guest COD checkout created and repeat same-session requests 200 with item visible. |
+| TC-ORD-008 | Not Run | PASS (technical) | QA-FINAL-04C: originating guest session 200; independent client 404, no fixture private values. |
+| TC-PAY-007 | Not Run | PASS (technical) | QA-FINAL-04C: simulated unpaid online order; anonymous and other-customer requests 404, no monitored Stripe creation call, unchanged stored state. |
+| TC-PAY-008 | Not Run | PASS (technical) | QA-FINAL-04C: four anonymous/other-customer and paid/unpaid combinations; 404; no monitored Stripe retrieval call; states unchanged. |
+
+| Measure | Cycle 01 (original scope) | Expanded historical catalog | Approved Local Final QA reconciliation |
+| --- | ---: | ---: | ---: |
+| Formal cases | 120 | 125 | 125 |
+| Pass | 112 | 112 | 125 |
+| Fail | 2 | 2 | 0 |
+| Blocked | 6 | 6 | 0 |
+| Not Run | 0 | 5 | 0 |
+| Not Applicable | 0 | 0 | 0 |
+| Executed (Pass + Fail) | 114 | 114 | 125 |
+| Execution rate | 95.00% | 91.20% | 100.00% |
+| Pass rate | 98.25% | 98.25% | 100.00% |
+
+The approved Local Final QA reconciliation carries forward 112 historical Pass results and assigns 13 adapted technical Pass dispositions based on the Final QA evidence. It does **not** represent a new full 125-case cycle or acceptance testing of production. The historical Cycle 01 and expanded-catalog records remain unchanged. The supplementary TC-PAY-002 end-to-end rerun remains outstanding; its Pass is historical only. The release owner explicitly accepted this reconciliation for Local QA on 2026-12-26.
+
+### Evidence provenance and limits
+
+- Local QA, Django Test Client and temporary in-memory SQLite; technical adaptations do not validate actual browser interactions for the adapted cases. No full fresh 125-case cycle.
+- Stripe calls in the automated suites were mocked or blocked using intercepted Python socket operations and fake keys; simulated payment states establish endpoint authorization behavior, not an actual transaction. TC-PAY-002 complete Stripe test-mode transaction with Dashboard and Django Admin checks remains outstanding.
+- File-based and in-memory email capture only; actual SMTP delivery is not verified.
+- Favicon SVG well-formedness, homepage HTTP 200 and rendered icon link passed; browser display/caching not independently checked.
+- No CI check configuration was detected in the repository, and no independent QA review, comprehensive security test, code coverage, load/performance or production deployment verification was established. Cross-browser and physical mobile-device coverage remain limited.
+- The six-document archive hash matched the operator export; 19 linked evidence files were tracked and non-empty with recorded SHA256 values. One BUG-PIZZA-001 regression log hash matched the documented reference. The other binaries were not visually or semantically reviewed in this session. Current run results are summarized from operator-supplied terminal output; raw external logs have not been independently archived in this revision.
+
+**Final release decision (owner-approved, 2026-12-26): GO for controlled Local QA & Portfolio Demonstration** using fictional data and non-live services. The owner explicitly accepted the technical adaptations, 112 historical Pass results carried forward, and documented residual risks. **NO-GO for unrestricted production release.** This is a scope-limited decision, not production deployment approval or evidence of complete acceptance coverage.
