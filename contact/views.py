@@ -1,3 +1,4 @@
+import logging
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import EmailMessage
@@ -5,6 +6,8 @@ from django.shortcuts import render, redirect
 
 from .forms import ContactForm
 from .utils import ascii_safe
+
+_logger = logging.getLogger(__name__)
 
 
 def _get_owner_email():
@@ -21,6 +24,7 @@ def _get_owner_email():
 def _notify_owner(contact_message):
     owner_email = _get_owner_email()
     if not owner_email:
+        _logger.warning("Contact notification skipped: no recipient configured.")
         return
 
     subject = ascii_safe(f'Mesaj nou de contact - {contact_message.subject or "Pizzashop"}')
@@ -34,9 +38,10 @@ def _notify_owner(contact_message):
     email = EmailMessage(subject, body, None, [owner_email], reply_to=[contact_message.email])
     email.encoding = 'us-ascii'
     try:
-        email.send(fail_silently=True)
+        if email.send(fail_silently=False) != 1:
+            _logger.warning("Contact notification was not delivered.")
     except Exception:
-        pass
+        _logger.warning("Contact notification failed.")
 
 
 def contact_form(request):

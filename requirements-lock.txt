@@ -1,0 +1,22 @@
+# Validated commercial pilot dependency constraints
+asgiref==3.11.1
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+cryptography==51.0.1
+django==6.0.11
+django-allauth==65.23.3
+django-icons==26.1
+idna==3.22
+oauthlib==4.0.1
+pillow==13.0.0
+psycopg==3.3.11
+psycopg-binary==3.3.11
+pycparser==3.12
+pyjwt==2.15.1
+requests==2.34.2
+sqlparse==0.6.1
+stripe==15.5.1
+typing-extensions==4.16.0
+tzdata==2026.2
+urllib3==2.8.1

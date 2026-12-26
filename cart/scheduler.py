@@ -1,5 +1,8 @@
+import logging
 import threading
 import time
+
+_logger = logging.getLogger(__name__)
 
 _started = False
 _lock = threading.Lock()
@@ -15,7 +18,7 @@ def _loop():
             send_abandoned_cart_reminders()
         except Exception:
             # Nu lasam firul de fundal sa crape serverul daca trimiterea unui email esueaza.
-            pass
+            _logger.warning("Abandoned cart reminder processing failed.")
 
         # Citim intervalul la fiecare iteratie (nu o singura data la pornire), ca o
         # schimbare facuta in admin (Cos > Setari memento cos abandonat) sa se aplice
@@ -23,6 +26,7 @@ def _loop():
         try:
             interval_minutes = ReminderSettings.get_solo().check_interval_minutes
         except Exception:
+            _logger.warning("Reminder interval unavailable; using fallback.")
             interval_minutes = 15
         finally:
             close_old_connections()

@@ -149,7 +149,7 @@ class OrderAuthorizationTests(TestCase):
             args=[self.order_b.id]
         )
 
-        response = self.client.get(url)
+        response = self.client.post(url)
 
         self.assertEqual(response.status_code, 404)
 
@@ -185,9 +185,14 @@ class OrderAuthorizationTests(TestCase):
         self.order_a.payment_method = Order.PaymentMethod.CARD_ONLINE
         self.order_a.save(update_fields=['payment_method'])
 
-        mock_create.return_value = SimpleNamespace(
+        OrderItem.objects.create(order=self.order_a, price=Decimal('10.00'), quantity=1)
+
+        mock_create.side_effect = lambda **kwargs: SimpleNamespace(
             id='cs_test_123',
-            url='https://checkout.stripe.com/test-session'
+            url='https://checkout.stripe.com/test-session',
+            status='open', payment_status='unpaid',
+            currency='ron', amount_total=1000, mode='payment', livemode=False,
+            metadata=SimpleNamespace(**kwargs['metadata']),
         )
 
         url = reverse(
@@ -195,7 +200,7 @@ class OrderAuthorizationTests(TestCase):
             args=[self.order_a.id]
         )
 
-        response = self.client.get(url)
+        response = self.client.post(url)
 
         self.assertEqual(response.status_code, 302)
         self.assertEqual(
@@ -225,9 +230,12 @@ class OrderAuthorizationTests(TestCase):
         self.order_a.stripe_checkout_session_id = 'cs_test_123'
         self.order_a.save()
 
+        OrderItem.objects.create(order=self.order_a, price=Decimal('10.00'), quantity=1)
+
         mock_retrieve.return_value = SimpleNamespace(
             id='cs_test_123',
-            payment_status='paid',
+            status='complete', payment_status='paid',
+            currency='ron', amount_total=1000, mode='payment', livemode=False,
             metadata=SimpleNamespace(
                 order_id=str(self.order_a.id)
             )
@@ -251,7 +259,7 @@ class OrderAuthorizationTests(TestCase):
             )
         )
 
-        mock_retrieve.assert_called_once_with('cs_test_123')
+        mock_retrieve.assert_called_once_with('cs_test_123', api_key='sk_test_fake')
 
         self.order_a.refresh_from_db()
         self.assertTrue(self.order_a.paid)
