@@ -1,0 +1,211 @@
+{
+  "services": {
+    "db": {
+      "image": "pizzashop-candidate-postgres-nonroot:7156f87f4164",
+      "pull_policy": "never",
+      "user": "70:70",
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "labels": {
+        "pizzashop.qa.token": "${PS_STAGE_TOKEN:?required}"
+      },
+      "environment": {
+        "POSTGRES_USER": "pizza_admin_qa",
+        "POSTGRES_DB": "postgres",
+        "POSTGRES_PASSWORD": "${PS_STAGE_DB_ADMIN_PASSWORD:?required}",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256"
+      },
+      "command": [
+        "postgres",
+        "-c",
+        "ssl=on",
+        "-c",
+        "ssl_cert_file=/run/db-tls/server.crt",
+        "-c",
+        "ssl_key_file=/run/db-tls/server.key",
+        "-c",
+        "hba_file=/run/db-tls/pg_hba.conf"
+      ],
+      "networks": {
+        "backend": {
+          "aliases": [
+            "postgres.test",
+            "wrong.test"
+          ]
+        }
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "dbdata",
+          "target": "/var/lib/postgresql/data",
+          "volume": {
+            "nocopy": true
+          }
+        },
+        "dbtls:/run/db-tls:ro"
+      ]
+    },
+    "app": {
+      "pull_policy": "never",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "labels": {
+        "pizzashop.qa.token": "${PS_STAGE_TOKEN:?required}"
+      },
+      "pids_limit": 128,
+      "image": "pizzashop-candidate-alpine-app:85a99db6bd43",
+      "environment": {
+        "DJANGO_SECRET_KEY": "${PS_STAGE_DJANGO_SECRET:?required}",
+        "DJANGO_ALLOWED_HOSTS": "pizza.test",
+        "DJANGO_DB_NAME": "pizza_qa_tls",
+        "DJANGO_DB_USER": "pizza_app_qa",
+        "DJANGO_DB_PASSWORD": "${PS_STAGE_DB_APP_PASSWORD:?required}",
+        "DJANGO_DB_HOST": "postgres.test",
+        "DJANGO_DB_PORT": "5432",
+        "DJANGO_DB_SSLROOTCERT": "/client-ca/ca.crt",
+        "EMAIL_HOST": "smtp.test",
+        "EMAIL_PORT": "587",
+        "EMAIL_HOST_USER": "qa@example.test",
+        "EMAIL_HOST_PASSWORD": "fictional-smtp-only",
+        "DEFAULT_FROM_EMAIL": "qa@example.test",
+        "DJANGO_STATIC_ROOT": "/srv/pizzashop/staticfiles",
+        "DJANGO_MEDIA_ROOT": "/srv/pizzashop/media",
+        "DJANGO_PAYMENT_MODE": "test",
+        "DJANGO_TRUST_PROXY_SSL_HEADER": "1",
+        "STRIPE_SECRET_KEY": "sk_test_fictional_qa_only",
+        "STRIPE_PUBLISHABLE_KEY": "pk_test_fictional_qa_only",
+        "STRIPE_WEBHOOK_SECRET": "whsec_fictional_qa_only"
+      },
+      "networks": [
+        "backend",
+        "web"
+      ],
+      "tmpfs": [
+        "/tmp:rw,nosuid,nodev,size=64m"
+      ],
+      "volumes": [
+        "ca:/client-ca:ro",
+        {
+          "type": "volume",
+          "source": "static",
+          "target": "/srv/pizzashop/staticfiles",
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "media",
+          "target": "/srv/pizzashop/media",
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ]
+    },
+    "proxy": {
+      "pull_policy": "never",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "labels": {
+        "pizzashop.qa.token": "${PS_STAGE_TOKEN:?required}"
+      },
+      "pids_limit": 128,
+      "image": "pizzashop-candidate-nginx:c0ef975e7267",
+      "user": "101:101",
+      "entrypoint": [
+        "nginx",
+        "-g",
+        "daemon off;",
+        "-c",
+        "/etc/nginx/nginx.conf"
+      ],
+      "networks": [
+        "edge",
+        "web"
+      ],
+      "tmpfs": [
+        "/tmp:rw,nosuid,nodev,size=64m"
+      ],
+      "volumes": [
+        "./nginx.conf:/etc/nginx/nginx.conf:ro",
+        "webtls:/web-tls:ro",
+        "static:/srv/pizzashop/staticfiles:ro"
+      ],
+      "ports": [
+        {
+          "target": 8080,
+          "published": "${PS_STAGE_HTTP_PORT:?required}",
+          "host_ip": "127.0.0.1",
+          "protocol": "tcp"
+        },
+        {
+          "target": 8443,
+          "published": "${PS_STAGE_HTTPS_PORT:?required}",
+          "host_ip": "127.0.0.1",
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "networks": {
+    "backend": {
+      "internal": true,
+      "labels": {
+        "pizzashop.qa.token": "${PS_STAGE_TOKEN:?required}"
+      }
+    },
+    "web": {
+      "internal": true,
+      "labels": {
+        "pizzashop.qa.token": "${PS_STAGE_TOKEN:?required}"
+      }
+    },
+    "edge": {
+      "labels": {
+        "pizzashop.qa.token": "${PS_STAGE_TOKEN:?required}"
+      }
+    }
+  },
+  "volumes": {
+    "dbdata": {
+      "external": true,
+      "name": "${PS_STAGE_PREFIX:?required}-dbdata"
+    },
+    "dbtls": {
+      "external": true,
+      "name": "${PS_STAGE_PREFIX:?required}-dbtls"
+    },
+    "webtls": {
+      "external": true,
+      "name": "${PS_STAGE_PREFIX:?required}-webtls"
+    },
+    "ca": {
+      "external": true,
+      "name": "${PS_STAGE_PREFIX:?required}-ca"
+    },
+    "static": {
+      "external": true,
+      "name": "${PS_STAGE_PREFIX:?required}-static"
+    },
+    "media": {
+      "external": true,
+      "name": "${PS_STAGE_PREFIX:?required}-media"
+    }
+  }
+}

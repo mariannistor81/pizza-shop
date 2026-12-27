@@ -11,3 +11,15 @@
 .env.example text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
+
+# Deployment checkpoint byte integrity
+/.dockerignore text eol=lf
+/Dockerfile text eol=lf
+/deploy/nginx/Dockerfile text eol=lf
+/deploy/postgresql/Dockerfile text eol=lf
+/deploy/staging/image-lock.json text eol=lf
+/deploy/staging/nginx.conf.template text eol=lf
+
+# Preserve exact validated CRLF bytes
+/deploy/staging/compose.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/deploy/staging/staging.env.example -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
