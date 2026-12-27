@@ -27,3 +27,12 @@ Thumbs.db
 
 # Local ngrok QA credentials
 ngrok-qa-policy.yml
+
+# Private deployment runtime artifacts (never commit)
+/wheelhouse/
+/deploy/staging/staging.env
+/deploy/staging/nginx.conf
+/deploy/staging/backup/
+/deploy/staging/*.key
+/deploy/staging/*.pem
+/deploy/staging/*.crt

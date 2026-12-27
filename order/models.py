@@ -92,6 +92,10 @@ class Order(models.Model):
         help_text='Completat automat cand se initiaza o plata online (Stripe) - nu se editeaza manual.',
     )
 
+    stripe_checkout_attempt_id = models.UUIDField(null=True, blank=True, editable=False, unique=True)
+    stripe_checkout_attempt_started_at = models.DateTimeField(null=True, blank=True, editable=False)
+    stripe_checkout_amount = models.PositiveIntegerField(null=True, blank=True, editable=False)
+
     class Meta:
         ordering = ['-created_at']
 

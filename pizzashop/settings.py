@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 import os
 from pathlib import Path
+import secrets
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -32,7 +33,8 @@ if _env_path.exists():
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-whi6=r3vxo3p8s%+3tf^^+n7ie0&0anyua-okkk585kol*=32%'
+# Local development fallback only. Production must supply a persistent private key.
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY") or secrets.token_urlsafe(64)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -202,7 +204,7 @@ LOGOUT_REDIRECT_URL = 'home'
 # ruleaza "python manage.py runserver".
 # Daca vrei sa trimiti emailuri reale prin Gmail, pune in fisierul .env:
 #   EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
-#   EMAIL_HOST_USER=adresa@gmail.com
+#   EMAIL_HOST_USER=your-email@example.com
 #   EMAIL_HOST_PASSWORD=parola-de-aplicatie-16-caractere  (myaccount.google.com/apppasswords)
 EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend')
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
@@ -267,4 +269,6 @@ CART_REMINDER_CHECK_INTERVAL_MINUTES = int(os.environ.get('CART_REMINDER_CHECK_I
 # cu Stripe" din README pentru pasi detaliati si carduri de test.
 STRIPE_PUBLISHABLE_KEY = os.environ.get('STRIPE_PUBLISHABLE_KEY', '')
 STRIPE_SECRET_KEY = os.environ.get('STRIPE_SECRET_KEY', '')
+
+STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
 

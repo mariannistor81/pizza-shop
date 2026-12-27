@@ -1,0 +1,75 @@
+name: PizzaShop QA
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, security/commercial-hardening]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sqlite:
+    name: SQLite functional regression (95)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.5'
+      - name: Install exact locked dependencies in a dedicated venv
+        run: |
+          python -m venv "$RUNNER_TEMP/pizzashop-qa"
+          "$RUNNER_TEMP/pizzashop-qa/bin/python" -m pip --isolated install --index-url https://pypi.org/simple --no-deps --only-binary=:all: -r requirements-lock.txt
+          "$RUNNER_TEMP/pizzashop-qa/bin/python" -m pip check
+      - name: Run SQLite QA
+        run: '"$RUNNER_TEMP/pizzashop-qa/bin/python" -I -B scripts/qa_runner.py --backend sqlite'
+
+  postgresql:
+    name: PostgreSQL regression and concurrency (99)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+        env:
+          POSTGRES_USER: pizzaqa_ci
+          POSTGRES_DB: pizzaqa_ci
+          POSTGRES_PASSWORD: fictional-qa-only-not-a-real-secret-2026
+          POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U pizzaqa_ci -d pizzaqa_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14.5'
+      - name: Install exact locked dependencies in a dedicated venv
+        run: |
+          python -m venv "$RUNNER_TEMP/pizzashop-qa"
+          "$RUNNER_TEMP/pizzashop-qa/bin/python" -m pip --isolated install --index-url https://pypi.org/simple --no-deps --only-binary=:all: -r requirements-lock.txt
+          "$RUNNER_TEMP/pizzashop-qa/bin/python" -m pip check
+      - name: Run PostgreSQL QA
+        env:
+          PIZZASHOP_QA_PG_PORT: ${{ job.services.postgres.ports[5432] }}
+          PIZZASHOP_QA_PG_DB: pizzaqa_ci
+          PIZZASHOP_QA_PG_TEST_DB: test_pizzaqa_ci
+          PIZZASHOP_QA_PG_USER: pizzaqa_ci
+          PIZZASHOP_QA_PG_PASSWORD: fictional-qa-only-not-a-real-secret-2026
+        run: '"$RUNNER_TEMP/pizzashop-qa/bin/python" -I -B scripts/qa_runner.py --backend postgresql'

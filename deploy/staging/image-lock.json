@@ -1,0 +1,94 @@
+{
+  "checkpoint": "aef69b2023915852b1eb4c628377a795a25f2f66",
+  "images": {
+    "app": {
+      "archive_bytes": 62086144,
+      "archive_sha256": "9defbd1afeec336cad4a8c2881e882fc51eb24231114c6c1f843f2fff2f5ebcd",
+      "config_id": "sha256:7971efde1613f53936eacd77652a3d8259ec2285ceee4e1e08830feda555f72d",
+      "engine_id": "sha256:c5e12faeade9456f3b46c9cd870bb343989abd953efb11d6a2d8ca19b1becc3a",
+      "prior_scan_findings": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 1,
+        "UNKNOWN": 0
+      },
+      "rootfs_diff_ids": [
+        "sha256:192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3",
+        "sha256:2a36435a07cb78d91826cac6ebf1afd0656cb8ebe84d414e28a41ba113fde793",
+        "sha256:9b413cd7c7ac04a4dcf27f12fb02aaccc44a7af97bcc2439fc3bb14350b01130",
+        "sha256:acc120f74709420a3c57c3e151ec581abeb471d7d8b47cf530d9c839f3b7c226",
+        "sha256:ede058dd6b9bb8938ee5c6fe4e3b4685a52ff69a4e0b8c53f534a379007fe404",
+        "sha256:295549307eabeb06373e9e82577a3b3f957bff075d444fccd80a819308a13d94",
+        "sha256:3a7f68cb238883595dd26450f293177dfabcdb0dd0cf872ed29d390f81c993c5",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:4a9f82921a27113958f48b314b5a70ad7d05de6aa82d2cf0e738fe7e89bc6420",
+        "sha256:12f20cc6c7d81c2afa1524b695744f6533158d9d0fa5d3f614857ff09f978d47",
+        "sha256:df54f4efa5e68d095085d1650f0b4eb630e41b37a9994a4cccc6836dcbf45533",
+        "sha256:ae3b6c23fbd786d5caf9ab002282c95a41ef5f6b6c7e6ecf03dec1608bc8f870",
+        "sha256:44b61db8d48a140588d31c4f94afb1d47539c6d9135439fdd64c101269630bab",
+        "sha256:f9297bef11b4b6c5674877b198c88c9fff71855932c345e99c503d0a2e9a82b9",
+        "sha256:5ad474d4623db0e6e92a6afbacb9424f4d7f5cbf58cb2eb8fe2b310cd7fc03e4",
+        "sha256:422b1aa82de8bf0033b6288aa1d56b2e8a2c7a1b4a7b6d58f5a27ca8d81da446",
+        "sha256:e1e47b27fd483642fee656c691b0bd26aacfd21fb6c1161fa6bc40fbfb568d1c"
+      ],
+      "tag": "pizzashop-candidate-alpine-app:85a99db6bd43"
+    },
+    "nginx": {
+      "archive_bytes": 29364736,
+      "archive_sha256": "14c9083c9aa8c331f6e7478beb57e406e6dbe0809169ec62270305faf6a6458f",
+      "config_id": "sha256:2b20d353eb4e7303369389cdc1091d96b5591d63bfae22c8960980eda40b5b4e",
+      "engine_id": "sha256:b0bbb181b1410668bd24bb1fced0966cdc2be5e04d556ed67cda646cf534cb6b",
+      "prior_scan_findings": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "rootfs_diff_ids": [
+        "sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064",
+        "sha256:7afe5194397259cd3aa9936415667f54c125e28a64fd17dd59d1ea4663fa5d97",
+        "sha256:fb4eeab0813d51496dc1bcfaf898de32864527993a44e2f1fba9b23d5a6cb00b",
+        "sha256:e5f074e6c5f71d390809b84370187f0ecccd557344e4b92769f1f2b9a7cf80a3",
+        "sha256:0adef21feb58d084d08edc797e7cebdb9f88b17657086e500035c25035241db4",
+        "sha256:182e0545671103b1b3f6655386efb7a83414b78a2c381b049590e703fcece80e",
+        "sha256:e9e58b736279395d00047bd82467e0323edc99e5e7bea9be8f1aa65172d07b2b",
+        "sha256:f935031e0cf127166c045639f5c426a235118d1c909db94bdf8513fb4ff2e8b2",
+        "sha256:e467440b163a6674fb6a56e031a93d9928ced0ee970d415451d1db633b17f640"
+      ],
+      "tag": "pizzashop-candidate-nginx:c0ef975e7267"
+    },
+    "postgresql": {
+      "archive_bytes": 121732096,
+      "archive_sha256": "f44e4844f548848c70d66c4a74cb5550cc16ad621a974369861305ab0e04cdf3",
+      "config_id": "sha256:dc5745e40c077fc6b86ba8457d4d224ba4a6250a129b644343fbb2fbd7859230",
+      "engine_id": "sha256:7a4559bba6ec146ae8254b548fe54278417e4a340dc1472922735950c53aa633",
+      "prior_scan_findings": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "UNKNOWN": 0
+      },
+      "rootfs_diff_ids": [
+        "sha256:192ef72f2d77ba1ab2ecf129e48326122398b53a3b67f8b5301e97c807a02eb3",
+        "sha256:f66dc1665417830d6ea033685eda54b7ca19316d0ea98f0a20c05aac7f8bede4",
+        "sha256:45f2ccc2a748c426f4d71234d3a62f99e8a6b1dd7c67ec1da7ef0c384ef61166",
+        "sha256:32f5349739fa8fdaac51e3169b67ab41ec5eaed0f089eafe074af08a24c5df37",
+        "sha256:12e0e1901d06769ea509236e89b532b487789db6b5bd97fa0be60f3c5c2d7692",
+        "sha256:47fa32d0b6b934c442bf1b1ab828e3fe896794aa2583c20438f0b5c99c635fb1",
+        "sha256:d47ac2f3c10a3c02bca74e514401a02a1b632c56374c13591d495d57f50e1c3c",
+        "sha256:721290bfca33a9f99f928c0910475130dbd64e4b8065b64f3e5c504cf3491e40",
+        "sha256:1a39b61d207a810f919f870de14a9cae6e1b20718eba7c5d94ceea7b990a074b",
+        "sha256:fad20c434d6c952eb2f3af9ea26c8f327a8e1c91957e790ecce6f32ba27706b3",
+        "sha256:6796ad16c9136485f2ba46238a1650d162dea81fd6d4d8d1a6b5f7368192d308"
+      ],
+      "tag": "pizzashop-candidate-postgres-nonroot:7156f87f4164"
+    }
+  },
+  "kit_manifest_sha256": "eec9e908ecbcddbe3adc3736d467283cdba40fd50d2d429708b12988b23eddfa",
+  "platform": "linux/amd64",
+  "production_release": "NO_GO",
+  "schema": 1
+}
